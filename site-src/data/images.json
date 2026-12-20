@@ -1,0 +1,191 @@
+{
+  "photos": {
+    "amphi-conference": {
+      "largeurs": [
+        480,
+        800,
+        1200
+      ],
+      "l": 1200,
+      "h": 1600
+    },
+    "atelier-controle-social": {
+      "largeurs": [
+        480,
+        800,
+        1400
+      ],
+      "l": 1400,
+      "h": 1867
+    },
+    "briques": {
+      "largeurs": [
+        480,
+        800,
+        1400
+      ],
+      "l": 1400,
+      "h": 1867
+    },
+    "intervention-ia": {
+      "largeurs": [
+        480,
+        800,
+        1400
+      ],
+      "l": 1400,
+      "h": 1050
+    },
+    "ile-des-carrieres": {
+      "largeurs": [
+        480,
+        800,
+        1400
+      ],
+      "l": 1400,
+      "h": 1050
+    },
+    "travail-de-groupe": {
+      "largeurs": [
+        480,
+        800,
+        1400
+      ],
+      "l": 1400,
+      "h": 1867
+    },
+    "amphi-candidater": {
+      "largeurs": [
+        480,
+        800,
+        1400
+      ],
+      "l": 1400,
+      "h": 1867
+    },
+    "cartes-metiers": {
+      "largeurs": [
+        480,
+        800,
+        1170
+      ],
+      "l": 1170,
+      "h": 2080
+    },
+    "restitution": {
+      "largeurs": [
+        480,
+        800,
+        1400
+      ],
+      "l": 1400,
+      "h": 1050
+    },
+    "animation-amphi": {
+      "largeurs": [
+        480,
+        800,
+        1400
+      ],
+      "l": 1400,
+      "h": 1050
+    },
+    "cours-ia": {
+      "largeurs": [
+        480,
+        800,
+        1400
+      ],
+      "l": 1400,
+      "h": 1050
+    },
+    "salle-en-u": {
+      "largeurs": [
+        480,
+        800,
+        1400
+      ],
+      "l": 1400,
+      "h": 1050
+    }
+  },
+  "logos": {
+    "logo-PPA.png": {
+      "fichier": "logo-ppa.webp",
+      "l": 165,
+      "h": 97
+    },
+    "logo-PPA-Sport.jpg": {
+      "fichier": "logo-ppasport.webp",
+      "l": 326,
+      "h": 200
+    },
+    "logo-inseec.png": {
+      "fichier": "logo-inseec.webp",
+      "l": 122,
+      "h": 129
+    },
+    "logo-ENGDE.jpg": {
+      "fichier": "logo-engde.webp",
+      "l": 430,
+      "h": 200
+    },
+    "logo-ISCOD.png": {
+      "fichier": "logo-iscod.webp",
+      "l": 219,
+      "h": 200
+    },
+    "logo-EFFICOM.png": {
+      "fichier": "logo-efficom.webp",
+      "l": 349,
+      "h": 89
+    },
+    "logo-epitech-digital.jpeg": {
+      "fichier": "logo-epitechdigital.webp",
+      "l": 295,
+      "h": 90
+    },
+    "logo-EFAB.svg": {
+      "fichier": "logo-efab.svg",
+      "l": 72,
+      "h": 72
+    },
+    "logo-Saint-Aspais.png": {
+      "fichier": "logo-saintaspais.webp",
+      "l": 192,
+      "h": 132
+    },
+    "LOGO_W.png": {
+      "fichier": "logo-w.webp",
+      "l": 381,
+      "h": 200
+    }
+  },
+  "portrait": {
+    "largeurs": [
+      480,
+      800,
+      1024
+    ],
+    "l": 1024,
+    "h": 1024
+  },
+  "decors": {
+    "final": {
+      "largeurs": [
+        900,
+        1774
+      ],
+      "l": 1774,
+      "h": 887
+    },
+    "galerie": {
+      "largeurs": [
+        900,
+        1672
+      ],
+      "l": 1672,
+      "h": 836
+    }
+  }
+}

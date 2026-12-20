@@ -1,0 +1,174 @@
+{
+  "presentation": {
+    "signature": "L'Alliance des intelligences",
+    "sousTitre": "Deux intelligences. Une nouvelle façon de travailler.",
+    "texte": [
+      "Six expériences immersives pour comprendre les transformations en cours, expérimenter de nouvelles pratiques et développer les compétences de demain.",
+      "Des conférences, des ateliers, des laboratoires d'expérimentation et des jeux de décision pour apprendre autrement à l'ère de l'intelligence artificielle."
+    ]
+  },
+  "experiences": [
+    {
+      "numero": "01",
+      "slug": "le-monde-a-change",
+      "titre": "Le monde a changé",
+      "porte": "Comprendre",
+      "format": "Conférence immersive",
+      "duree": "1 h 30 – 2 h",
+      "modalite": "À distance",
+      "fond": "monde",
+      "pilote": true,
+      "accroche": "Prendre conscience des impacts de l'IA sur nos métiers et notre façon de travailler.",
+      "intro": "Le monde a changé. Et vous ? Une conférence immersive pour comprendre les transformations du monde du travail à l'ère de l'intelligence artificielle.",
+      "enjeu": "Nos métiers évoluent. Nos compétences se transforment. Nos certitudes sont bousculées. Mais avons-nous réellement pris conscience de l'ampleur de ces changements ?",
+      "experience": [
+        "Une conférence rythmée par des chiffres, des situations concrètes, des questionnements et des prises de conscience.",
+        "Les participants portent un regard différent sur leur métier, leur expertise et leur rapport à l'intelligence artificielle.",
+        "Une expérience qui questionne autant qu'elle éclaire."
+      ],
+      "competences": [
+        "Comprendre les transformations du monde du travail.",
+        "Identifier les impacts de l'IA sur les métiers et les compétences.",
+        "Développer son esprit critique.",
+        "Anticiper l'évolution de ses pratiques professionnelles."
+      ],
+      "signature": "Comprendre. Questionner. Anticiper.",
+      "resume": "Une conférence immersive pour comprendre les transformations du monde du travail à l'ère de l'intelligence artificielle."
+    },
+    {
+      "numero": "02",
+      "slug": "destination-2040",
+      "titre": "Destination 2040",
+      "porte": "Comprendre",
+      "format": "Atelier immersif de prospective",
+      "duree": "2 h",
+      "fond": "destination",
+      "pilote": true,
+      "accroche": "Votre prochain voyage ne sera pas géographique.",
+      "resume": "Une expérience prospective pour explorer le monde du travail de demain et préparer les décisions d'aujourd'hui.",
+      "enjeu": "Comment préparer l'avenir professionnel lorsque les métiers, les organisations et les compétences se transforment ?",
+      "experience": [
+        "Direction 2040.",
+        "Les participants imaginent le monde du travail de demain et leur futur quotidien professionnel.",
+        "Ils confrontent leurs propres réflexions aux possibilités offertes par l'intelligence artificielle, puis vivent une expérience interactive de connexion avec le futur.",
+        "Ils reviennent ensuite dans le présent pour identifier les compétences à développer et les décisions à prendre dès aujourd'hui."
+      ],
+      "competences": [
+        "Développer sa capacité de projection.",
+        "Anticiper les transformations des métiers.",
+        "Identifier les compétences émergentes.",
+        "Adapter sa stratégie de développement professionnel.",
+        "Construire des pistes d'action."
+      ],
+      "signature": "Explorer. Se projeter. Préparer."
+    },
+    {
+      "numero": "03",
+      "slug": "code-dark",
+      "titre": "Code DARK",
+      "porte": "Maîtriser",
+      "format": "Laboratoire d'expérimentation ChatGPT",
+      "duree": "3 h",
+      "fond": "code",
+      "pilote": true,
+      "accroche": "Changez vos réflexes. Pas seulement vos prompts.",
+      "resume": "Un laboratoire d'expérimentation pour transformer sa façon de travailler avec ChatGPT.",
+      "modalite": "Présentiel ou distanciel",
+      "enjeu": "Utiliser ChatGPT est devenu courant. Exploiter pleinement son potentiel reste une compétence à construire.",
+      "experience": [
+        "Des défis. Des expérimentations. Des révélations.",
+        "Les participants travaillent directement dans leur propre ChatGPT et découvrent progressivement la méthode DARK.",
+        "Ils confrontent leurs habitudes à de nouvelles méthodes d'interaction, personnalisent leur environnement et expérimentent des usages directement transposables à leur quotidien professionnel.",
+        "Ce n'est pas une énième formation au prompting."
+      ],
+      "competences": [
+        "Structurer ses interactions avec l'IA.",
+        "Personnaliser son environnement ChatGPT.",
+        "Développer de nouvelles méthodes de travail.",
+        "Challenger et améliorer les résultats obtenus.",
+        "Renforcer son autonomie."
+      ],
+      "signature": "Expérimenter. Décrypter. Transformer."
+    },
+    {
+      "numero": "04",
+      "slug": "zone-rouge",
+      "titre": "Zone rouge",
+      "porte": "Maîtriser",
+      "format": "Jeu immersif de prise de décision",
+      "duree": "2 h",
+      "fond": "zone",
+      "pilote": true,
+      "accroche": "Jusqu'où êtes-vous prêt à aller ?",
+      "resume": "Un jeu de décisions immersif pour explorer les limites et les responsabilités liées à l'utilisation de l'intelligence artificielle.",
+      "enjeu": "Gagner du temps. Réduire les coûts. Améliorer la performance. Mais à quel prix ? Et au détriment de qui ?",
+      "experience": [
+        "Les participants sont plongés dans des situations professionnelles sous tension.",
+        "Ils incarnent différents acteurs, défendent des intérêts parfois contradictoires, débattent et prennent des décisions face à des dilemmes liés à l'utilisation de l'IA.",
+        "Confidentialité, transparence, éthique, responsabilité : chaque décision a des conséquences.",
+        "L'expérience est complétée par des apports permettant de comprendre les risques et les limites des usages professionnels de l'IA."
+      ],
+      "competences": [
+        "Identifier les risques liés aux usages de l'IA.",
+        "Développer son discernement.",
+        "Arbitrer entre performance et responsabilité.",
+        "Argumenter une décision professionnelle.",
+        "Définir les limites de ses propres usages."
+      ],
+      "signature": "Choisir. Décider. Assumer."
+    },
+    {
+      "numero": "05",
+      "slug": "alliance-des-intelligences",
+      "titre": "L'Alliance des intelligences",
+      "porte": "Réinventer",
+      "format": "Atelier de transformation professionnelle",
+      "duree": "2 h",
+      "fond": "alliance",
+      "pilote": true,
+      "accroche": "L'IA peut le faire. Mais doit-elle le faire ?",
+      "resume": "Un atelier d'expérimentation pour construire une collaboration pertinente entre intelligence humaine et intelligence artificielle.",
+      "enjeu": "Tout déléguer à l'IA ? Tout conserver entre les mains de l'humain ? La véritable compétence réside dans notre capacité à choisir.",
+      "experience": [
+        "À travers des situations professionnelles concrètes, les participants analysent différentes activités et déterminent la place que doivent occuper l'humain, l'intelligence artificielle ou leur collaboration.",
+        "Ils questionnent leurs pratiques, identifient leur valeur ajoutée et construisent de nouveaux modes de fonctionnement.",
+        "L'objectif n'est pas de choisir entre deux intelligences, mais d'apprendre à les faire travailler ensemble."
+      ],
+      "competences": [
+        "Identifier les capacités et les limites de l'IA.",
+        "Analyser la valeur ajoutée humaine.",
+        "Arbitrer les activités à déléguer ou à conserver.",
+        "Développer une collaboration humain-IA pertinente.",
+        "Repenser ses pratiques professionnelles."
+      ],
+      "signature": "Distinguer. Arbitrer. Collaborer."
+    },
+    {
+      "numero": "06",
+      "slug": "protocole-404",
+      "titre": "Protocole 404",
+      "porte": "Réinventer",
+      "format": "Laboratoire d'innovation et de prototypage",
+      "duree": "3 h",
+      "fond": "protocole",
+      "pilote": true,
+      "accroche": "Et si votre prochain outil de travail n'existait pas encore ?",
+      "resume": "Un laboratoire de création pour transformer une problématique professionnelle en prototype fonctionnel grâce à Claude.",
+      "enjeu": "L'intelligence artificielle permet désormais d'aller au-delà de la production de contenus. Elle permet également de concevoir des outils, des interfaces et de nouvelles solutions professionnelles.",
+      "experience": [
+        "Les participants découvrent les possibilités offertes par Claude et expérimentent différentes méthodes de création.",
+        "À partir d'une problématique concrète de leur métier, ils imaginent, construisent et testent leur propre prototype.",
+        "L'expérience se termine par un showroom permettant de présenter les solutions imaginées.",
+        "L'objectif n'est pas de devenir développeur, mais d'apprendre à transformer une idée en solution expérimentable."
+      ],
+      "competences": [
+        "Identifier une problématique professionnelle.",
+        "Concevoir une solution avec l'intelligence artificielle.",
+        "Exploiter les fonctionnalités de création de Claude.",
+        "Prototyper et tester une idée.",
+        "Présenter une solution et envisager ses applications."
+      ],
+      "signature": "Imaginer. Construire. Tester."
+    }
+  ]
+}

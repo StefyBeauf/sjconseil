@@ -1,0 +1,747 @@
+{
+  "presentation": {
+    "titre": "Développer les compétences. Révéler les potentiels. Accompagner les évolutions.",
+    "texte": [
+      "Les métiers évoluent, les attentes changent, les pratiques professionnelles se transforment.",
+      "SJ Conseil accompagne les entreprises et les établissements d'enseignement supérieur à travers des formations concrètes, participatives et ancrées dans la réalité du terrain.",
+      "Trois domaines d'expertise. Une même conviction : les compétences se construisent par l'expérimentation."
+    ]
+  },
+  "familles": [
+    {
+      "slug": "recrutement",
+      "nom": "Recrutement",
+      "titre": "Recruter ne s'improvise pas.",
+      "texte": "Identifier les bons profils, évaluer les compétences, comprendre les motivations et prendre des décisions éclairées. Développez une approche du recrutement adaptée aux transformations du marché du travail.",
+      "thematiques": [
+        {
+          "slug": "fondamentaux-du-recrutement",
+          "titre": "Les fondamentaux du recrutement",
+          "accroche": "De l'expression du besoin à la décision finale.",
+          "pilote": true
+        },
+        {
+          "slug": "sourcing-recrutement-digital",
+          "titre": "Sourcing & recrutement digital",
+          "accroche": "Trouver les talents là où ils se trouvent.",
+          "pilote": true
+        },
+        {
+          "slug": "techniques-entretien-recrutement",
+          "titre": "Techniques d'entretien de recrutement",
+          "accroche": "Au-delà du CV, identifier les compétences et le potentiel.",
+          "pilote": true
+        },
+        {
+          "slug": "recrutement-et-ia",
+          "titre": "Recrutement & intelligence artificielle",
+          "accroche": "Les outils évoluent. Les exigences aussi.",
+          "pilote": true
+        },
+        {
+          "slug": "marque-employeur-attractivite",
+          "titre": "Marque employeur & attractivité",
+          "accroche": "Donner envie de rejoindre l'entreprise.",
+          "pilote": true
+        },
+        {
+          "slug": "experience-candidat-onboarding-offboarding",
+          "titre": "Expérience candidat, onboarding & offboarding",
+          "accroche": "Le recrutement ne s'arrête pas à la signature du contrat.",
+          "pilote": true
+        }
+      ]
+    },
+    {
+      "slug": "carrieres-employabilite",
+      "nom": "Carrières & employabilité",
+      "titre": "Une carrière ne se subit pas. Elle se construit.",
+      "texte": "Comprendre ses aspirations, identifier ses compétences, valoriser son potentiel et saisir les bonnes opportunités. Des formations pour devenir acteur de son parcours professionnel.",
+      "thematiques": [
+        {
+          "slug": "projet-professionnel",
+          "titre": "Construire son projet professionnel",
+          "accroche": "Savoir où aller avant de chercher comment y parvenir.",
+          "pilote": true
+        },
+        {
+          "slug": "candidature-differenciante",
+          "titre": "Construire une candidature différenciante",
+          "accroche": "Votre parcours mérite mieux qu'une simple liste d'expériences.",
+          "pilote": true
+        },
+        {
+          "slug": "linkedin-personal-branding",
+          "titre": "LinkedIn & personal branding",
+          "accroche": "Être visible ne suffit pas. Encore faut-il être identifiable.",
+          "pilote": true
+        },
+        {
+          "slug": "strategie-recherche-emploi",
+          "titre": "Stratégie de recherche d'emploi",
+          "accroche": "Chercher autrement pour multiplier les opportunités.",
+          "pilote": true
+        },
+        {
+          "slug": "reussir-ses-entretiens",
+          "titre": "Réussir ses entretiens",
+          "accroche": "Ne récitez pas votre parcours. Défendez votre valeur.",
+          "pilote": true
+        },
+        {
+          "slug": "negocier-sa-remuneration",
+          "titre": "Négocier sa rémunération",
+          "accroche": "Connaître sa valeur. Savoir la défendre.",
+          "pilote": true
+        },
+        {
+          "slug": "emploi-ere-ia",
+          "titre": "Trouver un emploi à l'ère de l'IA",
+          "accroche": "Les règles du recrutement changent. Apprenez à vous adapter.",
+          "pilote": true
+        },
+        {
+          "slug": "integration-professionnelle",
+          "titre": "Réussir son intégration professionnelle",
+          "accroche": "Décrocher un emploi n'est que le début.",
+          "pilote": true
+        }
+      ]
+    },
+    {
+      "slug": "formation-competences",
+      "nom": "Formation & développement des compétences",
+      "titre": "Former, ce n'est pas simplement transmettre.",
+      "texte": "Anticiper les besoins, développer les compétences et concevoir des dispositifs d'apprentissage qui produisent de véritables transformations.",
+      "thematiques": [
+        {
+          "slug": "politique-ingenierie-formation",
+          "titre": "Politique & ingénierie de la formation",
+          "accroche": "Passer d'une logique de formation à une stratégie de développement des compétences.",
+          "pilote": true
+        },
+        {
+          "slug": "gepp-transformation-metiers",
+          "titre": "GEPP & transformation des métiers",
+          "accroche": "Les compétences d'aujourd'hui ne seront pas toutes celles de demain.",
+          "pilote": true
+        },
+        {
+          "slug": "gestion-talents-mobilite",
+          "titre": "Gestion des talents & mobilité",
+          "accroche": "Identifier les potentiels et construire les trajectoires.",
+          "pilote": true
+        },
+        {
+          "slug": "ingenierie-pedagogique",
+          "titre": "Ingénierie pédagogique",
+          "accroche": "Faire apprendre autrement.",
+          "pilote": true
+        },
+        {
+          "slug": "management-leadership",
+          "titre": "Management & leadership",
+          "accroche": "Comprendre les dynamiques managériales pour mieux travailler ensemble.",
+          "pilote": true
+        },
+        {
+          "slug": "communication-professionnelle",
+          "titre": "Communication professionnelle",
+          "accroche": "Communiquer pour mieux collaborer.",
+          "pilote": true
+        },
+        {
+          "slug": "conduite-du-changement",
+          "titre": "Conduite du changement",
+          "accroche": "Accompagner les transformations plutôt que les subir.",
+          "pilote": true
+        }
+      ]
+    }
+  ],
+  "fiches": {
+    "fondamentaux-du-recrutement": {
+      "famille": "recrutement",
+      "sousTitre": "Construire et piloter un processus de recrutement structuré, de l'analyse du besoin à la décision finale.",
+      "paragraphe": "Une formation pour maîtriser les étapes clés du recrutement, adopter une méthode efficace et sécuriser vos décisions, dans un contexte où les pratiques et les attentes des candidats évoluent.",
+      "reperes": [
+        {
+          "icone": "equipe",
+          "ligne1": "Formation",
+          "ligne2": "opérationnelle"
+        },
+        {
+          "icone": "cible",
+          "ligne1": "Public",
+          "ligne2": "RH, managers, recruteurs"
+        },
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "sujets": [
+        "Analyse du besoin",
+        "Définition du profil",
+        "Stratégie de recrutement",
+        "Rédaction des offres",
+        "Sélection des candidatures",
+        "Prise de décision"
+      ],
+      "competences": [
+        "Analyser et formaliser un besoin de recrutement",
+        "Structurer un processus de recrutement efficace",
+        "Évaluer les candidatures avec méthode",
+        "Sécuriser la prise de décision",
+        "Adopter les bonnes pratiques et limiter les biais"
+      ],
+      "altVisuel": "Une tasse noire, un stylo et une feuille de suivi du recrutement (besoin, sourcing, sélection, entretien, décision) posés sur un bureau",
+      "sourceTextes": "Sujets : cahier des charges, section 10. Sous-titre, paragraphe, repères et compétences : maquette validée (à relire par Stéphanie).",
+      "visuel": null
+    },
+    "sourcing-recrutement-digital": {
+      "famille": "recrutement",
+      "sousTitre": "Trouver les talents là où ils se trouvent.",
+      "sujets": [
+        "Stratégie de sourcing",
+        "LinkedIn",
+        "Recherche de profils",
+        "Approche directe",
+        "ATS",
+        "Outils digitaux"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "72% 55%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir.",
+      "paragraphe": "Développer des méthodes de recherche et d'approche adaptées aux nouveaux usages numériques."
+    },
+    "techniques-entretien-recrutement": {
+      "famille": "recrutement",
+      "sousTitre": "Au-delà du CV, identifier les compétences et le potentiel.",
+      "sujets": [
+        "Préparation de l'entretien",
+        "Techniques de questionnement",
+        "Écoute active",
+        "Évaluation des compétences",
+        "Biais cognitifs",
+        "Non-discrimination",
+        "Simulations d'entretien"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "72% 55%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir.",
+      "paragraphe": "Développer des techniques d'entretien permettant d'évaluer les candidats avec méthode et discernement."
+    },
+    "recrutement-et-ia": {
+      "famille": "recrutement",
+      "sousTitre": "Les outils évoluent. Les exigences aussi.",
+      "sujets": [
+        "IA appliquée au recrutement",
+        "Automatisation",
+        "Analyse des usages",
+        "Optimisation des processus",
+        "Biais et risques",
+        "Responsabilité du recruteur"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "72% 55%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir.",
+      "paragraphe": "Comprendre les transformations du recrutement et mobiliser l'intelligence artificielle de manière pertinente et responsable."
+    },
+    "marque-employeur-attractivite": {
+      "famille": "recrutement",
+      "sousTitre": "Donner envie de rejoindre l'entreprise.",
+      "sujets": [
+        "Identité employeur",
+        "Proposition de valeur",
+        "Communication RH",
+        "Attractivité",
+        "Attentes des candidats",
+        "Réputation employeur"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "72% 55%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir.",
+      "paragraphe": "Construire une proposition employeur cohérente et attractive."
+    },
+    "experience-candidat-onboarding-offboarding": {
+      "famille": "recrutement",
+      "sousTitre": "Le recrutement ne s'arrête pas à la signature du contrat.",
+      "sujets": [
+        "Parcours candidat",
+        "Points de contact",
+        "Communication candidat",
+        "Intégration",
+        "Expérience collaborateur",
+        "Fidélisation",
+        "Offboarding"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "72% 55%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir.",
+      "paragraphe": "Construire une expérience cohérente, du premier contact jusqu'au départ du collaborateur."
+    },
+    "projet-professionnel": {
+      "famille": "carrieres-employabilite",
+      "sousTitre": "Savoir où aller avant de chercher comment y parvenir.",
+      "sujets": [
+        "Connaissance de soi",
+        "Identification des compétences",
+        "Motivations",
+        "Aspirations",
+        "Exploration des métiers",
+        "Construction du projet professionnel"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "38% 40%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir."
+    },
+    "candidature-differenciante": {
+      "famille": "carrieres-employabilite",
+      "sousTitre": "Votre parcours mérite mieux qu'une simple liste d'expériences.",
+      "sujets": [
+        "CV",
+        "Lettre de motivation",
+        "Pitch de candidature",
+        "Valorisation des compétences",
+        "Personnalisation",
+        "ATS",
+        "Attentes des recruteurs"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "38% 40%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir."
+    },
+    "linkedin-personal-branding": {
+      "famille": "carrieres-employabilite",
+      "sousTitre": "Être visible ne suffit pas. Encore faut-il être identifiable.",
+      "sujets": [
+        "Optimisation du profil",
+        "Identité professionnelle",
+        "Visibilité",
+        "Référencement",
+        "Réseau",
+        "Stratégie de contenu",
+        "E-réputation"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "38% 40%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir."
+    },
+    "strategie-recherche-emploi": {
+      "famille": "carrieres-employabilite",
+      "sousTitre": "Chercher autrement pour multiplier les opportunités.",
+      "sujets": [
+        "Organisation de la recherche",
+        "Marché caché",
+        "Réseau professionnel",
+        "Identification des opportunités",
+        "Approche des entreprises",
+        "Candidatures spontanées",
+        "Suivi des démarches"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "38% 40%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir."
+    },
+    "reussir-ses-entretiens": {
+      "famille": "carrieres-employabilite",
+      "sousTitre": "Ne récitez pas votre parcours. Défendez votre valeur.",
+      "sujets": [
+        "Préparation",
+        "Pitch professionnel",
+        "Storytelling",
+        "Argumentation",
+        "Communication verbale et non verbale",
+        "Questions difficiles",
+        "Simulations d'entretien"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "38% 40%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir."
+    },
+    "negocier-sa-remuneration": {
+      "famille": "carrieres-employabilite",
+      "sousTitre": "Connaître sa valeur. Savoir la défendre.",
+      "sujets": [
+        "Analyse du marché",
+        "Positionnement salarial",
+        "Prétentions salariales",
+        "Techniques de négociation",
+        "Argumentation",
+        "Rémunération globale",
+        "Simulations"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "38% 40%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir."
+    },
+    "emploi-ere-ia": {
+      "famille": "carrieres-employabilite",
+      "sousTitre": "Les règles du recrutement changent. Apprenez à vous adapter.",
+      "sujets": [
+        "Évolution des pratiques de recrutement",
+        "ATS et outils numériques",
+        "Intelligence artificielle",
+        "Personnalisation des candidatures",
+        "Préparation aux entretiens avec l'IA",
+        "Esprit critique",
+        "Différenciation professionnelle"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "38% 40%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir."
+    },
+    "integration-professionnelle": {
+      "famille": "carrieres-employabilite",
+      "sousTitre": "Décrocher un emploi n'est que le début.",
+      "sujets": [
+        "Culture d'entreprise",
+        "Codes professionnels",
+        "Posture",
+        "Période d'intégration",
+        "Communication professionnelle",
+        "Compréhension de son manager",
+        "Développement de son autonomie"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "38% 40%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir."
+    },
+    "politique-ingenierie-formation": {
+      "famille": "formation-competences",
+      "sousTitre": "Passer d'une logique de formation à une stratégie de développement des compétences.",
+      "sujets": [
+        "Politique de formation",
+        "Analyse des besoins",
+        "Ingénierie de formation",
+        "Plan de développement des compétences",
+        "Pilotage",
+        "Évaluation"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "90% 80%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir."
+    },
+    "gepp-transformation-metiers": {
+      "famille": "formation-competences",
+      "sousTitre": "Les compétences d'aujourd'hui ne seront pas toutes celles de demain.",
+      "sujets": [
+        "Gestion des emplois et des parcours professionnels",
+        "Évolution des métiers",
+        "Cartographie des compétences",
+        "Analyse des écarts",
+        "Anticipation des besoins",
+        "Transformation des organisations"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "90% 80%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir."
+    },
+    "gestion-talents-mobilite": {
+      "famille": "formation-competences",
+      "sousTitre": "Identifier les potentiels et construire les trajectoires.",
+      "sujets": [
+        "Identification des talents",
+        "Développement des potentiels",
+        "Mobilité interne",
+        "Parcours professionnels",
+        "Fidélisation",
+        "Inclusion",
+        "Gestion des compétences"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "90% 80%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir."
+    },
+    "ingenierie-pedagogique": {
+      "famille": "formation-competences",
+      "sousTitre": "Faire apprendre autrement.",
+      "sujets": [
+        "Conception de formations",
+        "Objectifs pédagogiques",
+        "Progression pédagogique",
+        "Pédagogie active",
+        "Ludification",
+        "Études de cas",
+        "Évaluation des acquis"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "90% 80%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir."
+    },
+    "management-leadership": {
+      "famille": "formation-competences",
+      "sousTitre": "Comprendre les dynamiques managériales pour mieux travailler ensemble.",
+      "sujets": [
+        "Postures managériales",
+        "Leadership",
+        "Motivation",
+        "Feedback",
+        "Autonomie",
+        "Relation manager-collaborateur",
+        "Accompagnement du développement professionnel"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "90% 80%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir."
+    },
+    "communication-professionnelle": {
+      "famille": "formation-competences",
+      "sousTitre": "Communiquer pour mieux collaborer.",
+      "sujets": [
+        "Communication interne",
+        "Communication interpersonnelle",
+        "Écoute active",
+        "Feedback",
+        "Intelligence relationnelle",
+        "Communication collective",
+        "Adaptation aux interlocuteurs"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "90% 80%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir."
+    },
+    "conduite-du-changement": {
+      "famille": "formation-competences",
+      "sousTitre": "Accompagner les transformations plutôt que les subir.",
+      "sujets": [
+        "Analyse des transformations",
+        "Résistances au changement",
+        "Mobilisation des acteurs",
+        "Communication du changement",
+        "Accompagnement des équipes",
+        "Déploiement de nouvelles pratiques"
+      ],
+      "reperes": [
+        {
+          "icone": "reglages",
+          "ligne1": "Format",
+          "ligne2": "Modulable (selon vos besoins)"
+        },
+        {
+          "icone": "ecran",
+          "ligne1": "Présentiel",
+          "ligne2": "ou distanciel"
+        }
+      ],
+      "visuel": "90% 80%",
+      "sourceTextes": "Accroche, description et sujets : cahier des charges, sections 10 à 12. Compétences développées : à fournir."
+    }
+  }
+}

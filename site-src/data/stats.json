@@ -1,0 +1,33 @@
+{
+  "note": "Volumes annuels moyens estimés.",
+  "chiffres": [
+    {
+      "prefixe": "",
+      "valeur": 2019,
+      "depart": 1990,
+      "suffixe": "",
+      "libelle": "Création de SJ Conseil"
+    },
+    {
+      "prefixe": "",
+      "valeur": 15,
+      "depart": 0,
+      "suffixe": " ans",
+      "libelle": "D'expérience professionnelle"
+    },
+    {
+      "prefixe": "",
+      "valeur": 350,
+      "depart": 0,
+      "suffixe": "",
+      "libelle": "Personnes formées par an"
+    },
+    {
+      "prefixe": "",
+      "valeur": 800,
+      "depart": 0,
+      "suffixe": " h",
+      "libelle": "De formation par an"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "titre": "Ils me font confiance.",
+  "logos": [
+    {
+      "nom": "PPA Business School",
+      "source": "logo-PPA.png"
+    },
+    {
+      "nom": "PPA Sport",
+      "source": "logo-PPA-Sport.jpg"
+    },
+    {
+      "nom": "INSEEC",
+      "source": "logo-inseec.png"
+    },
+    {
+      "nom": "ENGDE",
+      "source": "logo-ENGDE.jpg"
+    },
+    {
+      "nom": "ISCOD",
+      "source": "logo-ISCOD.png"
+    },
+    {
+      "nom": "EFFICOM",
+      "source": "logo-EFFICOM.png"
+    },
+    {
+      "nom": "Epitech Digital",
+      "source": "logo-epitech-digital.jpeg"
+    },
+    {
+      "nom": "EFAB",
+      "source": "logo-EFAB.svg"
+    },
+    {
+      "nom": "Saint-Aspais Melun",
+      "source": "logo-Saint-Aspais.png"
+    },
+    {
+      "nom": "Paris Panthéon-Assas Université",
+      "source": "LOGO_W.png"
+    }
+  ]
+}

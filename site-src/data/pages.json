@@ -1,0 +1,220 @@
+{
+  "formats": {
+    "titre": "Apprendre autrement. Appliquer concrètement.",
+    "intro": "Parce que chaque public, chaque organisation et chaque objectif pédagogique sont différents, SJ Conseil propose plusieurs formats d'intervention.",
+    "liste": [
+      {
+        "nom": "Cours & modules d'enseignement",
+        "verbe": "Comprendre.",
+        "texte": "Des interventions intégrées aux cursus pédagogiques pour acquérir des connaissances, maîtriser les concepts et développer une expertise métier."
+      },
+      {
+        "nom": "Ateliers opérationnels",
+        "verbe": "Expérimenter.",
+        "texte": "Manipuler des outils, tester des méthodes et développer des compétences directement mobilisables."
+      },
+      {
+        "nom": "Simulations professionnelles",
+        "verbe": "S'entraîner.",
+        "texte": "Expérimenter des postures, prendre des décisions et bénéficier de retours constructifs dans des situations réalistes."
+      },
+      {
+        "nom": "Études de cas & challenges",
+        "verbe": "Résoudre.",
+        "texte": "Analyser des problématiques professionnelles, travailler individuellement ou collectivement et formuler des préconisations."
+      },
+      {
+        "nom": "Séminaires pédagogiques",
+        "verbe": "Collaborer.",
+        "texte": "Des temps forts d'apprentissage collectif permettant d'explorer une problématique, de mobiliser les compétences et de développer de nouvelles pratiques."
+      },
+      {
+        "nom": "Expériences immersives",
+        "verbe": "Transformer.",
+        "texte": "Des expériences pédagogiques originales développées dans The Dark Lab pour questionner ses pratiques et expérimenter de nouvelles façons de travailler.",
+        "lien": "/the-dark-lab/"
+      }
+    ],
+    "conclusion": [
+      "De l'intervention ponctuelle au parcours pédagogique complet, chaque formation s'adapte aux objectifs, au public et aux contraintes de l'organisation.",
+      "Présentiel ou distanciel, selon les modalités de l'intervention."
+    ]
+  },
+  "pedagogie": {
+    "titre": "Moins de théorie subie. Plus de compétences vécues.",
+    "intro": "Les participants deviennent acteurs de leur apprentissage.",
+    "liste": [
+      "Exercices individuels",
+      "Travaux collectifs",
+      "Études de cas",
+      "Simulations",
+      "Jeux de rôles",
+      "Défis",
+      "Mises en situation",
+      "Expérimentations",
+      "Temps de réflexion",
+      "Débriefings",
+      "Apports théoriques",
+      "Évaluations"
+    ],
+    "chapo": "Les interventions peuvent intégrer :",
+    "fin": "La pédagogie s'adapte aux objectifs et aux profils des participants.",
+    "signature": "Comprendre. Expérimenter. Appliquer."
+  },
+  "aPropos": {
+    "titre": "Stéphanie Beaufumé",
+    "textes": [
+      "J'ai fondé SJ Conseil avec une conviction : une formation doit transformer les pratiques, pas simplement transmettre des connaissances.",
+      "Issue du recrutement et de l'enseignement supérieur, j'accompagne aujourd'hui les entreprises et les établissements de formation dans le développement des compétences, l'employabilité et la transformation des métiers.",
+      "Formatrice RH et conférencière, je conçois des dispositifs pédagogiques qui associent expertise métier, expérimentation et innovation.",
+      "Avec The Dark Lab, j'explore une nouvelle manière d'apprendre et de travailler à l'ère de l'intelligence artificielle.",
+      "Mon objectif : permettre à chacun de comprendre les transformations en cours et de devenir acteur de son évolution professionnelle."
+    ],
+    "signature": "Dark Vador du recrutement",
+    "afournir": [
+      "Parcours professionnel détaillé",
+      "Expertises",
+      "Expérience de terrain",
+      "Photographies authentiques"
+    ]
+  },
+  "experts": {
+    "titre": "Des experts partenaires.",
+    "intro": [
+      "Quatre experts complémentaires renforcent l'offre de SJ Conseil.",
+      "Stéphanie reste l'interlocutrice principale : toutes les demandes passent par SJ Conseil."
+    ],
+    "nombre": 4
+  },
+  "references": {
+    "titre": "Références",
+    "intro": "Les entreprises et les établissements d'enseignement supérieur accompagnés par SJ Conseil.",
+    "note": "Aucune référence n'est affichée tant qu'elle n'est pas confirmée. Le site actuel présente 11 logos : leur affichage, les témoignages et les indicateurs de satisfaction sont à confirmer par Stéphanie avant publication."
+  },
+  "contact": {
+    "titre": "Construisons votre prochaine formation.",
+    "texte": [
+      "Vous êtes une entreprise, un organisme de formation ou un établissement d'enseignement supérieur ? Échangeons sur vos besoins et construisons une intervention adaptée à vos objectifs.",
+      "Parlons de votre projet. Je vous accompagne dans le choix et la conception d'une intervention adaptée à vos enjeux."
+    ],
+    "note": "La prise de rendez-vous en ligne sera ajoutée une fois l'outil choisi."
+  },
+  "faq": {
+    "titre": "Questions fréquentes",
+    "note": "Réponses rédigées à partir du cahier des charges. À valider par Stéphanie avant publication.",
+    "questions": [
+      [
+        "À quels publics s'adressent les formations ?",
+        "Aux entreprises, aux organismes de formation et aux établissements d'enseignement supérieur."
+      ],
+      [
+        "Les formations sont-elles personnalisables ?",
+        "Oui. Le catalogue est unique et modulable : chaque formation s'adapte aux objectifs, au public et aux contraintes de l'organisation. Les sujets abordés sont une base modulable."
+      ],
+      [
+        "Quels formats pédagogiques sont proposés ?",
+        "Cours et modules d'enseignement, ateliers opérationnels, simulations professionnelles, études de cas et challenges, séminaires pédagogiques et expériences immersives."
+      ],
+      [
+        "Les interventions peuvent-elles être réalisées à distance ?",
+        "Présentiel ou distanciel, selon les modalités de l'intervention."
+      ],
+      [
+        "Est-il possible d'intégrer une formation dans un cursus existant ?",
+        "Oui. Les cours et modules d'enseignement sont conçus pour s'intégrer aux cursus pédagogiques."
+      ],
+      [
+        "Est-il possible d'organiser un séminaire ?",
+        "Oui. Les séminaires pédagogiques font partie des formats proposés."
+      ],
+      [
+        "Quels sont les prérequis des expériences The Dark Lab ?",
+        "Ils varient selon l'expérience. Par exemple, Code DARK se pratique directement dans votre propre ChatGPT et Protocole 404 s'appuie sur Claude. Pour connaître les prérequis d'une expérience, contactez SJ Conseil."
+      ],
+      [
+        "Comment obtenir un programme détaillé ?",
+        "Depuis la page d'une formation, le bouton « Demander un programme » ouvre un e-mail à SJ Conseil. Vous pouvez aussi écrire directement."
+      ],
+      [
+        "Comment organiser une intervention ?",
+        "Écrivez à SJ Conseil en décrivant votre besoin. Chaque intervention est construite avec vous."
+      ],
+      [
+        "Comment obtenir un devis ?",
+        "Aucun tarif n'est affiché sur le site : chaque intervention étant adaptée, le devis est établi après un échange sur vos besoins."
+      ]
+    ]
+  },
+  "mentions": {
+    "titre": "Mentions légales",
+    "note": "Page à compléter. Les informations ci-dessous sont à fournir par Stéphanie : aucune n'est inventée.",
+    "champs": [
+      [
+        "Éditeur du site",
+        "SJ Conseil"
+      ],
+      [
+        "Forme juridique",
+        "À fournir"
+      ],
+      [
+        "Numéro SIRET",
+        "À fournir"
+      ],
+      [
+        "Adresse",
+        "À fournir"
+      ],
+      [
+        "Directrice de la publication",
+        "À fournir"
+      ],
+      [
+        "Contact",
+        "stephanie@sjconseil.fr"
+      ],
+      [
+        "Hébergeur du site",
+        "À confirmer (hébergement de production non encore choisi)"
+      ],
+      [
+        "Numéro de déclaration d'activité (organisme de formation)",
+        "À fournir"
+      ],
+      [
+        "Crédits des visuels et des photographies",
+        "À fournir"
+      ]
+    ]
+  },
+  "confidentialite": {
+    "titre": "Politique de confidentialité",
+    "note": "Page à compléter et à faire relire avant publication. Ce brouillon se limite à ce que fait le site aujourd'hui.",
+    "blocs": [
+      [
+        "Données collectées",
+        "Le site ne comporte pas de formulaire : les échanges se font par e-mail, à l'adresse stephanie@sjconseil.fr. Les données transmises par e-mail (nom, adresse e-mail, contenu du message) sont utilisées pour répondre à votre demande."
+      ],
+      [
+        "Polices de caractères",
+        "Les polices du site sont hébergées sur le site lui-même : aucune adresse IP n'est transmise à un service de polices extérieur."
+      ],
+      [
+        "Statistiques et cookies",
+        "À préciser : mesure d'audience éventuelle, cookies, durée de conservation."
+      ],
+      [
+        "Vos droits",
+        "À rédiger : droits d'accès, de rectification et de suppression, et contact pour les exercer."
+      ],
+      [
+        "Responsable du traitement",
+        "À fournir."
+      ]
+    ]
+  },
+  "erreur": {
+    "titre": "Cette page n'existe pas.",
+    "texte": "L'adresse est peut-être incorrecte, ou la page a été déplacée."
+  }
+}

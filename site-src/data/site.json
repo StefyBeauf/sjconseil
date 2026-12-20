@@ -1,0 +1,53 @@
+{
+  "nom": "SJ Conseil",
+  "nomFondatrice": "Stéphanie Beaufumé",
+  "domaine": "https://www.sjconseil.fr",
+  "email": "stephanie@sjconseil.fr",
+  "linkedin": "https://www.linkedin.com/in/stephaniebeaufume/",
+  "accesParticipant": "https://thedarklab.vercel.app/acces",
+  "apercuNonIndexe": true,
+  "accueil": {
+    "titreCache": "SJ Conseil : formation, RH et transformation des métiers",
+    "mention": "Formation · RH · Transformation des métiers",
+    "porteDarkLab": {
+      "titre": "The Dark Lab",
+      "texte": "Des expériences immersives pour repenser le travail.",
+      "lien": "/the-dark-lab/"
+    },
+    "porteRh": {
+      "titre": "Recrutement, carrières & formation",
+      "texte": "Développer les talents et les compétences.",
+      "lien": "/formations/"
+    },
+    "signature": [
+      "Je ne forme pas simplement aux métiers.",
+      "Je prépare à leur évolution."
+    ],
+    "fondatrice": {
+      "bouton": "Découvrir mon parcours"
+    },
+    "contactFinal": {
+      "question": "ET MAINTENANT ?",
+      "titre": "La suite s'écrit ensemble.",
+      "texte": "Un projet de formation, une conférence, un défi pédagogique ? Parlons-en.",
+      "bouton": "Échangeons sur votre projet"
+    },
+    "contact": {
+      "titre": "Construisons votre prochaine formation.",
+      "texte": "Parlons de votre projet. Je vous accompagne dans le choix et la conception d'une intervention adaptée à vos enjeux."
+    },
+    "manifeste": {
+      "titre": "Le monde du travail se transforme. Ne formons pas ceux qui le feront vivre avec les méthodes d'hier.",
+      "nom": "Stéphanie Beaufumé",
+      "role": "Formatrice RH, IA & transformation des métiers. Conférencière.",
+      "paragraphes": [
+        "En 2019, j'ai créé SJ Conseil avec une conviction : la formation ne doit pas simplement transmettre des connaissances. Elle doit provoquer des déclics, ouvrir de nouvelles perspectives et transformer les pratiques professionnelles.",
+        "Du recrutement à l'intelligence artificielle, du développement des talents à l'évolution des métiers, je conçois et anime des formations, des conférences et des expériences pédagogiques qui bousculent les habitudes et préparent aux défis de demain.",
+        "Mon franc-parler, mon énergie, ma créativité et ma touche d'humour font partie intégrante de ma pédagogie. J'aime questionner les certitudes, sortir des cadres établis et faire de chaque intervention une expérience dont on se souvient.",
+        "Avec The Dark Lab, je pousse cette ambition encore plus loin en explorant la place de l'humain dans un monde du travail redéfini par l'intelligence artificielle."
+      ],
+      "devise": "Sérieuse sur le fond. Audacieuse sur la forme.",
+      "signature": "C'est ma personnalité. C'est ma pédagogie. C'est l'ADN de SJ Conseil."
+    }
+  }
+}
