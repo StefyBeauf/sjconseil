@@ -1,6 +1,6 @@
 # Prépare les images de l'accueil (photos, logos, portrait) à partir de docs/docs/.
 # Utilisation : python3 site-src/images.py  puis  node site-src/build.mjs
-import json, shutil, subprocess, tempfile
+import json, shutil, subprocess, tempfile, unicodedata
 from pathlib import Path
 from PIL import Image, ImageChops, ImageOps, ImageFilter, ImageStat
 
@@ -27,10 +27,24 @@ def declinaisons(image, nom, largeurs):
         reduite.save(sortie / f"{nom}-{l}.webp", quality=78, method=6)
     return {"largeurs": tailles, "l": tailles[-1], "h": round(image.height * tailles[-1] / image.width)}
 
-manifeste = {"photos": {}, "logos": {}}
+def trouver(dossier, nom):
+    """Retrouve un fichier quelle que soit la façon dont ses accents sont encodés (NFC ou NFD)."""
+    cle = unicodedata.normalize("NFC", nom)
+    return next(p for p in dossier.iterdir() if unicodedata.normalize("NFC", p.name) == cle)
+
+shutil.rmtree(sortie)
+sortie.mkdir()
+manifeste = {"photos": {}, "logos": {}, "experiences": {}}
+
+for f in sorted((sources / "experiences").glob("*.webp")):
+    image = ouvrir(f)
+    r, v, b = ImageStat.Stat(image.resize((64, 36))).median
+    info = declinaisons(image, f"exp-{f.stem}", [640, 1100, 1672])
+    info["teinte"] = "#%02x%02x%02x" % (int(r * 0.7), int(v * 0.7), int(b * 0.7))
+    manifeste["experiences"][f.stem] = info
 
 for p in json.loads((donnees / "gallery.json").read_text())["photos"]:
-    manifeste["photos"][p["id"]] = declinaisons(ouvrir(sources / "photos-terrain" / p["source"]), p["id"], [480, 800, 1400])
+    manifeste["photos"][p["id"]] = declinaisons(ouvrir(trouver(sources / "photos-terrain", p["source"])), p["id"], [480, 800, 1400])
 
 manifeste["portrait"] = declinaisons(ouvrir(sources / "logos" / "Photo Stephanie.png"), "portrait", [480, 800, 1024])
 
@@ -151,3 +165,6 @@ for logo in json.loads((donnees / "references.json").read_text())["logos"]:
     manifeste["logos"][logo["source"]] = {"fichier": f"{nom}.webp", "l": image.width, "h": image.height}
 
 (donnees / "images.json").write_text(json.dumps(manifeste, indent=2, ensure_ascii=False) + "\n")
+
+# Même visuel que le premier écran, en plus léger.
+ouvrir(racine / "site" / "assets" / "fond-accueil.webp").convert("RGB").save(racine / "site" / "assets" / "fond-accueil.avif", quality=78, speed=4)

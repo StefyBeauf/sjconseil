@@ -1,5 +1,5 @@
 {
-  "titre": "Ils me font confiance.",
+  "titre": "Quelques références",
   "logos": [
     {
       "nom": "PPA Business School",
@@ -40,6 +40,15 @@
     {
       "nom": "Paris Panthéon-Assas Université",
       "source": "LOGO_W.png"
+    },
+    {
+      "nom": "EDC Paris Business School",
+      "source": "logo-EDC.webp"
+    },
+    {
+      "nom": "Cerfal",
+      "source": "logo-CERFAL.jpg"
     }
-  ]
+  ],
+  "secteurs": "Banque · Formation professionnelle · Enseignement supérieur"
 }

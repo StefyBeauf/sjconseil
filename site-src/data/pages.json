@@ -62,21 +62,197 @@
     "signature": "Comprendre. Expérimenter. Appliquer."
   },
   "aPropos": {
-    "titre": "Stéphanie Beaufumé",
-    "textes": [
-      "J'ai fondé SJ Conseil avec une conviction : une formation doit transformer les pratiques, pas simplement transmettre des connaissances.",
-      "Issue du recrutement et de l'enseignement supérieur, j'accompagne aujourd'hui les entreprises et les établissements de formation dans le développement des compétences, l'employabilité et la transformation des métiers.",
-      "Formatrice RH et conférencière, je conçois des dispositifs pédagogiques qui associent expertise métier, expérimentation et innovation.",
-      "Avec The Dark Lab, j'explore une nouvelle manière d'apprendre et de travailler à l'ère de l'intelligence artificielle.",
-      "Mon objectif : permettre à chacun de comprendre les transformations en cours et de devenir acteur de son évolution professionnelle."
+    "titre": "À propos de Stéphanie Beaufumé",
+    "sections": [
+      {
+        "surtitre": "QUI JE SUIS",
+        "blocs": [
+          {
+            "type": "citation",
+            "lignes": [
+              "Sérieuse sur le fond. Audacieuse sur la forme."
+            ]
+          },
+          {
+            "type": "citation",
+            "lignes": [
+              "Stéphanie Beaufumé"
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "Formatrice RH, IA & transformation des métiers. Conférencière."
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "Depuis 2011, mon parcours professionnel se construit autour d'un même fil conducteur : l'humain et son évolution dans le monde du travail."
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "En 2019, j'ai créé SJ Conseil avec une conviction : la formation doit dépasser la simple transmission de connaissances."
+            ]
+          }
+        ]
+      },
+      {
+        "surtitre": "MON PARCOURS",
+        "blocs": [
+          {
+            "type": "texte",
+            "lignes": [
+              "Mon parcours m'a conduite à évoluer dans les univers du recrutement, de l'enseignement supérieur, de l'accompagnement professionnel et de la formation."
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "Ces expériences m'ont permis de développer un regard croisé sur les attentes des entreprises, les compétences recherchées et les besoins des personnes qui construisent ou font évoluer leur parcours professionnel."
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "Aujourd'hui, je mets cette double lecture au service de formations concrètes, professionnalisantes et adaptées aux transformations du monde du travail."
+            ]
+          }
+        ]
+      },
+      {
+        "surtitre": "MA CONVICTION",
+        "blocs": [
+          {
+            "type": "citation",
+            "lignes": [
+              "Je ne forme pas simplement aux métiers.",
+              "Je prépare à leur évolution."
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "Les métiers évoluent. Les compétences se transforment. Les méthodes de travail se réinventent."
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "La formation ne peut pas rester immobile."
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "Je crois en une pédagogie qui aide à comprendre, à expérimenter, à questionner ses certitudes et à devenir acteur de son évolution professionnelle."
+            ]
+          }
+        ]
+      },
+      {
+        "surtitre": "MA PÉDAGOGIE",
+        "blocs": [
+          {
+            "type": "texte",
+            "lignes": [
+              "Je conçois mes formations comme de véritables expériences d'apprentissage."
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "Études de cas, simulations, mises en situation, intelligence collective, ludification et outils numériques : je mobilise différentes approches pour rendre les apprentissages vivants et directement applicables."
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "Mon objectif n'est pas uniquement de transmettre des connaissances, mais de faire évoluer les pratiques."
+            ]
+          },
+          {
+            "type": "citation",
+            "lignes": [
+              "J'aime transmettre. Mais surtout, j'aime provoquer des déclics."
+            ]
+          }
+        ]
+      },
+      {
+        "surtitre": "AU-DELÀ DU PARCOURS",
+        "blocs": [
+          {
+            "type": "texte",
+            "lignes": [
+              "Il y a aussi la personnalité derrière la formatrice."
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "Les voyages, le sport, la Formule 1 et l'univers de Dark Vador font partie de mes passions."
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "J'aime découvrir de nouveaux horizons, me challenger, observer, expérimenter et sortir des sentiers battus."
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "Un franc-parler assumé, une énergie communicative, une créativité sans cesse renouvelée et une touche d'humour : ma personnalité fait partie intégrante de ma pédagogie."
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "Je prends mon métier très au sérieux, sans nécessairement me prendre trop au sérieux."
+            ]
+          }
+        ]
+      },
+      {
+        "surtitre": "POURQUOI THE DARK LAB ?",
+        "blocs": [
+          {
+            "type": "texte",
+            "lignes": [
+              "L'intelligence artificielle transforme profondément notre environnement professionnel."
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "Mais au-delà des outils, elle soulève une question essentielle : quelle place souhaitons-nous donner à l'humain dans le monde du travail de demain ?"
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "C'est de cette réflexion qu'est né The Dark Lab."
+            ]
+          },
+          {
+            "type": "texte",
+            "lignes": [
+              "Un espace d'expérimentation, de réflexion et de création, conçu pour accompagner l'évolution des métiers et des compétences à travers six expériences pédagogiques immersives."
+            ]
+          },
+          {
+            "type": "citation",
+            "lignes": [
+              "L'intelligence artificielle est le sujet. L'intelligence humaine reste au cœur de l'expérience."
+            ]
+          }
+        ]
+      }
     ],
-    "signature": "Dark Vador du recrutement",
-    "afournir": [
-      "Parcours professionnel détaillé",
-      "Expertises",
-      "Expérience de terrain",
-      "Photographies authentiques"
-    ]
+    "lien": "Découvrir The Dark Lab"
   },
   "experts": {
     "titre": "Des experts partenaires.",

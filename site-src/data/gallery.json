@@ -4,25 +4,39 @@
   "bouton": "Découvrir mes réalisations",
   "photos": [
     {
-      "id": "amphi-conference",
-      "source": "a3435706-c357-4257-8830-420797b74ea5.JPG",
-      "alt": "Stéphanie Beaufumé intervient debout devant un amphithéâtre, face à un écran « BESTCoach ».",
+      "id": "table-ronde",
+      "source": "1169cd0f-fd65-40fb-a4d7-d71e8dfbca06.jpg",
+      "alt": "Table ronde « L'IA et l'éthique dans les RH » : des intervenants assis face à une salle d'étudiants.",
       "legende": "",
-      "cadrage": "50% 58%"
+      "cadrage": "50% 42%"
     },
     {
       "id": "atelier-controle-social",
       "source": "atelier-ia-controle-social.jpg",
       "alt": "Table d'atelier couverte de notes adhésives, avec une feuille « Contrôle social ».",
       "legende": "",
-      "cadrage": "50% 62%"
+      "cadrage": "50% 48%"
     },
     {
-      "id": "briques",
-      "source": "IMG_5928 2.HEIC",
-      "alt": "Des mains autour d'un tas de briques de construction sur une table d'atelier.",
+      "id": "amphi-conference",
+      "source": "a3435706-c357-4257-8830-420797b74ea5.JPG",
+      "alt": "Stéphanie Beaufumé intervient debout devant un amphithéâtre, face à un écran « BESTCoach ».",
       "legende": "",
-      "cadrage": "50% 50%"
+      "cadrage": "50% 52%"
+    },
+    {
+      "id": "matinale-equipe",
+      "source": "matinale-ia-equipe.jpg",
+      "alt": "Un groupe de quatre personnes pose dans une salle pendant une matinée sur l'IA.",
+      "legende": "",
+      "cadrage": "40% 45%"
+    },
+    {
+      "id": "cartes-metiers",
+      "source": "atelier-developpement-rh.jpeg",
+      "alt": "Cartes d'atelier « Développement RH », « Paie », « Juridique » et « RH opérationnel ».",
+      "legende": "",
+      "cadrage": "50% 12%"
     },
     {
       "id": "intervention-ia",
@@ -32,37 +46,37 @@
       "cadrage": "40% 45%"
     },
     {
-      "id": "ile-des-carrieres",
-      "source": "IMG_3662.HEIC",
-      "alt": "Diapositive de participants : « Notre expérience de management sur L'Île des Carrières ».",
-      "legende": "",
-      "cadrage": "48% 40%"
-    },
-    {
-      "id": "travail-de-groupe",
-      "source": "IMG_1602.HEIC",
-      "alt": "Des étudiants travaillent en groupe, assis face à face dans une salle.",
-      "legende": "",
-      "cadrage": "50% 62%"
-    },
-    {
-      "id": "amphi-candidater",
-      "source": "IMG_1182.heic",
-      "alt": "Des étudiants assis en amphithéâtre face à une présentation « Candidater à l'ère de l'IA ».",
+      "id": "webinaire-afec",
+      "source": "Fond d'écran TEAMS - webinaire (1).jpg",
+      "alt": "Visuel du webinaire Groupe AFEC avec Stéphanie Beaufumé, « Dark Vador du recrutement ».",
       "legende": "",
       "cadrage": "50% 50%"
     },
     {
-      "id": "cartes-metiers",
-      "source": "atelier-developpement-rh.jpeg",
-      "alt": "Cartes d'atelier « Développement RH », « Paie », « Juridique » et « RH opérationnel ».",
+      "id": "atelier-cartes",
+      "source": "IMG_8601.JPG",
+      "alt": "Jeu de cartes pédagogiques disposé sur une table pendant un atelier.",
       "legende": "",
-      "cadrage": "50% 2%"
+      "cadrage": "50% 36%"
     },
     {
-      "id": "restitution",
-      "source": "restitution-etudiants.jpeg",
-      "alt": "Un groupe présente un tableau devant des participants équipés d'ordinateurs.",
+      "id": "salle-en-u",
+      "source": "groupe-formation-rh.jpg",
+      "alt": "Des participants réunis autour de tables disposées en U.",
+      "legende": "",
+      "cadrage": "50% 55%"
+    },
+    {
+      "id": "session-equipe",
+      "source": "session-travail-equipe.jpeg",
+      "alt": "Trois participants travaillent ensemble sur leurs ordinateurs.",
+      "legende": "",
+      "cadrage": "50% 52%"
+    },
+    {
+      "id": "conference-rh",
+      "source": "conference-ia-rh.jpeg",
+      "alt": "Des intervenants et des participants écoutent une présentation projetée.",
       "legende": "",
       "cadrage": "50% 55%"
     },
@@ -71,27 +85,9 @@
       "source": "animation-amphi-etudiants.JPG",
       "alt": "Une intervenante debout anime une séance face à des étudiants attablés.",
       "legende": "",
-      "cadrage": "40% 55%"
-    },
-    {
-      "id": "cours-ia",
-      "source": "intervention-groupe-etudiants.JPG",
-      "alt": "Une salle remplie d'étudiants suit une présentation projetée à l'écran.",
-      "legende": "",
-      "cadrage": "50% 45%"
-    },
-    {
-      "id": "salle-en-u",
-      "source": "groupe-formation-rh.jpg",
-      "alt": "Des participants réunis autour de tables disposées en U.",
-      "legende": "",
-      "cadrage": "50% 55%"
+      "cadrage": "40% 50%"
     }
   ],
   "surtitre": "La formation en action",
-  "sousTitre": "Un aperçu des expériences pédagogiques signées SJ Conseil.",
-  "accroche": [
-    "Je forme aux métiers d'aujourd'hui.",
-    "Je prépare aux transformations de demain."
-  ]
+  "sousTitre": "Un aperçu des expériences pédagogiques signées SJ Conseil."
 }

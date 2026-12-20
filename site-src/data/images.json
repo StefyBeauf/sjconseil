@@ -1,13 +1,13 @@
 {
   "photos": {
-    "amphi-conference": {
+    "table-ronde": {
       "largeurs": [
         480,
         800,
-        1200
+        828
       ],
-      "l": 1200,
-      "h": 1600
+      "l": 828,
+      "h": 1361
     },
     "atelier-controle-social": {
       "largeurs": [
@@ -18,16 +18,16 @@
       "l": 1400,
       "h": 1867
     },
-    "briques": {
+    "amphi-conference": {
       "largeurs": [
         480,
         800,
-        1400
+        1200
       ],
-      "l": 1400,
-      "h": 1867
+      "l": 1200,
+      "h": 1600
     },
-    "intervention-ia": {
+    "matinale-equipe": {
       "largeurs": [
         480,
         800,
@@ -35,33 +35,6 @@
       ],
       "l": 1400,
       "h": 1050
-    },
-    "ile-des-carrieres": {
-      "largeurs": [
-        480,
-        800,
-        1400
-      ],
-      "l": 1400,
-      "h": 1050
-    },
-    "travail-de-groupe": {
-      "largeurs": [
-        480,
-        800,
-        1400
-      ],
-      "l": 1400,
-      "h": 1867
-    },
-    "amphi-candidater": {
-      "largeurs": [
-        480,
-        800,
-        1400
-      ],
-      "l": 1400,
-      "h": 1867
     },
     "cartes-metiers": {
       "largeurs": [
@@ -72,7 +45,7 @@
       "l": 1170,
       "h": 2080
     },
-    "restitution": {
+    "intervention-ia": {
       "largeurs": [
         480,
         800,
@@ -81,25 +54,52 @@
       "l": 1400,
       "h": 1050
     },
-    "animation-amphi": {
+    "webinaire-afec": {
       "largeurs": [
         480,
         800,
         1400
       ],
       "l": 1400,
-      "h": 1050
+      "h": 788
     },
-    "cours-ia": {
+    "atelier-cartes": {
       "largeurs": [
         480,
         800,
-        1400
+        1200
       ],
-      "l": 1400,
-      "h": 1050
+      "l": 1200,
+      "h": 1600
     },
     "salle-en-u": {
+      "largeurs": [
+        480,
+        800,
+        1400
+      ],
+      "l": 1400,
+      "h": 1050
+    },
+    "session-equipe": {
+      "largeurs": [
+        480,
+        800,
+        1200
+      ],
+      "l": 1200,
+      "h": 1600
+    },
+    "conference-rh": {
+      "largeurs": [
+        480,
+        800,
+        1280
+      ],
+      "l": 1280,
+      "h": 1707
+    },
+    "animation-amphi": {
       "largeurs": [
         480,
         800,
@@ -159,6 +159,78 @@
       "fichier": "logo-w.webp",
       "l": 381,
       "h": 200
+    },
+    "logo-EDC.webp": {
+      "fichier": "logo-edc.webp",
+      "l": 296,
+      "h": 66
+    },
+    "logo-CERFAL.jpg": {
+      "fichier": "logo-cerfal.webp",
+      "l": 308,
+      "h": 200
+    }
+  },
+  "experiences": {
+    "alliance-des-intelligences": {
+      "largeurs": [
+        640,
+        1100,
+        1672
+      ],
+      "l": 1672,
+      "h": 941,
+      "teinte": "#2a1d15"
+    },
+    "code-dark": {
+      "largeurs": [
+        640,
+        1100,
+        1672
+      ],
+      "l": 1672,
+      "h": 941,
+      "teinte": "#1e1006"
+    },
+    "destination-2040": {
+      "largeurs": [
+        640,
+        1100,
+        1672
+      ],
+      "l": 1672,
+      "h": 941,
+      "teinte": "#382c25"
+    },
+    "le-monde-a-change": {
+      "largeurs": [
+        640,
+        1100,
+        1672
+      ],
+      "l": 1672,
+      "h": 941,
+      "teinte": "#1e150b"
+    },
+    "protocole-404": {
+      "largeurs": [
+        640,
+        1100,
+        1671
+      ],
+      "l": 1671,
+      "h": 941,
+      "teinte": "#2a170a"
+    },
+    "zone-rouge": {
+      "largeurs": [
+        640,
+        1100,
+        1671
+      ],
+      "l": 1671,
+      "h": 941,
+      "teinte": "#240702"
     }
   },
   "portrait": {
