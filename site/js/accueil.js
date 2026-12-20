@@ -201,3 +201,38 @@
     placer();
   }
 })();
+
+// Frise de logos : défilement très lent, arrêté au survol, au focus, au toucher ou par le bouton.
+(() => {
+  const cadre = document.querySelector("[data-defile]");
+  if (!cadre || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const fenetre = cadre.querySelector(".defile__fenetre");
+  const piste = cadre.querySelector(".defile__piste");
+  const pause = cadre.querySelector("[data-pause]");
+  const largeur = piste.scrollWidth;
+  [...piste.children].forEach((li) => {
+    const copie = li.cloneNode(true);
+    copie.setAttribute("aria-hidden", "true");
+    piste.appendChild(copie);
+  });
+  let arret = false, retenu = false, position = 0, avant = null, reprise;
+  const avancer = (t) => {
+    const ecoule = avant === null ? 0 : Math.min(t - avant, 100);
+    avant = t;
+    if (!arret && !retenu) {
+      if (Math.abs(fenetre.scrollLeft - position) > 2) position = fenetre.scrollLeft;
+      position = (position + ecoule * 0.022) % largeur;
+      fenetre.scrollLeft = position;
+    }
+    requestAnimationFrame(avancer);
+  };
+  pause.hidden = false;
+  pause.addEventListener("click", () => { arret = !arret; pause.textContent = arret ? "Lecture" : "Pause"; });
+  fenetre.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") retenu = true; });
+  fenetre.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") retenu = false; });
+  fenetre.addEventListener("focusin", () => { retenu = true; });
+  fenetre.addEventListener("focusout", () => { retenu = false; });
+  fenetre.addEventListener("touchstart", () => { clearTimeout(reprise); retenu = true; }, { passive: true });
+  fenetre.addEventListener("touchend", () => { reprise = setTimeout(() => { retenu = false; }, 4000); }, { passive: true });
+  requestAnimationFrame(avancer);
+})();

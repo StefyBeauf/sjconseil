@@ -1,6 +1,6 @@
 // Génère les pages du dossier site/ à partir des fichiers de site-src/data/.
 // Utilisation : node site-src/build.mjs   (aucune dépendance à installer)
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -24,66 +24,92 @@ const mail = (sujet) => `mailto:${site.email}?subject=${encodeURIComponent(sujet
 
 const ICONES = {
   fleche: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
-  retour: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>',
-  coche: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-  equipe: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="20" cy="13" r="5"/><circle cx="9" cy="17" r="3.5"/><circle cx="31" cy="17" r="3.5"/><path d="M11 33v-3a9 9 0 0 1 18 0v3M3 30v-1.5a6 6 0 0 1 6-6M37 30v-1.5a6 6 0 0 0-6-6"/></svg>',
-  cible: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="8"/><circle cx="20" cy="20" r="2"/></svg>',
-  reglages: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 12h28M6 20h28M6 28h28"/><circle cx="26" cy="12" r="3" fill="var(--ivoire)"/><circle cx="14" cy="20" r="3" fill="var(--ivoire)"/><circle cx="24" cy="28" r="3" fill="var(--ivoire)"/></svg>',
-  ecran: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="7" width="30" height="20" rx="2"/><path d="M14 33h12M20 27v6"/></svg>',
-  horloge: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="14"/><path d="M20 11v9l6 4"/></svg>',
-  onde: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="2.5"/><path d="M14 14a8.5 8.5 0 0 0 0 12M26 14a8.5 8.5 0 0 1 0 12M9 9.5a15 15 0 0 0 0 21M31 9.5a15 15 0 0 1 0 21"/></svg>',
 };
+const FLECHE = `<span class="fleche">${ICONES.fleche}</span>`;
+// Typographie française : espaces insécables, et **texte** devient un accent.
+const typo = (t) => esc(t)
+  .replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) (h\b|heures\b)/g, "$1\u00a0$2")
+  .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+const exterieur = ' target="_blank" rel="noopener"';
+const bouton = (texte, lien, classe = "", attrs = "") => `<a class="bouton${classe}" href="${esc(lien)}"${attrs}>${typo(texte)} ${FLECHE}</a>`;
+const lien = (texte, url, attrs = "") => `<a class="lien" href="${esc(url)}"${attrs}><span>${typo(texte)}</span> ${FLECHE}</a>`;
+const contact = (sujet) => `/contact/?sujet=${encodeURIComponent(sujet)}`;
+const images = lire("images.json");
 
-const styleTuile = (e) => `background: url('/assets/visuels/tuile-${e.slug}.webp') center top / cover no-repeat, var(--fond)`;
+const VIDE = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+const jeu = (nom, info, ext) => info.largeurs.map((l) => `/assets/accueil/${nom}-${l}.${ext} ${l}w`).join(", ");
+function visuel(nom, info, alt, tailles, { prioritaire = false, classe = "" } = {}) {
+  const repli = `/assets/accueil/${nom}-${info.largeurs.at(-1)}.webp`;
+  return `<picture><source type="image/avif" srcset="${jeu(nom, info, "avif")}" sizes="${tailles}"><img${classe ? ` class="${classe}"` : ""} src="${repli}" srcset="${jeu(nom, info, "webp")}" sizes="${tailles}" width="${info.l}" height="${info.h}" alt="${esc(alt)}" decoding="async"${prioritaire ? ' fetchpriority="high"' : ' loading="lazy"'}></picture>`;
+}
+// Image chargée par script quand elle approche de l'écran (carrousel de l'accueil).
+function differee(nom, info, alt, tailles) {
+  const repli = `/assets/accueil/${nom}-${info.largeurs[0]}.webp`;
+  const commun = `sizes="${tailles}" width="${info.l}" height="${info.h}" alt="${esc(alt)}" decoding="async"`;
+  return `<picture class="differe"><source type="image/avif" data-srcset="${jeu(nom, info, "avif")}" sizes="${tailles}"><img src="${VIDE}" data-src="${repli}" data-srcset="${jeu(nom, info, "webp")}" ${commun}></picture><noscript><span class="sans-script"><img src="${repli}" srcset="${jeu(nom, info, "webp")}" ${commun}></span></noscript>`;
+}
+
+const ORGANISATION = {
+  "@context": "https://schema.org", "@type": "Organization", name: site.nom, url: `${site.domaine}/`,
+  email: site.email, foundingDate: "2019", founder: { "@type": "Person", name: site.nomFondatrice }, sameAs: [site.linkedin],
+};
+const cours = (nom, description, chemin) => ({
+  "@context": "https://schema.org", "@type": "Course", name: nom, description, url: `${site.domaine}${chemin}`,
+  provider: { "@type": "Organization", name: site.nom, sameAs: `${site.domaine}/` },
+});
+
+/* ---------- Composants partagés ---------- */
+const NAV = [["Accueil", "/", "accueil"], ["The Dark Lab", "/the-dark-lab/", "lab"], ["Recrutement, carrières & formation", "/formations/", "rh"], ["Références", "/references/", "references"], ["À propos", "/a-propos/", "apropos"]];
 
 function entete(theme, courant) {
-  const lab_ = theme === "noir";
-  const liens = lab_
-    ? [["Accueil", "/", "accueil"], ["Expériences", "/the-dark-lab/", "lab"], ["À propos", "/a-propos/", "apropos"]]
-    : [["Accueil", "/", "accueil"], ["The Dark Lab", "/the-dark-lab/", "lab"], ["Recrutement, carrières & formation", "/formations/", "rh"], ["Références", "/references/", "references"], ["À propos", "/a-propos/", "apropos"]];
-  const marque = lab_
-    ? `<a class="marque-lab" href="/the-dark-lab/" aria-label="The Dark Lab, par SJ Conseil">The Dark Lab</a>`
-    : `<a class="logo" href="/"><img src="/assets/logo-sjconseil-noir.png" alt="SJ Conseil, accueil" width="261" height="135"></a>`;
-  const bouton = lab_
-    ? `<a class="btn btn--contour" href="${esc(site.accesParticipant)}" rel="noopener">Accès participant ${ICONES.fleche}</a>`
-    : `<a class="btn btn--noir" href="/contact/">Me contacter ${ICONES.fleche}</a>`;
+  const logo = theme === "noir" ? "logo-sjconseil-blanc.png" : "logo-sjconseil-noir.png";
+  const li = ([t, h, id], classe = "") => `        <li${classe}><a href="${h}"${id === courant ? ' aria-current="page"' : ""}>${esc(t)}</a></li>`;
   return `<a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="entete">
   <div class="entete__in">
-    ${marque}
+    <a class="logo" href="/"><img src="/assets/${logo}" alt="SJ Conseil, accueil" width="261" height="135"></a>
     <nav class="nav-principale" id="menu" data-nav aria-label="Navigation principale">
       <ul>
-${liens.map(([t, h, id]) => `        <li><a href="${h}"${id === courant ? ' aria-current="page"' : ""}>${esc(t)}</a></li>`).join("\n")}
+${NAV.map((x) => li(x)).join("\n")}
+${li(["Me contacter", "/contact/", "contact"], ' class="nav-contact"')}
       </ul>
     </nav>
-    ${bouton}
+    <a class="btn btn--noir" href="/contact/">Me contacter ${ICONES.fleche}</a>
     <button class="nav-bouton" type="button" data-nav-bouton aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>`;
 }
 
 function pied(theme) {
-  return `<footer class="pied">
-  <div class="pied__in">
-    <p class="discret">SJ Conseil · Organisme de formation · Recrutement, carrières & formation · The Dark Lab</p>
-    <nav aria-label="Liens du pied de page">
-      <ul>
-        <li><a href="/formats-pedagogiques/">Formats pédagogiques</a></li>
-        <li><a href="/pedagogie/">Pédagogie</a></li>
-        <li><a href="/experts-partenaires/">Experts partenaires</a></li>
-        <li><a href="/faq/">FAQ</a></li>
-        <li><a href="/contact/">Contact</a></li>
-        <li><a href="mailto:${site.email}">${site.email}</a></li>
-        <li><a href="${esc(site.linkedin)}" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
-      </ul>
+  const a = (t, h, attrs = "") => `<li><a href="${esc(h)}"${attrs}>${esc(t)}</a></li>`;
+  return `<footer class="colophon">
+  <div class="large colophon__grille">
+    <div class="colophon__marque">
+      <img src="/assets/logo-sjconseil-blanc.png" alt="SJ Conseil" width="261" height="135" loading="lazy">
+      <p>Organisme de formation · Recrutement, carrières & formation · The Dark Lab</p>
+    </div>
+    <div>
+      <h2>Coordonnées</h2>
+      <ul>${a(site.email, `mailto:${site.email}`)}${a("LinkedIn", site.linkedin, exterieur)}${theme === "noir" ? a("Accès participant", site.accesParticipant, exterieur) : ""}</ul>
+    </div>
+    <nav aria-labelledby="p-legal">
+      <h2 id="p-legal">Informations légales</h2>
+      <ul>${a("Mentions légales", "/mentions-legales/")}${a("Politique de confidentialité", "/confidentialite/")}</ul>
     </nav>
-    <p class="discret petit"><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Politique de confidentialité</a></p>
   </div>
 </footer>`;
 }
 
-function page({ chemin, titre, description, theme, courant, corps, fichier, styles = [], scripts = [], prioritaire }) {
+// Sur l'accueil, les styles sont intégrés à la page pour ne pas retarder le premier écran.
+function feuilles(chemin, liste) {
+  if (chemin !== "/") return liste.map((h) => `<link rel="stylesheet" href="${h}">\n`).join("");
+  return `<style>\n${liste.map((h) => readFileSync(join(racine, "site", h), "utf8")).join("\n")}</style>\n`;
+}
+
+function page({ chemin, titre, description, theme, courant, corps, fichier, styles = [], scripts = [], prioritaire, donnees }) {
   const canon = `${site.domaine}${chemin}`;
+  // L'arrivée depuis l'accueil est signalée avant le premier rendu, pour prolonger la transition.
+  const arrivee = `document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000)document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}`;
   const html = `<!doctype html>
 <html lang="fr">
 <head>
@@ -95,15 +121,14 @@ ${site.apercuNonIndexe ? '<meta name="robots" content="noindex, nofollow">\n' : 
 <meta name="theme-color" content="${theme === "noir" ? "#0a0a0a" : "#f7f3ec"}">
 <link rel="preload" href="/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-${prioritaire ? `<link rel="preload" href="${prioritaire}" as="image" fetchpriority="high">\n` : ""}<link rel="stylesheet" href="/css/style.css">
-${styles.map((h) => `<link rel="stylesheet" href="${h}">\n`).join("")}<script>document.documentElement.classList.add("js")</script>
-</head>
+${prioritaire ? `<link rel="preload" ${prioritaire} as="image" fetchpriority="high">\n` : ""}${feuilles(chemin, ["/css/style.css", "/css/systeme.css", ...styles])}<script>${arrivee}</script>
+${donnees ? `<script type="application/ld+json">${JSON.stringify(donnees).replace(/</g, "\\u003c")}</script>\n` : ""}</head>
 <body class="theme-${theme}${chemin === "/" ? " accueil" : ""}">
 ${entete(theme, courant)}
 <main id="contenu" class="contenu">
 ${corps}
 </main>
-${chemin === "/" ? piedAccueil() : pied(theme)}
+${pied(theme)}
 <script src="/js/main.js" defer></script>
 ${scripts.map((h) => `<script src="${h}" defer></script>\n`).join("")}</body>
 </html>
@@ -116,59 +141,31 @@ ${scripts.map((h) => `<script src="${h}" defer></script>\n`).join("")}</body>
     writeFileSync(join(dossier, "index.html"), html);
     CHEMINS.push(chemin);
   }
-  console.log("page", chemin);
 }
 
-/* ---------- Accueil : sections 02 à 07 ---------- */
-const typo = (t) => esc(t).replace(/ ([?!:»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) h\b/g, "$1\u00a0h");
-const FLECHE = `<span class="cta__fleche">${ICONES.fleche}</span>`;
-const cta = (niveau, texte, lien) => `<a class="cta cta--${niveau}" href="${lien}">${typo(texte)} ${FLECHE}</a>`;
-
-const VIDE = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
-function image(nom, info, alt, tailles) {
-  const jeu = (ext) => info.largeurs.map((l) => `/assets/accueil/${nom}-${l}.${ext} ${l}w`).join(", ");
-  const repli = `/assets/accueil/${nom}-${info.largeurs[0]}.webp`;
-  const commun = `sizes="${tailles}" width="${info.l}" height="${info.h}" alt="${esc(alt)}" decoding="async"`;
-  return `<picture class="differe"><source type="image/avif" data-srcset="${jeu("avif")}" sizes="${tailles}"><img src="${VIDE}" data-src="${repli}" data-srcset="${jeu("webp")}" ${commun}></picture><noscript><span class="sans-script"><img src="${repli}" srcset="${jeu("webp")}" ${commun}></span></noscript>`;
-}
-
+/* ---------- 1. Accueil ---------- */
 function sectionsAccueil() {
-  const galerie_ = lire("gallery.json");
+  const g = lire("gallery.json");
   const stats = lire("stats.json");
   const refs = lire("references.json");
-  const images = lire("images.json");
   const f = site.accueil.fondatrice;
   const c = site.accueil.contactFinal;
 
-  const signature = `<section class="manifeste-scene" aria-label="Notre vision">
-  <div class="manifeste">
-    <h2 class="manifeste__titre">${typo(site.accueil.manifeste.titre)}</h2>
-    <div class="manifeste__texte">
-    <p class="manifeste__qui"><strong>${typo(site.accueil.manifeste.nom)}</strong> — ${typo(site.accueil.manifeste.role)}</p>
-${site.accueil.manifeste.paragraphes.map((t) => `    <p>${typo(t)}</p>`).join("\n")}
-    <p class="manifeste__devise">${site.accueil.manifeste.devise.split(/(?<=\.) /).map((p) => `<span>${typo(p)}</span>`).join(" ")}</p>
-    <p class="manifeste__adn">${typo(site.accueil.manifeste.signature)}</p>
-    <p>${cta("lien", f.bouton, "/a-propos/")}</p>
-    </div>
-  </div>
-</section>`;
-
-  const photos = galerie_.photos.filter((p) => images.photos[p.id]);
+  const photos = g.photos.filter((p) => images.photos[p.id]);
   const decor = images.decors.galerie;
-  const jeuDecor = (ext) => decor.largeurs.map((l) => `/assets/accueil/decor-galerie-${l}.${ext} ${l}w`).join(", ");
   const position = (i) => { const d = i > photos.length / 2 ? i - photos.length : i; return Math.abs(d) > 2 ? (d < 0 ? "avant" : "apres") : String(d); };
-  const action = photos.length >= 5 ? `<section class="galerie" aria-labelledby="t-galerie">
-  <picture><source type="image/avif" srcset="${jeuDecor("avif")}" sizes="max(100vw, 178svh)"><img class="galerie__fond" src="/assets/accueil/decor-galerie-${decor.largeurs[0]}.webp" srcset="${jeuDecor("webp")}" sizes="max(100vw, 178svh)" width="${decor.l}" height="${decor.h}" alt="" fetchpriority="low"></picture>
+  const action = `<section class="galerie" aria-labelledby="t-galerie">
+  <picture><source type="image/avif" srcset="${jeu("decor-galerie", decor, "avif")}" sizes="max(100vw, 178svh)"><img class="galerie__fond" src="/assets/accueil/decor-galerie-${decor.largeurs[0]}.webp" srcset="${jeu("decor-galerie", decor, "webp")}" sizes="max(100vw, 178svh)" width="${decor.l}" height="${decor.h}" alt="" fetchpriority="low"></picture>
   <div class="galerie__voile" aria-hidden="true"></div>
-  <p class="galerie__accroche">${galerie_.accroche.map((l) => `<span>${typo(l)}</span>`).join(" ")}</p>
+  <p class="galerie__accroche">${site.accueil.signature.map((l) => `<span>${typo(l)}</span>`).join(" ")}</p>
   <header class="galerie__intro" data-anime>
-    <p class="galerie__surtitre">${typo(galerie_.surtitre)}</p>
-    <h2 id="t-galerie">${typo(galerie_.titre)}</h2>
-    <p class="galerie__sous">${typo(galerie_.sousTitre)}</p>
+    <p class="galerie__surtitre">${typo(g.surtitre)}</p>
+    <h2 id="t-galerie">${typo(g.titre)}</h2>
+    <p class="galerie__sous">${typo(g.sousTitre)}</p>
   </header>
   <div class="carrousel" data-anime role="region" aria-roledescription="carrousel" aria-label="Photographies de réalisations">
     <div class="carrousel__piste">
-${photos.map((p, i) => { const info = images.photos[p.id]; return `      <a class="carte" href="/assets/accueil/${p.id}-${info.largeurs.at(-1)}.webp" data-pos="${position(i)}" data-legende="${esc(p.legende)}" style="--cadrage: ${p.cadrage}">${image(p.id, info, p.alt, "(max-width: 900px) 80vw, 45vw")}</a>`; }).join("\n")}
+${photos.map((p, i) => { const info = images.photos[p.id]; return `      <a class="carte" href="/assets/accueil/${p.id}-${info.largeurs.at(-1)}.webp" data-pos="${position(i)}" data-legende="${esc(p.legende)}" style="--cadrage: ${p.cadrage}">${differee(p.id, info, p.alt, "(max-width: 900px) 80vw, 45vw")}</a>`; }).join("\n")}
     </div>
     <div class="carrousel__commandes" hidden>
       <button type="button" data-recul aria-label="Photographie précédente">‹</button>
@@ -177,7 +174,7 @@ ${photos.map((p, i) => { const info = images.photos[p.id]; return `      <a clas
       <button type="button" class="carrousel__pause" data-pause>Pause</button>
     </div>
   </div>
-  <p class="galerie__suite"><a class="galerie__bouton" href="${galerie_.lien}">${typo(galerie_.bouton)} ${FLECHE}</a></p>
+  <p class="galerie__suite">${lien(g.bouton, g.lien)}</p>
   <dialog class="visionneuse" aria-modal="true" aria-label="Photographie agrandie">
     <img alt="">
     <p class="visionneuse__legende"></p>
@@ -188,25 +185,28 @@ ${photos.map((p, i) => { const info = images.photos[p.id]; return `      <a clas
       <button type="button" data-fermer>Fermer</button>
     </div>
   </dialog>
-</section>` : "";
+</section>`;
 
-  const chiffres = stats.chiffres.length ? `<section class="chiffres" aria-labelledby="t-chiffres">
-  <svg class="chiffres__bande chiffres__bande--large" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="chiffres__surface" d="M0 66C230 6 450 108 770 70C1080 33 1250 6 1440 42V204C1210 168 1010 196 720 222C420 248 190 190 0 214Z"/><path class="chiffres__filet" d="M0 66C230 6 450 108 770 70C1080 33 1250 6 1440 42" vector-effect="non-scaling-stroke"/></svg>
-  <svg class="chiffres__bande chiffres__bande--etroit" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="chiffres__surface" d="M0 22C230 2 450 36 770 24C1080 12 1250 2 1440 14V226C1210 214 1010 222 720 230C420 238 190 228 0 234Z"/><path class="chiffres__filet" d="M0 22C230 2 450 36 770 24C1080 12 1250 2 1440 14" vector-effect="non-scaling-stroke"/></svg>
-  <div class="large chiffres__contenu">
-    <h2 id="t-chiffres" class="sr-only">SJ Conseil en chiffres</h2>
-    <ul class="chiffres__liste">
-${stats.chiffres.map((x) => {
-    const signe = x.prefixe.trim() === "≈";
-    return `      <li>
-        <p class="chiffres__valeur"><span class="chiffres__avant">${signe ? "" : esc(x.prefixe.trim())}</span>${signe ? `<span class="chiffres__signe">≈\u00a0</span>` : ""}${x.valeur}${x.suffixe ? `<span class="chiffres__apres">\u00a0${esc(x.suffixe.trim())}</span>` : ""}</p>
-        <p class="chiffres__libelle">${typo(x.libelle)}</p>
-      </li>`;
-  }).join("\n")}
-    </ul>
-    <p class="chiffres__note">${typo(stats.note)}</p>
+  const fondatrice = `<section class="fondatrice" aria-labelledby="t-fondatrice">
+  <div class="fondatrice__portrait">${visuel("portrait", images.portrait, "Portrait de Stéphanie Beaufumé", "(max-width: 860px) 80vw, 420px")}</div>
+  <div class="fondatrice__texte">
+    <h2 id="t-fondatrice">${f.devise.map((l) => `<span>${typo(l)}</span>`).join(" ")}</h2>
+    <p class="fondatrice__nom">${typo(f.nom)}</p>
+    <p class="fondatrice__role">${typo(f.role)}</p>
+    <p class="fondatrice__recit">${typo(f.texte)}</p>
+    <p>${lien(f.bouton, "/a-propos/")}</p>
   </div>
-</section>` : "";
+</section>`;
+
+  const chiffres = `<section class="frise-chiffres" aria-labelledby="t-chiffres">
+  <div class="large">
+    <h2 id="t-chiffres" class="sr-only">SJ Conseil en chiffres</h2>
+    <ul>
+${stats.chiffres.map((x) => `      <li class="chiffre chiffre--${x.taille}"><p class="chiffre__valeur">${x.avant ? `<span>${x.avant}</span> ` : ""}<strong>${x.valeur}</strong></p><p class="chiffre__libelle">${typo(x.libelle)}</p></li>`).join("\n")}
+    </ul>
+    <p class="frise-chiffres__note">${typo(stats.note)}</p>
+  </div>
+</section>`;
 
   // Même surface optique pour chaque logo, sans déformation.
   const taille = (i) => {
@@ -214,57 +214,36 @@ ${stats.chiffres.map((x) => {
     const l = Math.round(Math.min(150, Math.sqrt((r < 1.2 ? 3600 : 4600) * r)));
     return `width="${l}" height="${Math.round(l / r)}"`;
   };
-  const logos = refs.logos.filter((l) => images.logos[l.source]);
-  const references = logos.length ? `<section class="alliances" aria-labelledby="t-alliances">
+  const references = `<section class="alliances" aria-labelledby="t-alliances">
   <div class="large">
     <h2 id="t-alliances">${typo(refs.titre)}</h2>
-    <ul class="logos">
-${logos.map((l) => `      <li><img src="/assets/accueil/${images.logos[l.source].fichier}" ${taille(images.logos[l.source])} alt="${esc(l.nom)}" loading="lazy"></li>`).join("\n")}
-    </ul>
+    <p class="alliances__secteurs">${typo(refs.secteurs)}</p>
   </div>
-</section>` : "";
+  <div class="defile" data-defile>
+    <div class="defile__fenetre" tabindex="0" role="group" aria-label="Logos de références, liste défilante">
+      <ul class="defile__piste">
+${refs.logos.filter((l) => images.logos[l.source]).map((l) => `        <li><img src="/assets/accueil/${images.logos[l.source].fichier}" ${taille(images.logos[l.source])} alt="${esc(l.nom)}" loading="lazy"></li>`).join("\n")}
+      </ul>
+    </div>
+    <p><button type="button" class="defile__pause" data-pause hidden>Pause</button></p>
+  </div>
+</section>`;
 
   const final = images.decors.final;
-  const jeuFinal = (ext) => final.largeurs.map((l) => `/assets/accueil/decor-final-${l}.${ext} ${l}w`).join(", ");
-  const contact = `<section class="suite" aria-labelledby="t-suite">
-  <picture><source type="image/avif" srcset="${jeuFinal("avif")}" sizes="max(100vw, 1100px)"><img class="suite__decor" src="/assets/accueil/decor-final-${final.largeurs[0]}.webp" srcset="${jeuFinal("webp")}" sizes="max(100vw, 1100px)" width="${final.l}" height="${final.h}" alt="" loading="lazy"></picture>
+  const suite = `<section class="suite" aria-labelledby="t-suite">
+  <picture><source type="image/avif" srcset="${jeu("decor-final", final, "avif")}" sizes="max(100vw, 1100px)"><img class="suite__decor" src="/assets/accueil/decor-final-${final.largeurs[0]}.webp" srcset="${jeu("decor-final", final, "webp")}" sizes="max(100vw, 1100px)" width="${final.l}" height="${final.h}" alt="" loading="lazy"></picture>
   <div class="suite__contenu">
     <p class="suite__question">${typo(c.question)}</p>
     <h2 id="t-suite">${typo(c.titre)}</h2>
     <p class="suite__texte">${typo(c.texte)}</p>
-    <p><a class="galerie__bouton" href="/contact/">${typo(c.bouton)} ${FLECHE}</a></p>
+    <p>${bouton(c.bouton, "/contact/")}</p>
   </div>
   <svg class="suite__nuit" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="suite__fond" d="M0 70C250 20 520 142 860 112C1140 88 1270 30 1440 52V160H0Z"/><path class="suite__trait" d="M0 70C250 20 520 142 860 112C1140 88 1270 30 1440 52" vector-effect="non-scaling-stroke"/></svg>
 </section>`;
 
-  return [action, signature, chiffres, references, contact].filter(Boolean).join("\n\n");
+  return [action, fondatrice, chiffres, references, suite].join("\n\n");
 }
 
-function piedAccueil() {
-  const lien = (t, h, ext) => `<li><a href="${esc(h)}"${ext ? ' rel="noopener noreferrer" target="_blank"' : ""}>${esc(t)}</a></li>`;
-  return `<footer class="colophon">
-  <div class="large colophon__grille">
-    <div class="colophon__marque">
-      <img src="/assets/logo-sjconseil-blanc.png" alt="SJ Conseil" width="261" height="135" loading="lazy">
-      <p>Organisme de formation · Recrutement, carrières & formation · The Dark Lab</p>
-    </div>
-    <nav aria-labelledby="p-liens">
-      <h2 id="p-liens">Liens utiles</h2>
-      <ul>${lien("Formats pédagogiques", "/formats-pedagogiques/")}${lien("Pédagogie", "/pedagogie/")}${lien("Experts partenaires", "/experts-partenaires/")}${lien("FAQ", "/faq/")}</ul>
-    </nav>
-    <div>
-      <h2>Coordonnées</h2>
-      <ul>${lien("Contact", "/contact/")}${lien(site.email, `mailto:${site.email}`)}${lien("LinkedIn", site.linkedin, true)}</ul>
-    </div>
-    <nav aria-labelledby="p-legal">
-      <h2 id="p-legal">Informations légales</h2>
-      <ul>${lien("Mentions légales", "/mentions-legales/")}${lien("Politique de confidentialité", "/confidentialite/")}</ul>
-    </nav>
-  </div>
-</footer>`;
-}
-
-/* ---------- 1. Accueil ---------- */
 function accueil() {
   const a = site.accueil;
   const corps = `<h1 class="sr-only">${esc(a.titreCache)}</h1>
@@ -272,13 +251,13 @@ function accueil() {
   <div class="hero-accueil__in">
     <p class="mention">${esc(a.mention)}</p>
     <div class="portes">
-      <a class="porte porte--lab" href="${a.porteDarkLab.lien}">
+      <a class="porte porte--lab" data-passage="lab" href="${a.porteDarkLab.lien}">
         <h2>${esc(a.porteDarkLab.titre)}</h2>
         <span class="porte__trait" aria-hidden="true"></span>
         <p>${esc(a.porteDarkLab.texte)}</p>
         <span class="porte__fleche" aria-hidden="true">${ICONES.fleche}</span>
       </a>
-      <a class="porte porte--rh" href="${a.porteRh.lien}">
+      <a class="porte porte--rh" data-passage="rh" href="${a.porteRh.lien}">
         <h2>${esc(a.porteRh.titre)}</h2>
         <span class="porte__trait" aria-hidden="true"></span>
         <p>${esc(a.porteRh.texte)}</p>
@@ -292,202 +271,268 @@ ${sectionsAccueil()}`;
   page({
     chemin: "/",
     titre: "SJ Conseil : formation, RH et transformation des métiers",
-    description: "SJ Conseil, organisme de formation : The Dark Lab, expériences immersives sur l'IA, et formations en recrutement, carrières et développement des compétences.",
+    description: "SJ Conseil, organisme de formation : formation RH, recrutement, employabilité et expériences immersives sur l'intelligence artificielle avec The Dark Lab.",
     theme: "ivoire", courant: "accueil", corps,
-    styles: ["/css/accueil.css"], scripts: ["/js/accueil.js"], prioritaire: "/assets/fond-accueil.webp",
+    styles: ["/css/accueil.css"], scripts: ["/js/accueil.js", "/js/passage.js"], prioritaire: 'href="/assets/fond-accueil.avif" type="image/avif"', donnees: ORGANISATION,
   });
 }
 
-/* ---------- 2. Galerie The Dark Lab ---------- */
-function galerie() {
-  const p = lab.presentation;
-  const tuiles = lab.experiences.map((e) => {
-    const contenu = `<h3>${esc(e.titre)}</h3><span class="tuile__barre" aria-hidden="true"></span>`;
-    return `      <a class="tuile fond-${e.fond}" style="${styleTuile(e)}" href="/the-dark-lab/${e.slug}/">${contenu}</a>`;
-  }).join("\n");
-  const corps = `<section class="hero-lab" aria-labelledby="t-lab">
-  <div class="hero-lab__in">
-    <div>
-      <p class="eyebrow">Les 6 expériences</p>
-      <h1 id="t-lab">The Dark Lab</h1>
-      <span class="trait" aria-hidden="true"></span>
-    </div>
-    <div class="cercle">
-      <p class="eyebrow">${esc(p.signature)}</p>
-      <p class="accroche">${esc(p.sousTitre)}</p>
+/* ---------- 2. The Dark Lab ---------- */
+const info = (e, cle) => (e.infos.find(([k]) => k.startsWith(cle)) || [])[1];
+const sansPoint = (t = "") => t.replace(/\.$/, "");
+// Paragraphes et listes : les lignes qui commencent par « - » forment une liste.
+function prose(lignes) {
+  const sortie = [];
+  let liste = [];
+  const vider = () => { if (liste.length) { sortie.push(`<ul class="puces-fines">${liste.map((x) => `<li>${typo(x)}</li>`).join("")}</ul>`); liste = []; } };
+  lignes.forEach((l) => { if (l.startsWith("- ")) liste.push(l.slice(2)); else { vider(); sortie.push(`<p>${typo(l)}</p>`); } });
+  vider();
+  return sortie.join("\n");
+}
+
+function theDarkLab() {
+  const i = lab.intro;
+  const oeuvre = (slug, rang) => {
+    const e = lab.experiences.find((x) => x.slug === slug);
+    const img = images.experiences[slug];
+    return `      <li><a class="oeuvre" href="/the-dark-lab/${slug}/">
+        <span class="oeuvre__image" style="--teinte:${img.teinte}">${visuel(`exp-${slug}`, img, "", "(max-width: 900px) 92vw, 380px", { prioritaire: false })}
+          <span class="oeuvre__reperes">${typo(sansPoint(info(e, "Durée")))} · ${typo(sansPoint(e.positionnement))}</span>
+        </span>
+        <span class="oeuvre__titre">${typo(e.titre)}</span>
+        <span class="oeuvre__promesse">${typo(e.promesse)}</span>
+      </a></li>`;
+  };
+  const corps = `<section class="lab-seuil" aria-labelledby="t-lab">
+  <div class="large">
+    <h1 id="t-lab">${typo(i.titre)}</h1>
+    <p class="lab-seuil__question">${typo(i.question)}</p>
+    <p>${lien(i.lien, i.url, exterieur + ' aria-label="Entrer dans The Dark Lab (nouvel onglet)"')}</p>
+  </div>
+</section>
+
+<section class="lab-bloc lab-intro" aria-label="Présentation">
+  <div class="large lab-intro__grille">
+    <div>${i.textes.map((t) => `<p>${typo(t)}</p>`).join("\n")}</div>
+    <p class="lab-intro__final">${typo(i.final)}</p>
+  </div>
+</section>
+
+<section class="lab-bloc" aria-labelledby="t-six">
+  <div class="large">
+    <h2 id="t-six">Les six expériences</h2>
+    <div class="trois">
+${lab.portes.map((porte) => `    <div class="trois__entree">
+      <h3><span>${porte.numero}</span> ${typo(porte.nom)}</h3>
+      <ul>
+${porte.experiences.map(oeuvre).join("\n")}
+      </ul>
+    </div>`).join("\n")}
     </div>
   </div>
 </section>
 
-<section aria-labelledby="t-six">
-  <h2 id="t-six" class="sr-only">Les six expériences</h2>
-  <div class="tuiles">
-${tuiles}
+<section class="lab-bloc" aria-labelledby="t-parcours">
+  <div class="large rangee">
+    <h2 id="t-parcours">${typo(lab.parcours.titre)}</h2>
+    <div>
+      <p>${typo(lab.parcours.texte)}</p>
+      <dl class="parcours">
+${lab.parcours.exemples.map((x) => `        <div><dt>${typo(x.besoin)}</dt><dd>${typo(x.experiences)}</dd></div>`).join("\n")}
+      </dl>
+    </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap bloc-texte">
-    <div>${p.texte.map((t, i) => `<p${i === 0 ? ' class="sous-titre"' : ""}>${esc(t)}</p>`).join("\n")}</div>
-    <div>
-      <p class="signature">Comprendre. Maîtriser. Réinventer.</p>
-      <p class="discret" style="margin-top:1.5rem">Les six expériences se répartissent en trois portes, comme sur la plateforme The Dark Lab : Comprendre, Maîtriser, Réinventer.</p>
-      <p style="margin-top:1.75rem"><a class="btn btn--contour" href="${mail("Organiser une expérience The Dark Lab")}">Organiser une expérience ${ICONES.fleche}</a></p>
+<section class="lab-bloc lab-difference" aria-labelledby="t-difference">
+  <div class="large">
+    <h2 id="t-difference">${typo(lab.difference.titre)}</h2>
+    ${lab.difference.textes.map((t) => `<p>${typo(t)}</p>`).join("\n    ")}
+  </div>
+</section>
+
+<section class="lab-bloc" aria-labelledby="t-faq">
+  <div class="large rangee">
+    <h2 id="t-faq">${typo(lab.faq.titre)}</h2>
+    <div class="faq">
+${lab.faq.questions.map(([q, r], n) => `      <details><summary>${typo(q)}</summary><p>${typo(r)}</p>${n === 2 || n === 4 ? `<p>${lien("Me contacter", "/contact/")}</p>` : ""}</details>`).join("\n")}
     </div>
+  </div>
+</section>
+
+<section class="lab-bloc lab-fin" aria-label="Organiser une intervention">
+  <div class="large">
+    ${lab.conclusion.textes.map((t) => `<p>${typo(t)}</p>`).join("\n    ")}
+    <p>${bouton(lab.conclusion.bouton, contact("Construire un parcours The Dark Lab"))}</p>
   </div>
 </section>`;
   page({
     chemin: "/the-dark-lab/",
-    titre: "The Dark Lab : six expériences immersives sur l'IA | SJ Conseil",
-    description: "Six expériences immersives pour comprendre les transformations en cours, expérimenter de nouvelles pratiques et développer les compétences de demain.",
-    theme: "noir", courant: "lab", corps,
+    titre: "The Dark Lab : expériences immersives sur l'IA | SJ Conseil",
+    description: "Six expériences pédagogiques immersives : formation intelligence artificielle, conférences sur l'intelligence artificielle et transformation des métiers.",
+    theme: "noir", courant: "lab", corps, styles: ["/css/univers.css"], prioritaire: 'href="/assets/fond-lab.webp"',
   });
 }
 
-/* ---------- 3. Page expérience ---------- */
 function experience(e) {
-  const corps = `<section class="fiche" aria-labelledby="t-exp">
-  <div class="fiche__visuel fond-${e.fond}" style="--fond-visuel:var(--fond)">
-    ${e.slug === "le-monde-a-change"
-      ? `<img src="/assets/visuels/exp-${e.slug}.webp" alt="" width="760" height="726" style="object-position:35% 50%">`
-      : `<img src="/assets/visuels/tuile-${e.slug}.webp" alt="" width="260" height="220">`}
-  </div>
-  <div class="fiche__contenu">
-    <a class="retour" href="/the-dark-lab/" aria-label="Retour à toutes les expériences">${ICONES.retour}</a>
-    <p class="eyebrow">Expérience</p>
-    <h1 id="t-exp">${esc(e.titre)}</h1>
-    <p class="sous-titre">${esc(e.accroche)}</p>
-    ${e.resume ? `<p>${esc(e.resume)}</p>` : ""}
-    <ul class="reperes" aria-label="En pratique">
-      <li class="repere">${ICONES.onde}<span class="l1">${esc(e.format)}</span></li>
-      <li class="repere">${ICONES.horloge}<span class="l1">${esc(e.duree)}</span></li>
-${e.modalite ? `      <li class="repere">${ICONES.ecran}<span class="l1">${esc(e.modalite)}</span></li>\n` : ""}    </ul>
-    <div class="actions">
-      <a class="btn btn--contour" href="${mail("Organiser l'expérience " + e.titre)}">Organiser cette expérience ${ICONES.fleche}</a>
-      <a class="lien-souligne" href="/the-dark-lab/">Voir les autres expériences</a>
-    </div>
-  </div>
-</section>
-
-<section class="section section--filet">
-  <div class="wrap bloc-texte">
+  const img = images.experiences[e.slug];
+  const chemin = `/the-dark-lab/${e.slug}/`;
+  const essentiel = [["Durée", info(e, "Durée")], ["Modalités", info(e, "Modalité")], ["Participants", info(e, "Participants")]].filter(([, v]) => v);
+  const pratiques = e.infos.filter(([k]) => !["Public", "Prérequis"].includes(k));
+  const prerequis = info(e, "Prérequis") || e.prerequis;
+  const approches = [["Approche intra-entreprise", e.intra], ["Approche inter-entreprises", e.inter]].filter(([, v]) => v);
+  let n = 0;
+  const rang = (titre, contenu) => { const id = `r${++n}`; return `  <section class="rangee" aria-labelledby="${id}"><h2 id="${id}">${typo(titre)}</h2><div>${contenu}</div></section>`; };
+  const corps = `<article class="xp" style="--teinte:${img.teinte}">
+<header class="xp__ecran">
+  <div class="xp__image">${visuel(`exp-${e.slug}`, img, "", "(max-width: 900px) 100vw, min(100vw, 1100px)", { prioritaire: true })}</div>
+  <div class="large xp__tete">
     <div>
-      <h2>L'enjeu</h2>
-      <p>${esc(e.enjeu)}</p>
-      <h2 style="margin-top:2.5rem">L'expérience</h2>
-${e.experience.map((t) => `      <p>${esc(t)}</p>`).join("\n")}
+      <p><a class="retour-lien" href="/the-dark-lab/">← Toutes les expériences</a></p>
+      <p class="surtitre">${typo(e.positionnement)}</p>
+      <h1>${typo(e.titre)}</h1>
+      <p class="xp__accroche">${typo(e.accroche)}</p>
     </div>
-    <div>
-      <h2>Les compétences développées</h2>
-      <ul class="liste-coches">
-${e.competences.map((c) => `        <li>${ICONES.coche}<span>${esc(c)}</span></li>`).join("\n")}
-      </ul>
-      <p class="signature" style="margin-top:2.5rem">${esc(e.signature)}</p>
-    </div>
+    <dl class="xp__essentiel">
+${essentiel.map(([k, v]) => `      <div><dt>${k}</dt><dd>${typo(v)}</dd></div>`).join("\n")}
+    </dl>
   </div>
-</section>`;
+</header>
+<div class="large xp__corps">
+${[
+  rang("Présentation", prose(e.presentation)),
+  rang("Public concerné", `<p>${typo(info(e, "Public"))}</p>`),
+  rang("Informations pratiques", `<dl class="pratique">${pratiques.map(([k, v]) => k ? `<div><dt>${typo(k)}</dt><dd>${typo(v)}</dd></div>` : `<div><dt>À noter</dt><dd>${typo(v)}</dd></div>`).join("")}</dl>${approches.map(([t, x]) => `<h3>${t}</h3><p>${typo(x)}</p>`).join("")}`),
+  rang("Bénéfices pour l'organisation", `<p>${typo(e.benefices)}</p>`),
+  rang("Objectifs pédagogiques", `<ul class="puces-fines">${e.objectifs.map((o) => `<li>${typo(o.replace(/^- /, ""))}</li>`).join("")}</ul>`),
+  rang("Ce que les participants vont vivre", prose(e.vivre)),
+  prerequis ? rang("Prérequis", `<p>${typo(prerequis)}</p>`) : "",
+  e.complementarite ? rang("Complémentarité", `<p>${typo(e.complementarite)}</p>`) : "",
+].filter(Boolean).join("\n")}
+  <div class="xp__fin">
+    <p class="signature">${typo(e.signature)}</p>
+    <p>${bouton("Organiser cette expérience", contact(`Organiser l'expérience ${e.titre}`))}</p>
+${e.programmePdf ? `    <p>${lien("Télécharger le programme", e.programmePdf)}</p>\n` : ""}  </div>
+</div>
+</article>`;
   page({
-    chemin: `/the-dark-lab/${e.slug}/`,
-    titre: `${e.titre} | The Dark Lab, SJ Conseil`,
-    description: e.intro || `${e.accroche} ${e.resume}`,
-    theme: "noir", courant: "lab", corps,
+    chemin, titre: `${e.titre} | The Dark Lab, SJ Conseil`, description: `${e.titre} : ${e.positionnement} ${e.promesse}`,
+    theme: "noir", courant: "lab", corps, styles: ["/css/univers.css"],
+    donnees: cours(e.titre, e.promesse, chemin),
+    prioritaire: `href="/assets/accueil/exp-${e.slug}-1100.webp" imagesrcset="${jeu(`exp-${e.slug}`, img, "avif")}" imagesizes="(max-width: 900px) 100vw, min(100vw, 1100px)" type="image/avif"`,
   });
 }
 
-/* ---------- 4. Les 3 familles RH ---------- */
-function familles() {
-  const p = rh.presentation;
-  const blocs = rh.familles.map((f, i) => {
-    const id = `liste-${f.slug}`;
-    const lignes = f.thematiques.map((t) => `          <li><a href="/formations/${f.slug}/${t.slug}/"><strong>${esc(t.titre)}</strong><span>${esc(t.accroche)}</span></a></li>`).join("\n");
-    const nb = f.thematiques.length;
-    const ouvrir = `Voir les ${nb} thématiques`;
-    const fermer = "Masquer les thématiques";
-    return `      <section class="famille famille--${i + 1}" aria-labelledby="t-${f.slug}">
-        <p class="famille__nom">${esc(f.nom)}</p>
-        <h2 id="t-${f.slug}">${esc(f.titre)}</h2>
-        <p>${esc(f.texte)}</p>
-        <p><a class="lien-souligne" href="/formations/${f.slug}/">Voir toute la famille</a></p>
-        <button class="btn btn--contour" type="button" data-famille-bouton aria-expanded="false" aria-controls="${id}" data-texte-ouvrir="${ouvrir}" data-texte-fermer="${fermer}">${ouvrir}</button>
-        <ul class="liste-thematiques" id="${id}">
-${lignes}
-        </ul>
-      </section>`;
-  }).join("\n");
-  const corps = `<section class="intro-rh">
-  <div class="wrap">
-    <p class="eyebrow">Recrutement, carrières & formation</p>
-    <h1>${esc(p.titre)}</h1>
-    <div class="corps">${p.texte.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+/* ---------- 3. Recrutement, carrières & formation ---------- */
+const conclusionRh = (sujet) => `<section class="rh-fin" aria-labelledby="t-fin">
+  <div class="large">
+    <h2 id="t-fin">${typo(rh.conclusion.titre)}</h2>
+    <p>${typo(rh.conclusion.texte)}</p>
+    <p>${bouton(rh.conclusion.bouton, contact(sujet))}</p>
+  </div>
+</section>`;
+
+function cartographie(choisi, chemin) {
+  const corps = `<section class="rh-tete">
+  <div class="large">
+    <p class="surtitre">Recrutement, carrières & formation</p>
+    <h1>${typo(rh.accroche)}</h1>
   </div>
 </section>
 
-<section class="section" style="padding-top:clamp(24px,4vw,48px)" aria-label="Les trois familles">
-  <div class="wrap">
-    <div class="familles">
-${blocs}
-    </div>
+<section class="large rh-publics" aria-label="Votre situation">
+${rh.publics.map((p) => `  <div><h2>${typo(p.titre)}</h2><p>${typo(p.texte)}</p><p>${lien("Voir la cartographie", "#cartographie")}</p></div>`).join("\n")}
+</section>
+
+<section class="carto" id="cartographie" aria-labelledby="t-carto">
+  <h2 id="t-carto" class="sr-only">Cartographie des formations</h2>
+  <div class="volets large" role="tablist" aria-label="Les trois univers">
+${rh.univers.map((u, i) => `    <a class="volet" role="tab" id="onglet-${u.slug}" href="/formations/${u.slug}/#cartographie" aria-controls="panneau-${u.slug}" aria-selected="${i === choisi}"${i === choisi ? "" : ' tabindex="-1"'} data-rang="${i}" data-pos="${(i - choisi + 3) % 3}"><span class="volet__numero">0${i + 1}</span><span class="volet__nom">${typo(u.nom)}</span></a>`).join("\n")}
   </div>
-</section>`;
+${rh.univers.map((u, i) => `  <div class="panneau large" role="tabpanel" id="panneau-${u.slug}" aria-labelledby="onglet-${u.slug}"${i === choisi ? "" : " hidden"}>
+    <div class="panneau__presentation">
+      <h3>${typo(u.accroche)}</h3>
+      <div>${u.textes.map((t) => `<p>${typo(t)}</p>`).join("")}</div>
+    </div>
+    <ol class="familles-liste">
+${u.familles.map((f) => `      <li><a href="/formations/${u.slug}/${f.slug}/"><span class="familles-liste__num">${f.numero}</span><span>${typo(f.titre)}</span>${FLECHE}</a></li>`).join("\n")}
+    </ol>
+  </div>`).join("\n")}
+</section>
+
+<section class="large rangee rh-mesure" aria-labelledby="t-mesure">
+  <h2 id="t-mesure">${typo(rh.surMesure.titre)}</h2>
+  <div>${rh.surMesure.textes.map((t) => `<p>${typo(t)}</p>`).join("")}</div>
+</section>
+
+<section class="rh-pedagogie" aria-labelledby="t-pedago">
+  <div class="large">
+    <h2 id="t-pedago">${typo(rh.pedagogie.titre)}</h2>
+    <p>${typo(rh.pedagogie.texte)}</p>
+  </div>
+</section>
+
+${conclusionRh("Construire une formation")}`;
+  const u = rh.univers[choisi];
   page({
-    chemin: "/formations/",
-    titre: "Recrutement, carrières & formation | SJ Conseil",
-    description: "Trois familles de formations : recrutement, carrières et employabilité, formation et développement des compétences. Un seul catalogue, modulable selon vos besoins.",
-    theme: "ivoire", courant: "rh", corps,
+    chemin,
+    titre: chemin === "/formations/" ? "Formation RH, recrutement et employabilité | SJ Conseil" : `${u.nom} : formations sur mesure | SJ Conseil`,
+    description: chemin === "/formations/" ? "Formation RH, formation recrutement, employabilité et ingénierie de formation : des formations modulables et sur mesure pour entreprises et établissements." : `${u.accroche} ${u.textes[0]}`,
+    theme: "ivoire", courant: "rh", corps, styles: ["/css/univers.css"], scripts: ["/js/cartographie.js"],
   });
 }
 
-/* ---------- 5. Page formation ---------- */
-function formation(famille, thematique) {
-  const fiche = rh.fiches[thematique.slug];
-  const corps = `<section class="fiche" aria-labelledby="t-form">
-  <div class="fiche__visuel">
-    ${fiche.visuel === undefined
-      ? `<img src="/assets/visuels/formation-${thematique.slug}.webp" alt="${esc(fiche.altVisuel)}" width="390" height="641" style="object-position:50% 80%">`
-      : `<img src="/assets/fond-accueil.webp" alt="" width="1672" height="941" style="object-position:${fiche.visuel}">`}
+function fiche(u, f) {
+  const chemin = `/formations/${u.slug}/${f.slug}/`;
+  const bloc = (id, titre, contenu) => `  <section class="rangee" aria-labelledby="${id}"><h2 id="${id}">${typo(titre)}</h2><div>${contenu}</div></section>`;
+  const corps = `<article class="fiche-rh">
+<header class="large fiche-rh__tete">
+  <p><a class="retour-lien" href="/formations/${u.slug}/#cartographie">← Toute la cartographie</a></p>
+  <p class="surtitre">${typo(u.nom)}</p>
+  <h1>${typo(f.titre)}</h1>
+  <div class="fiche-rh__intro">${f.presentation.map((t) => `<p>${typo(t)}</p>`).join("")}</div>
+</header>
+<div class="large">
+${bloc("publics", "À qui s'adresse cette formation ?", `<p>${typo(f.publics)}</p>`)}
+${bloc("objectifs", "Objectifs pédagogiques", `<ul class="puces-fines">${f.objectifs.map((o) => `<li>${typo(o)}</li>`).join("")}</ul>`)}
+${bloc("axes", "Axes de formation modulables", `<p class="fiche-rh__note">${typo(rh.noteAxes)}</p><ul class="axes">${f.axes.map((o) => `<li>${typo(o)}</li>`).join("")}</ul>`)}
+${f.mentions ? `  <div class="fiche-rh__mentions">${f.mentions.map((m) => `<p>${typo(m.texte)}${m.lien ? ` ${lien(rh.univers.flatMap((x) => x.familles.map((y) => [`/formations/${x.slug}/${y.slug}/`, y.titre])).find(([h]) => h === m.lien)[1], m.lien)}` : ""}</p>`).join("")}</div>\n` : ""}  <div class="fiche-rh__fin">
+    <p class="fiche-rh__mesure"><strong>${typo(rh.mentionCommune.titre)}</strong> ${typo(rh.mentionCommune.texte)}</p>
+    <p>${bouton(rh.conclusion.bouton, contact(`Formation : ${f.titre}`))}</p>
   </div>
-  <div class="fiche__contenu">
-    <nav class="fil" aria-label="Fil d'Ariane">
-      <ol>
-        <li><a href="/formations/">Recrutement, carrières & formation</a></li>
-        <li><a href="/formations/${famille.slug}/">${esc(famille.nom)}</a></li>
-        <li><span aria-current="page">${esc(thematique.titre)}</span></li>
-      </ol>
-    </nav>
-    <p class="eyebrow">${esc(famille.nom)}</p>
-    <h1 id="t-form">${esc(thematique.titre)}</h1>
-    <p class="sous-titre">${esc(fiche.sousTitre)}</p>
-    ${fiche.paragraphe ? `<p>${esc(fiche.paragraphe)}</p>` : ""}
-    <ul class="reperes" aria-label="En pratique">
-${fiche.reperes.map((r) => `      <li class="repere">${ICONES[r.icone]}<span class="l1">${esc(r.ligne1)}</span><span class="l2">${esc(r.ligne2)}</span></li>`).join("\n")}
-    </ul>
-    <div class="deux-listes${fiche.competences ? "" : " deux-listes--seule"}">
-      <div>
-        <h2>Sujets abordés</h2>
-        <ul class="liste-coches">
-${fiche.sujets.map((s) => `          <li>${ICONES.coche}<span>${esc(s)}</span></li>`).join("\n")}
-        </ul>
-      </div>
-${fiche.competences ? `      <div>
-        <h2>Compétences développées</h2>
-        <ul class="liste-coches">
-${fiche.competences.map((s) => `          <li>${ICONES.coche}<span>${esc(s)}</span></li>`).join("\n")}
-        </ul>
-      </div>
-` : ""}    </div>
-    <div class="actions">
-      <a class="btn btn--or" href="${mail("Demande de programme : " + thematique.titre)}">Demander un programme ${ICONES.fleche}</a>
-      <a class="btn btn--contour" href="${mail("Échanger sur mon projet de formation")}">Échanger sur votre projet</a>
-      <a class="lien-souligne" href="/formations/">Voir les autres formations</a>
-    </div>
-  </div>
-</section>`;
+</div>
+</article>`;
   page({
-    chemin: `/formations/${famille.slug}/${thematique.slug}/`,
-    titre: `${thematique.titre} | SJ Conseil`,
-    description: `${thematique.titre} : ${fiche.sousTitre} Formation modulable, en présentiel ou à distance.`,
-    theme: "ivoire", courant: "rh", corps,
+    chemin, titre: `${f.titre} | Formation SJ Conseil`, description: `${f.titre}. ${f.presentation.join(" ")}`,
+    theme: "ivoire", courant: "rh", corps, styles: ["/css/univers.css"], donnees: cours(f.titre, f.presentation.join(" "), chemin),
   });
+}
+
+/* ---------- 4. À propos ---------- */
+function aPropos() {
+  const p = pg.aPropos;
+  const [qui, ...suite] = p.sections;
+  const [devise, nom, ...reste] = qui.blocs;
+  const rendre = (b) => b.type === "citation"
+    ? `<p class="citation">${b.lignes.map((l) => `<span>${typo(l)}</span>`).join(" ")}</p>`
+    : `<p>${typo(b.lignes[0])}</p>`;
+  const corps = `<section class="large apropos-tete" aria-labelledby="t-apropos">
+  <div>
+    <p class="surtitre">${typo(qui.surtitre)}</p>
+    <h1 id="t-apropos">${typo(devise.lignes[0]).replace(/\. /, ".<br>")}</h1>
+    <p class="apropos-tete__nom">${typo(nom.lignes[0])}</p>
+${reste.map((b, i) => i === 0 ? `    <p class="apropos-tete__role">${typo(b.lignes[0])}</p>` : `    ${rendre(b)}`).join("\n")}
+  </div>
+  <div class="apropos-tete__portrait">${visuel("portrait", images.portrait, "Portrait de Stéphanie Beaufumé", "(max-width: 860px) 80vw, 400px", { prioritaire: true })}</div>
+</section>
+
+${suite.map((s, i) => `<section class="large rangee apropos-bloc" aria-labelledby="a${i}">
+  <h2 id="a${i}">${typo(s.surtitre)}</h2>
+  <div>${s.blocs.map(rendre).join("\n")}</div>
+</section>`).join("\n\n")}
+
+<p class="large apropos-fin">${lien(p.lien, "/the-dark-lab/")} ${lien("LinkedIn", site.linkedin, exterieur)}</p>`;
+  page({ chemin: "/a-propos/", titre: "À propos de Stéphanie Beaufumé, formatrice RH et IA | SJ Conseil", description: "Stéphanie Beaufumé, formatrice RH, IA et transformation des métiers : parcours, conviction, pédagogie active et naissance de The Dark Lab.", theme: "ivoire", courant: "apropos", corps, styles: ["/css/univers.css"], donnees: ORGANISATION });
 }
 
 /* ---------- 6. Pages communes ---------- */
@@ -503,32 +548,6 @@ const ctaContact = (texte = "Parler de votre projet") => `<section class="sectio
     <div class="actions"><a class="btn btn--or" href="/contact/">${esc(texte)} ${ICONES.fleche}</a></div>
   </div>
 </section>`;
-
-function familleDetail(f, i) {
-  const items = f.thematiques.map((t, n) => `      <li><a href="/formations/${f.slug}/${t.slug}/"><span class="num">${String(n + 1).padStart(2, "0")}</span><strong>${esc(t.titre)}</strong><span class="acc">${esc(t.accroche)}</span></a></li>`).join("\n");
-  const corps = `<section class="intro-rh">
-  <div class="wrap">
-    <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="/formations/">Recrutement, carrières & formation</a></li><li><span aria-current="page">${esc(f.nom)}</span></li></ol></nav>
-    <p class="eyebrow" style="margin-top:1.5rem">${esc(f.nom)}</p>
-    <h1>${esc(f.titre)}</h1>
-    <div class="corps"><p>${esc(f.texte)}</p></div>
-  </div>
-</section>
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <ul class="grille-thematiques">
-${items}
-    </ul>
-  </div>
-</section>
-${ctaContact("Demander un programme")}`;
-  page({
-    chemin: `/formations/${f.slug}/`,
-    titre: `${f.nom} | SJ Conseil`,
-    description: `${f.titre} ${f.texte}`,
-    theme: "ivoire", courant: "rh", corps,
-  });
-}
 
 function formats() {
   const f = pg.formats;
@@ -562,25 +581,6 @@ ${ctaContact()}`;
   page({ chemin: "/pedagogie/", titre: "Pédagogie : des compétences vécues | SJ Conseil", description: p.intro, theme: "ivoire", courant: "rh", corps });
 }
 
-function aPropos() {
-  const p = pg.aPropos;
-  const corps = `<section class="section" style="padding-top:clamp(56px,8vw,104px)">
-  <div class="wrap deux-colonnes">
-    <div class="portrait-reserve"><span class="note-reserve">Emplacement réservé : photo authentique à fournir</span></div>
-    <div>
-      <p class="eyebrow">À propos</p>
-      <h1 style="margin-top:1.25rem">${esc(p.titre)}</h1>
-${p.textes.map((t) => `      <p style="margin-top:1.25rem">${esc(t)}</p>`).join("\n")}
-      <p class="signature" style="margin-top:2rem">${esc(p.signature)}</p>
-      <p style="margin-top:2rem"><a class="lien-souligne" href="${esc(site.linkedin)}" rel="noopener noreferrer" target="_blank">Retrouver Stéphanie sur LinkedIn</a></p>
-      <p class="references-reserve" style="margin-top:2.5rem">À fournir par Stéphanie : ${p.afournir.map(esc).join(", ")}.</p>
-    </div>
-  </div>
-</section>
-${ctaContact()}`;
-  page({ chemin: "/a-propos/", titre: "À propos de Stéphanie Beaufumé | SJ Conseil", description: p.textes[0], theme: "ivoire", courant: "apropos", corps });
-}
-
 function experts() {
   const p = pg.experts;
   const cartes = Array.from({ length: p.nombre }, (_, i) => `      <li class="expert"><div class="portrait-reserve"><span class="note-reserve">Photo à fournir</span></div><h2>Expert ${i + 1}</h2><p class="discret">Nom, domaine d'expertise et présentation courte : à fournir.</p></li>`).join("\n");
@@ -606,7 +606,7 @@ ${ctaContact()}`;
   page({ chemin: "/references/", titre: "Références | SJ Conseil", description: p.intro, theme: "ivoire", courant: "references", corps });
 }
 
-function contact() {
+function contact_() {
   const p = pg.contact;
   const corps = `<section class="section" style="padding-top:clamp(56px,8vw,104px)">
   <div class="wrap">
@@ -614,7 +614,7 @@ function contact() {
     <h1 style="margin-top:1.25rem;max-width:14em">${esc(p.titre)}</h1>
     <div class="corps" style="margin-top:2rem;max-width:40em;display:grid;gap:1rem">${p.texte.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
     <div class="actions" style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center">
-      <a class="btn btn--or" href="${mail("Contact depuis le site SJ Conseil")}">Envoyer un e-mail ${ICONES.fleche}</a>
+      <a class="btn btn--or" data-mail="${esc(site.email)}" href="${mail("Contact depuis le site SJ Conseil")}">Envoyer un e-mail ${ICONES.fleche}</a>
       <a class="btn btn--contour" href="${esc(site.linkedin)}" rel="noopener noreferrer" target="_blank">LinkedIn</a>
     </div>
     <p class="discret petit" style="margin-top:2rem">${esc(site.email)} · ${esc(p.note)}</p>
@@ -688,17 +688,19 @@ function technique() {
   console.log("sitemap.xml et robots.txt :", urls.length, "adresses");
 }
 
+// Les deux dossiers d'univers sont entièrement générés : on repart d'une base propre.
+for (const d of ["formations", "the-dark-lab"]) rmSync(join(racine, "site", d), { recursive: true, force: true });
 accueil();
-galerie();
+theDarkLab();
 lab.experiences.forEach(experience);
-familles();
-rh.familles.forEach((f, i) => { familleDetail(f, i); f.thematiques.forEach((t) => formation(f, t)); });
+cartographie(0, "/formations/");
+rh.univers.forEach((u, i) => { cartographie(i, `/formations/${u.slug}/`); u.familles.forEach((f) => fiche(u, f)); });
 formats();
 pedagogie();
 aPropos();
 experts();
 references();
-contact();
+contact_();
 faq();
 mentions();
 confidentialite();

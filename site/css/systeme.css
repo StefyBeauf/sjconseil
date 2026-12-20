@@ -1,0 +1,75 @@
+/* Système de design commun : boutons, liens, navigation, pied de page, mouvement. */
+:root { --courbe: cubic-bezier(0.2, 0.7, 0.15, 1); --duree: 0.25s; --trait: rgba(138, 106, 48, 0.32); }
+.large { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gouttiere); }
+.surtitre { font: 500 0.75rem/1.4 var(--sans); letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); }
+
+/* Bouton principal : contour fin, sans pilule. Un seul par section. */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.9rem; min-height: 52px; padding: 0.7rem 1.6rem;
+  border: 1px solid currentColor; border-radius: 2px; text-decoration: none; text-align: center;
+  font: 500 0.8125rem/1.4 var(--sans); letter-spacing: 0.18em; text-transform: uppercase;
+  transition: background-color var(--duree) ease, color var(--duree) ease, border-color var(--duree) ease;
+}
+.theme-ivoire .bouton:hover { background: var(--noir); border-color: var(--noir); color: var(--ivoire); }
+.theme-noir .bouton:hover { background: var(--ivoire); border-color: var(--ivoire); color: var(--noir); }
+/* Lien éditorial : soulignement qui se redessine au survol. */
+.lien { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 44px; text-decoration: none; font: 500 0.9375rem/1.4 var(--sans); }
+.lien > span:first-child { padding-bottom: 3px; background: linear-gradient(var(--or), var(--or)) left bottom / 100% 1px no-repeat; transition: background-size var(--duree) var(--courbe); }
+.lien:hover > span:first-child, .lien:focus-visible > span:first-child { animation: trace 0.5s var(--courbe); }
+@keyframes trace { from { background-size: 0 1px; } to { background-size: 100% 1px; } }
+.fleche { display: inline-flex; flex: none; transition: transform var(--duree) var(--courbe); }
+.fleche svg { width: 18px; height: 18px; }
+a:hover > .fleche, a:focus-visible > .fleche { transform: translateX(4px); }
+.retour-lien { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; text-decoration: none; color: var(--discret); }
+.retour-lien:hover { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Les anciens boutons des pages secondaires reprennent le même dessin. */
+.contenu .btn--or { background: transparent; border: 1px solid currentColor; border-radius: 2px; color: inherit; font: 500 0.8125rem/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; }
+.contenu .btn--or:hover { background: var(--noir); color: var(--ivoire); }
+.contenu .btn--contour { border-radius: 2px; }
+
+/* Navigation : les six mêmes entrées sur les deux univers. */
+.nav-contact { display: none; }
+.theme-noir .entete .logo img { height: 56px; }
+.theme-noir .entete .btn--noir { background: transparent; border: 1px solid var(--or); color: var(--ivoire); }
+.theme-noir .entete .btn--noir:hover { background: var(--ivoire); border-color: var(--ivoire); color: var(--noir); }
+@media (max-width: 1100px) { .nav-contact { display: list-item; } }
+@media (max-width: 860px) { .theme-noir .entete .logo img { height: 48px; } }
+@media (min-width: 1101px) and (max-width: 1320px) {
+  .entete__in { gap: 1rem; }
+  .nav-principale ul { gap: 1.1rem; }
+  .nav-principale a { font-size: 0.875rem; }
+  .entete .btn { padding-inline: 0.9rem; font-size: 0.875rem; }
+}
+
+/* Pied de page commun */
+.colophon { background: var(--noir); color: var(--ivoire); --accent: var(--or); padding-block: 40px 36px; }
+.theme-noir .colophon { border-top: 1px solid var(--filet); }
+.accueil .colophon { padding-top: 8px; }
+.colophon__grille { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); gap: 1.5rem 2rem; align-items: start; }
+.colophon__marque img { width: 96px; height: auto; }
+.colophon__marque p { margin-top: 0.5rem; max-width: 22em; font-size: 0.75rem; color: var(--gris-sombre); }
+.colophon h2 { font: 500 0.7rem/1.4 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--or); margin-bottom: 0.25rem; }
+.colophon a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-size: 0.875rem; text-decoration: none; overflow-wrap: anywhere; }
+.colophon a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 700px) { .colophon__grille { grid-template-columns: minmax(0, 1fr); } }
+
+/* Transition entre univers : le voile de départ et son lever à l'arrivée. */
+.passage { position: fixed; inset: 0; z-index: 40; pointer-events: none; will-change: clip-path, opacity; }
+.passage--lab { background: var(--noir); }
+.passage--rh { background: var(--ivoire); }
+.accueil .entete { transition: background-color 0.4s ease, color 0.4s ease; }
+.accueil.passe-lab .entete { background: transparent; color: var(--ivoire); z-index: 60; }
+.accueil.passe-lab .entete .logo img { filter: brightness(0) invert(1); }
+.accueil.passe-lab .entete .btn--noir { background: var(--ivoire); color: var(--noir); }
+.accueil.passe-rh .entete { z-index: 60; }
+html.arrivee body::after { content: ""; position: fixed; inset: var(--h-entete) 0 0; z-index: 45; pointer-events: none; animation: lever 0.4s var(--courbe) forwards; }
+html.arrivee--lab body::after { background: var(--noir); }
+html.arrivee--rh body::after { background: var(--ivoire); }
+@keyframes lever { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) { .passage, html.arrivee body::after { display: none; } }
+/* La navigation bascule quand le noir l'atteint, pas avant. */
+.accueil .entete .logo img { transition: filter 0.3s ease 0.15s; }
+.accueil.passe-lab .entete { transition-delay: 0.15s; }
+.faq summary { min-height: 44px; }

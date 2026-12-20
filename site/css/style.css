@@ -138,6 +138,7 @@ h3 { font: 600 clamp(1.375rem, 2vw, 1.75rem)/1.2 var(--serif); }
   min-height: min(calc(100svh - var(--h-entete)), 820px);
   display: flex; flex-direction: column;
   background: #f3e0d2 url("/assets/fond-accueil.webp") center / cover no-repeat;
+  background-image: image-set(url("/assets/fond-accueil.avif") type("image/avif"), url("/assets/fond-accueil.webp") type("image/webp"));
 }
 .hero-accueil__in {
   position: relative; flex: 1; width: 100%; max-width: 1400px; margin-inline: auto;

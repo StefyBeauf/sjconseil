@@ -15,6 +15,51 @@
       "source": "/apercu-sjconseil-v16.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/formations/carrieres-employabilite/integration-professionnelle/",
+      "destination": "/formations/carrieres-employabilite/",
+      "permanent": true
+    },
+    {
+      "source": "/formations/formation-competences/politique-ingenierie-formation/",
+      "destination": "/formations/formation-transformation/ingenierie-de-formation/",
+      "permanent": true
+    },
+    {
+      "source": "/formations/formation-competences/ingenierie-pedagogique/",
+      "destination": "/formations/formation-transformation/ingenierie-de-formation/",
+      "permanent": true
+    },
+    {
+      "source": "/formations/formation-competences/gepp-transformation-metiers/",
+      "destination": "/formations/formation-transformation/",
+      "permanent": true
+    },
+    {
+      "source": "/formations/formation-competences/gestion-talents-mobilite/",
+      "destination": "/formations/formation-transformation/",
+      "permanent": true
+    },
+    {
+      "source": "/formations/formation-competences/management-leadership/",
+      "destination": "/formations/formation-transformation/",
+      "permanent": true
+    },
+    {
+      "source": "/formations/formation-competences/communication-professionnelle/",
+      "destination": "/formations/formation-transformation/",
+      "permanent": true
+    },
+    {
+      "source": "/formations/formation-competences/conduite-du-changement/",
+      "destination": "/formations/formation-transformation/",
+      "permanent": true
+    },
+    {
+      "source": "/formations/formation-competences/",
+      "destination": "/formations/formation-transformation/",
+      "permanent": true
     }
   ],
   "headers": [

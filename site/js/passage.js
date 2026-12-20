@@ -1,0 +1,64 @@
+// Transition signature : depuis l'accueil, l'arc choisi dans le halo se déploie jusqu'à remplir l'écran.
+(() => {
+  const hero = document.querySelector(".hero-accueil");
+  if (!hero) return;
+  // Contours des deux arcs, relevés sur le visuel d'accueil (1672 × 941).
+  const ARCS = {
+    lab: [[800,188],[870,192],[930,210],[880,300],[820,405],[760,540],[700,640],[660,760],[630,860],[610,941],[375,941],[390,840],[420,750],[390,680],[370,590],[390,470],[450,370],[540,270],[650,210],[730,192]],
+    rh: [[1285,125],[1420,145],[1540,210],[1640,310],[1672,400],[1672,700],[1500,820],[1300,930],[1050,941],[960,850],[880,720],[800,600],[740,560],[800,450],[860,360],[940,270],[1020,210],[1110,160],[1190,132],[1240,126]],
+  };
+  const L = 1672, H = 941;
+
+  // Position réelle de l'arc à l'écran, d'après le cadrage du fond.
+  const placer = (points) => {
+    const r = hero.getBoundingClientRect();
+    const s = getComputedStyle(hero);
+    const [px, py] = s.backgroundPosition.split(",")[0].split(" ").map((v) => (v === "center" ? 0.5 : parseFloat(v) / 100));
+    const t = s.backgroundSize.split(",")[0].split(" ");
+    const e = t[0] === "cover" ? Math.max(r.width / L, r.height / H)
+      : t[0] === "auto" ? (r.height * parseFloat(t[1])) / 100 / H
+      : (r.width * parseFloat(t[0])) / 100 / L;
+    return points.map(([x, y]) => [r.left + (r.width - L * e) * px + x * e, r.top + (r.height - H * e) * py + y * e]);
+  };
+  const polygone = (p) => `polygon(${p.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(", ")})`;
+
+  let enCours;
+  const nettoyer = () => {
+    clearTimeout(enCours);
+    document.querySelectorAll(".passage").forEach((v) => v.remove());
+    document.body.classList.remove("passe-lab", "passe-rh");
+  };
+  window.addEventListener("pageshow", nettoyer);
+
+  document.querySelectorAll("[data-passage]").forEach((porte) => porte.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate || !CSS.supports("clip-path", "polygon(0 0, 1px 0, 1px 1px)")) return;
+    e.preventDefault();
+    nettoyer();
+    const univers = porte.dataset.passage;
+    const simple = innerWidth < 700 || (navigator.deviceMemory || 8) <= 4;
+    const duree = simple ? 450 : 750;
+    let images;
+    if (simple) {
+      const c = porte.getBoundingClientRect();
+      const x = c.left + c.width / 2, y = c.top + c.height / 2;
+      images = [{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${Math.hypot(innerWidth, innerHeight)}px at ${x}px ${y}px)` }];
+    } else {
+      const depart = placer(ARCS[univers]);
+      const cx = depart.reduce((a, p) => a + p[0], 0) / depart.length;
+      const cy = depart.reduce((a, p) => a + p[1], 0) / depart.length;
+      const loin = 1.4 * Math.hypot(innerWidth, innerHeight);
+      const arrivee = depart.map(([x, y]) => { const d = Math.hypot(x - cx, y - cy) || 1; return [cx + ((x - cx) / d) * loin, cy + ((y - cy) / d) * loin]; });
+      images = [{ clipPath: polygone(depart), opacity: 0 }, { clipPath: polygone(depart), opacity: 1, offset: 0.18 }, { clipPath: polygone(arrivee), opacity: 1 }];
+    }
+    const voile = document.createElement("div");
+    voile.className = `passage passage--${univers}`;
+    voile.setAttribute("aria-hidden", "true");
+    document.body.appendChild(voile);
+    voile.animate(images, { duration: duree, easing: "cubic-bezier(0.55, 0.05, 0.25, 1)", fill: "forwards" });
+    document.body.classList.add(`passe-${univers}`);
+    const url = new URL(porte.href);
+    try { sessionStorage.setItem("passage", JSON.stringify({ univers, vers: url.pathname, t: Date.now() })); } catch {}
+    enCours = setTimeout(() => location.assign(url), duree);
+  }));
+})();

@@ -21,17 +21,10 @@ if (bouton && menu) {
   menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", fermerMenu));
 }
 
-document.querySelectorAll("[data-famille-bouton]").forEach((b) => {
-  const liste = document.getElementById(b.getAttribute("aria-controls"));
-  if (!liste) return;
-  liste.hidden = true;
-  b.addEventListener("click", () => {
-    const ouvert = b.getAttribute("aria-expanded") === "true";
-    b.setAttribute("aria-expanded", String(!ouvert));
-    liste.hidden = ouvert;
-    b.textContent = ouvert ? b.dataset.texteOuvrir : b.dataset.texteFermer;
-  });
-});
+// La page Contact reprend la demande venue d'une fiche dans l'objet du message.
+const sujet = new URLSearchParams(location.search).get("sujet");
+const courriel = document.querySelector("[data-mail]");
+if (sujet && courriel) courriel.href = `mailto:${courriel.dataset.mail}?subject=${encodeURIComponent(sujet.slice(0, 150))}`;
 
 const anciennesAncres = {
   "#formation-rh": "/formations/",
