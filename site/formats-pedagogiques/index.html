@@ -11,7 +11,8 @@
 <link rel="preload" href="/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css">
-<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/css/systeme.css">
+<script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000)document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}</script>
 </head>
 <body class="theme-ivoire">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -25,6 +26,7 @@
         <li><a href="/formations/" aria-current="page">Recrutement, carrières &amp; formation</a></li>
         <li><a href="/references/">Références</a></li>
         <li><a href="/a-propos/">À propos</a></li>
+        <li class="nav-contact"><a href="/contact/">Me contacter</a></li>
       </ul>
     </nav>
     <a class="btn btn--noir" href="/contact/">Me contacter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -59,21 +61,20 @@
   </div>
 </section>
 </main>
-<footer class="pied">
-  <div class="pied__in">
-    <p class="discret">SJ Conseil · Organisme de formation · Recrutement, carrières & formation · The Dark Lab</p>
-    <nav aria-label="Liens du pied de page">
-      <ul>
-        <li><a href="/formats-pedagogiques/">Formats pédagogiques</a></li>
-        <li><a href="/pedagogie/">Pédagogie</a></li>
-        <li><a href="/experts-partenaires/">Experts partenaires</a></li>
-        <li><a href="/faq/">FAQ</a></li>
-        <li><a href="/contact/">Contact</a></li>
-        <li><a href="mailto:stephanie@sjconseil.fr">stephanie@sjconseil.fr</a></li>
-        <li><a href="https://www.linkedin.com/in/stephaniebeaufume/" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
-      </ul>
+<footer class="colophon">
+  <div class="large colophon__grille">
+    <div class="colophon__marque">
+      <img src="/assets/logo-sjconseil-blanc.png" alt="SJ Conseil" width="261" height="135" loading="lazy">
+      <p>Organisme de formation · Recrutement, carrières & formation · The Dark Lab</p>
+    </div>
+    <div>
+      <h2>Coordonnées</h2>
+      <ul><li><a href="mailto:stephanie@sjconseil.fr">stephanie@sjconseil.fr</a></li><li><a href="https://www.linkedin.com/in/stephaniebeaufume/" target="_blank" rel="noopener">LinkedIn</a></li></ul>
+    </div>
+    <nav aria-labelledby="p-legal">
+      <h2 id="p-legal">Informations légales</h2>
+      <ul><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Politique de confidentialité</a></li></ul>
     </nav>
-    <p class="discret petit"><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Politique de confidentialité</a></p>
   </div>
 </footer>
 <script src="/js/main.js" defer></script>

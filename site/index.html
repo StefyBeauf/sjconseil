@@ -4,16 +4,678 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SJ Conseil : formation, RH et transformation des métiers</title>
-<meta name="description" content="SJ Conseil, organisme de formation : The Dark Lab, expériences immersives sur l'IA, et formations en recrutement, carrières et développement des compétences.">
+<meta name="description" content="SJ Conseil, organisme de formation : formation RH, recrutement, employabilité et expériences immersives sur l'intelligence artificielle avec The Dark Lab.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://www.sjconseil.fr/">
 <meta name="theme-color" content="#f7f3ec">
 <link rel="preload" href="/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fond-accueil.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/accueil.css">
-<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="/assets/fond-accueil.avif" type="image/avif" as="image" fetchpriority="high">
+<style>
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500; font-display: swap; src: url('/fonts/cormorant-garamond-500-italic.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 600; font-display: swap; src: url('/fonts/cormorant-garamond-600-italic.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/cormorant-garamond-500.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/cormorant-garamond-600.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/cormorant-garamond-700.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/dm-sans-400.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/dm-sans-500.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/dm-sans-600.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* SJ Conseil - refonte (prévisualisation). Voir docs/refonte/02-design-system.md */
+
+:root {
+  --noir: #0a0a0a;
+  --graphite: #181818;
+  --ivoire: #f7f3ec;
+  --blanc: #fffcf7;
+  --or: #b99558;
+  --or-texte: #7a5c27;
+  --gris-clair: #5c564c;
+  --gris-sombre: #b5aea2;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --max: 1180px;
+  --gouttiere: clamp(24px, 4vw, 56px);
+  --h-entete: 84px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font: 400 1.125rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.theme-ivoire { background: var(--ivoire); color: var(--noir); --accent: var(--or-texte); --discret: var(--gris-clair); --filet: rgba(92, 86, 76, 0.28); }
+.theme-noir { background: var(--noir); color: var(--ivoire); --accent: var(--or); --discret: var(--gris-sombre); --filet: rgba(185, 149, 88, 0.4); }
+
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 16px; top: -80px; z-index: 100;
+  background: var(--noir); color: var(--ivoire); padding: 12px 18px; border-radius: 4px;
+}
+.skip-link:focus { top: 12px; }
+
+.contenu { scroll-margin-top: var(--h-entete); }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gouttiere); }
+.section { padding-block: clamp(72px, 9vw, 120px); }
+
+/* ---------- Typographie ---------- */
+
+h1 { font: 700 clamp(2.5rem, 5.2vw, 4rem)/1.05 var(--serif); letter-spacing: -0.01em; }
+.theme-noir h1 { font-weight: 500; }
+h2 { font: 600 clamp(1.875rem, 3.4vw, 2.75rem)/1.12 var(--serif); }
+h3 { font: 600 clamp(1.375rem, 2vw, 1.75rem)/1.2 var(--serif); }
+
+.sous-titre { font: italic 500 clamp(1.375rem, 2.4vw, 1.75rem)/1.3 var(--serif); }
+.discret { color: var(--discret); }
+.petit { font-size: 0.9375rem; }
+
+.eyebrow {
+  display: flex; align-items: center; gap: 1rem;
+  font: 500 0.8125rem/1.4 var(--sans); letter-spacing: 0.3em; text-transform: uppercase;
+}
+.eyebrow::before { content: ""; width: 48px; height: 1px; background: var(--or); flex: none; }
+
+/* ---------- Boutons ---------- */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem;
+  min-height: 48px; padding: 0 1.5rem; border-radius: 4px; border: 1px solid transparent;
+  font: 500 1rem/1 var(--sans); text-decoration: none; cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn--or { background: var(--or); color: var(--noir); font: 600 1.25rem/1 var(--serif); }
+.btn--or:hover { background: #c6a468; }
+.btn--noir { background: var(--noir); color: var(--ivoire); }
+.btn--noir:hover { background: var(--graphite); }
+.btn--noir svg { color: var(--or); }
+.btn--contour { border-color: var(--accent); color: inherit; background: transparent; }
+.btn--contour:hover { background: rgba(185, 149, 88, 0.14); }
+.theme-noir .btn--contour { font: 500 1.125rem/1 var(--serif); }
+
+.lien-souligne {
+  display: inline-block; padding-block: 0.4rem; text-decoration: none;
+  border-bottom: 2px solid var(--or); font-size: 1rem;
+}
+.lien-souligne:hover { border-bottom-color: currentColor; }
+
+/* ---------- En-tête ---------- */
+
+.entete { position: sticky; top: 0; z-index: 50; height: var(--h-entete); }
+.theme-ivoire .entete { background: rgba(247, 243, 236, 0.96); }
+.theme-noir .entete { background: rgba(10, 10, 10, 0.96); }
+.entete__in {
+  height: 100%; max-width: 1400px; margin-inline: auto; padding-inline: var(--gouttiere);
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.logo { display: block; flex: none; }
+.logo img { height: 56px; width: auto; }
+.marque-lab { font: 500 1.125rem/1 var(--sans); letter-spacing: 0.4em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
+
+.nav-principale { margin-inline: auto; }
+.nav-principale ul { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem); align-items: center; }
+.nav-principale a {
+  display: inline-block; padding: 0.6rem 0; text-decoration: none;
+  font: 500 0.9375rem/1.2 var(--sans); border-bottom: 3px solid transparent;
+}
+.nav-principale a:hover { border-bottom-color: rgba(185, 149, 88, 0.6); }
+.nav-principale a[aria-current="page"] { border-bottom-color: var(--or); font-weight: 600; }
+
+.entete .btn { min-height: 44px; padding-inline: 1.25rem; font-size: 0.9375rem; }
+
+.nav-bouton {
+  display: none; margin-left: auto; min-height: 44px; padding: 0 1rem;
+  background: transparent; color: inherit; border: 1px solid var(--filet); border-radius: 4px;
+  font: 500 0.9375rem var(--sans); cursor: pointer;
+}
+
+/* ---------- Accueil ---------- */
+
+.hero-accueil {
+  position: relative; overflow: hidden;
+  min-height: min(calc(100svh - var(--h-entete)), 820px);
+  display: flex; flex-direction: column;
+  background: #f3e0d2 url("/assets/fond-accueil.webp") center / cover no-repeat;
+  background-image: image-set(url("/assets/fond-accueil.avif") type("image/avif"), url("/assets/fond-accueil.webp") type("image/webp"));
+}
+.hero-accueil__in {
+  position: relative; flex: 1; width: 100%; max-width: 1400px; margin-inline: auto;
+  padding: clamp(24px, 4vw, 48px) var(--gouttiere) clamp(48px, 6vw, 80px);
+  display: flex; flex-direction: column; gap: clamp(24px, 4vw, 56px);
+}
+.mention { font: 500 0.875rem/1.4 var(--sans); letter-spacing: 0.34em; text-transform: uppercase; }
+.portes { flex: 1; display: grid; grid-template-columns: minmax(0, 26%) minmax(0, 1fr) minmax(0, 36%); align-items: center; }
+.porte { display: block; text-decoration: none; padding: 1rem 0; }
+.porte--lab { grid-column: 1; margin-left: clamp(0px, 4vw, 64px); }
+.porte--rh { grid-column: 3; }
+.porte h2 { font: 700 clamp(2.5rem, 5.4vw, 4.75rem)/0.98 var(--serif); letter-spacing: -0.01em; }
+.porte__trait { display: block; width: 72px; height: 4px; background: var(--or); margin: 1.5rem 0 1.25rem; }
+.porte p { font: italic 500 clamp(1.25rem, 2vw, 1.75rem)/1.25 var(--serif); max-width: 15em; }
+.porte__fleche {
+  display: grid; place-items: center; width: 56px; height: 56px; margin-top: 1.5rem;
+  border: 2px solid var(--or-texte); border-radius: 50%; color: var(--or-texte);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.porte__fleche svg { width: 24px; height: 24px; }
+.porte:hover .porte__fleche, .porte:focus-visible .porte__fleche { background: var(--or-texte); color: var(--blanc); }
+
+.entrees { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+.entree { border-top: 1px solid var(--filet); padding-top: 2rem; }
+.entree p { margin-top: 1rem; }
+.entree .mots { margin-top: 1rem; }
+.entree .lien-souligne { margin-top: 1.25rem; }
+
+.deux-colonnes { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+.formats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem; }
+.format { border-top: 1px solid var(--filet); padding-top: 1rem; }
+.format strong { display: block; font: 600 1.25rem/1.25 var(--serif); }
+.format span { color: var(--accent); font: italic 500 1.25rem/1.4 var(--serif); }
+
+.portrait-reserve {
+  aspect-ratio: 4 / 3; max-width: 320px; display: flex; align-items: flex-end; padding: 1rem;
+  background: linear-gradient(160deg, #efe6d6, #e3d3b8); border-radius: 4px;
+}
+.note-reserve { font: 500 0.75rem/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--discret); }
+
+.references-reserve { border: 1px dashed var(--filet); padding: 2rem; color: var(--discret); }
+
+.contact-bloc { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end; }
+.contact-bloc .actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+
+/* ---------- Fiche (formation / expérience) ---------- */
+
+.fiche { display: grid; grid-template-columns: 45fr 55fr; min-height: calc(100svh - var(--h-entete)); }
+.fiche__visuel { position: relative; min-height: 360px; overflow: hidden; }
+.theme-ivoire .fiche__visuel {
+  background:
+    radial-gradient(ellipse at 30% 35%, rgba(255, 252, 247, 0.75), transparent 55%),
+    linear-gradient(145deg, #efe3d0, #dcc59e 62%, #c9a96b);
+  border-radius: 0 58% 58% 0 / 0 50% 50% 0; border-right: 2px solid var(--or);
+}
+.theme-noir .fiche__visuel { background: var(--fond-visuel); }
+.fiche__visuel .note-reserve { position: absolute; left: 1.5rem; bottom: 1.5rem; right: 1.5rem; }
+.fiche__contenu { padding: clamp(24px, 3vw, 40px) var(--gouttiere) clamp(32px, 4vw, 56px) clamp(32px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; gap: 1.1rem; }
+.fiche__contenu .sous-titre { max-width: 28em; }
+.fiche__contenu > p { max-width: 38em; }
+
+.fil { font-size: 0.9375rem; color: var(--discret); }
+.fil ol { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; }
+.fil li + li::before { content: "›"; margin-right: 0.6rem; }
+.fil a { color: inherit; }
+.fil [aria-current="page"] { color: var(--noir); font-weight: 600; }
+
+.retour { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; color: var(--ivoire); text-decoration: none; }
+.retour svg { width: 26px; height: 26px; }
+
+.reperes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; }
+.repere { padding: 0.25rem 0.75rem; text-align: center; display: grid; justify-items: center; align-content: start; gap: 0.15rem; font-size: 0.9375rem; line-height: 1.3; color: var(--accent); }
+.repere + .repere { border-left: 1px solid var(--filet); }
+.repere svg { width: 32px; height: 32px; margin-bottom: 0.35rem; }
+.repere span { color: inherit; }
+.repere .l1 { color: var(--noir); }
+.theme-noir .repere .l1 { color: var(--ivoire); }
+.repere .l2 { color: var(--discret); }
+.theme-ivoire .repere .l1, .theme-ivoire .repere .l2 { color: var(--noir); }
+
+.deux-listes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(24px, 4vw, 56px); }
+.deux-listes h2 { font: 600 1.125rem/1.2 var(--sans); display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+.deux-listes h2::before { content: ""; width: 32px; height: 2px; background: var(--or); flex: none; }
+.liste-coches li { display: flex; gap: 0.75rem; padding-block: 0.15rem; font-size: 0.9375rem; line-height: 1.4; }
+.liste-coches svg { width: 18px; height: 18px; margin-top: 0.2rem; flex: none; color: var(--or-texte); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+
+/* ---------- Texte courant sur fond noir ---------- */
+
+.bloc-texte { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+.bloc-texte h2 { margin-bottom: 1.25rem; }
+.bloc-texte p + p { margin-top: 1rem; }
+.theme-noir .liste-coches svg { color: var(--or); }
+.signature { font: italic 500 clamp(1.5rem, 2.6vw, 2rem)/1.3 var(--serif); color: var(--accent); }
+.section--filet { border-top: 1px solid var(--filet); }
+
+/* ---------- Galerie The Dark Lab ---------- */
+
+.hero-lab { position: relative; overflow: hidden; background: #0a0a0a url('/assets/fond-lab.webp') center / cover no-repeat; }
+.hero-lab__in {
+  position: relative; max-width: 1400px; margin-inline: auto; padding: clamp(32px, 5vw, 64px) var(--gouttiere) clamp(32px, 5vw, 64px);
+  display: grid; grid-template-columns: 5fr 7fr; gap: 2rem; align-items: center; min-height: 440px;
+}
+.hero-lab h1 { font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 600; line-height: 0.98; margin-top: 1.5rem; }
+.hero-lab .trait { display: block; width: 56px; height: 4px; background: var(--or); margin-top: 1.5rem; }
+.cercle { color: var(--noir); padding-left: clamp(0px, 6vw, 96px); }
+.cercle .eyebrow::before { display: none; }
+.cercle .eyebrow { letter-spacing: 0.34em; }
+.cercle .accroche { font: italic 700 clamp(2rem, 4.2vw, 3.5rem)/1.05 var(--serif); margin-top: 1.25rem; max-width: 11em; }
+
+.tuiles { display: grid; grid-template-columns: repeat(6, 1fr); max-width: 1400px; margin-inline: auto; padding-inline: var(--gouttiere); }
+.tuile {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: clamp(300px, 30vw, 400px); padding: 1.25rem; overflow: hidden;
+  border: 1px solid rgba(185, 149, 88, 0.35); text-decoration: none; color: var(--ivoire);
+  background: var(--fond);
+}
+.tuile::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(5, 5, 5, 0.85)); }
+.tuile > * { position: relative; }
+.tuile h3 { font: 500 clamp(1.5rem, 2.2vw, 1.875rem)/1.1 var(--serif); }
+.tuile__barre { display: block; width: 32px; height: 4px; background: var(--or); margin-top: 0.9rem; transition: width 0.25s ease; }
+a.tuile:hover .tuile__barre, a.tuile:focus-visible .tuile__barre { width: 64px; }
+a.tuile:hover { border-color: var(--or); }
+.tuile--a-venir { cursor: default; }
+
+.fond-monde { --fond: radial-gradient(ellipse 90% 40% at 50% 92%, #e0872c 0, #6a3a10 25%, transparent 60%), linear-gradient(#10100f, #050505); }
+.fond-destination { --fond: linear-gradient(180deg, #d9a566 0%, #8a6a45 28%, #2a2018 62%, #0d0c0a); }
+.fond-code { --fond: radial-gradient(ellipse at 30% 25%, #77736b, #1e1d1b 58%, #0a0a0a); }
+.fond-zone { --fond: radial-gradient(circle at 50% 58%, #d31c08 0, #5a0d06 26%, #140a09 66%); }
+.fond-alliance { --fond: radial-gradient(circle at 72% 30%, #8d8274, #1e1b18 62%, #0a0a0a); }
+.fond-protocole { --fond: linear-gradient(90deg, #0a0a0a 55%, #3c2b15 82%, #dba867 100%); }
+
+/* ---------- Page familles RH ---------- */
+
+.intro-rh { padding-block: clamp(56px, 8vw, 104px) clamp(32px, 5vw, 56px); }
+.intro-rh h1 { max-width: 14em; margin-top: 1.5rem; }
+.intro-rh .corps { margin-top: 2rem; max-width: 40em; display: grid; gap: 1rem; }
+
+.familles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.famille { border-top: 4px solid var(--or); padding: 1.5rem 0 0; }
+.famille--1 { background: linear-gradient(180deg, rgba(185, 149, 88, 0.16), transparent 40%); }
+.famille--2 { background: linear-gradient(180deg, rgba(10, 10, 10, 0.07), transparent 40%); }
+.famille--3 { background: linear-gradient(180deg, rgba(255, 252, 247, 0.9), transparent 40%); }
+.famille > * { margin-inline: 1.25rem; }
+.famille h2 { font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
+.famille__nom { font: 500 0.8125rem/1.4 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; color: var(--or-texte); margin-bottom: 0.75rem; }
+.famille p { margin-top: 1rem; font-size: 1rem; }
+.famille .btn { margin-top: 1.5rem; }
+.famille .liste-thematiques { margin-block: 1.5rem 1.5rem; }
+.js .liste-thematiques[hidden] { display: none; }
+.liste-thematiques li { border-top: 1px solid var(--filet); padding-block: 0.9rem; }
+.liste-thematiques a { text-decoration: none; display: block; }
+.liste-thematiques a:hover strong { text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
+.liste-thematiques strong { display: block; font: 600 1.25rem/1.25 var(--serif); }
+.liste-thematiques span { display: block; font-size: 0.9375rem; color: var(--gris-clair); margin-top: 0.2rem; }
+.liste-thematiques .a-venir { color: var(--gris-clair); font-size: 0.8125rem; }
+
+/* ---------- Pied de page ---------- */
+
+.pied { border-top: 1px solid var(--filet); padding-block: 2.5rem; font-size: 0.9375rem; }
+.pied__in { max-width: 1400px; margin-inline: auto; padding-inline: var(--gouttiere); display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; justify-content: space-between; align-items: center; }
+.pied nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.pied a { display: inline-block; padding-block: 0.5rem; }
+
+/* ---------- Tablette et mobile ---------- */
+
+@media (max-width: 1100px) {
+  .tuiles { grid-template-columns: repeat(3, 1fr); }
+  .entete .btn { display: none; }
+  .nav-bouton { display: inline-flex; align-items: center; }
+  .nav-principale {
+    position: absolute; left: 0; right: 0; top: var(--h-entete); margin: 0; display: none;
+    padding: 1rem var(--gouttiere) 1.5rem; border-bottom: 1px solid var(--filet);
+  }
+  .theme-ivoire .nav-principale { background: var(--ivoire); }
+  .theme-noir .nav-principale { background: var(--noir); }
+  .nav-principale.est-ouvert { display: block; }
+  .nav-principale ul { flex-direction: column; align-items: flex-start; gap: 0; }
+  .nav-principale a { padding: 0.9rem 0; font-size: 1.0625rem; }
+}
+
+@media (max-width: 860px) {
+  :root { --h-entete: 72px; }
+  .logo img { height: 48px; }
+  .hero-accueil { min-height: 0; background-color: #f4e6d6; background-size: 100% auto; background-position: top center; }
+  .hero-accueil__in { padding-top: clamp(150px, 38vw, 330px); }
+  .mention { position: absolute; top: 1.25rem; left: var(--gouttiere); right: var(--gouttiere); background: rgba(247, 243, 236, 0.88); padding: 0.5rem 0.75rem; letter-spacing: 0.2em; font-size: 0.75rem; }
+  .portes { grid-template-columns: 1fr; gap: 1rem; align-items: stretch; }
+  .porte--lab, .porte--rh { grid-column: 1; margin: 0; padding: 2rem 1.5rem; border-radius: 4px; }
+  .porte--lab { background: rgba(10, 10, 10, 0.9); color: var(--ivoire); }
+  .porte--lab .porte__fleche { border-color: var(--or); color: var(--or); }
+  .porte--lab:hover .porte__fleche { background: var(--or); color: var(--noir); }
+  .porte--rh { background: rgba(255, 252, 247, 0.86); border: 1px solid var(--or); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .porte h2 { font-size: clamp(2.25rem, 9vw, 3rem); }
+  .entrees, .deux-colonnes, .bloc-texte, .contact-bloc, .deux-listes, .familles, .hero-lab__in { grid-template-columns: 1fr; }
+  .formats { grid-template-columns: 1fr 1fr; }
+  .fiche { grid-template-columns: 1fr; min-height: 0; }
+  .fiche__visuel { min-height: 260px; }
+  .theme-ivoire .fiche__visuel { border-radius: 0 0 40% 40% / 0 0 30% 30%; border-right: 0; border-bottom: 2px solid var(--or); }
+  .fiche__contenu { padding-inline: var(--gouttiere); }
+  .reperes { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 1rem 0; }
+  .repere:nth-child(odd) { border-left: 0; }
+  .cercle { background: linear-gradient(160deg, #fbede0, #f7f3ec); border-radius: 24px; padding: 2rem 1.5rem; }
+  .hero-lab { background-position: 18% 50%; }
+  .contact-bloc .actions { align-items: flex-start; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 1.0625rem; }
+  .tuiles { grid-template-columns: 1fr 1fr; padding-inline: 12px; }
+  .tuile { min-height: 220px; }
+  .formats { grid-template-columns: 1fr; }
+  .marque-lab { font-size: 0.9375rem; letter-spacing: 0.28em; }
+}
+
+/* ---------- Réduction des animations ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Fiche : contenu resserré pour tenir sur un écran d'ordinateur */
+.fiche__contenu { gap: 0.9rem; }
+.fiche__contenu h1 { font-size: clamp(2.25rem, 4.4vw, 3.5rem); }
+.fiche__contenu .sous-titre { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+.fiche__contenu .actions { margin-top: 0.5rem; }
+.porte--lab h2 { font-size: clamp(2.25rem, 4.4vw, 4rem); }
+
+.fiche__visuel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.bande-lab { padding-block: clamp(56px, 6vw, 88px); }
+.bande-lab__tete { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: clamp(28px, 3vw, 44px); }
+.bande-lab__tete h2 { max-width: 20em; }
+@media (max-width: 860px) { .bande-lab__tete { flex-direction: column; align-items: flex-start; } }
+.bande-lab__tete .btn { white-space: nowrap; flex: none; }
+
+.accueil .entete { position: absolute; top: 0; left: 0; right: 0; background: transparent; }
+.accueil .hero-accueil { min-height: min(100svh, 900px); }
+.accueil .hero-accueil__in { padding-top: calc(var(--h-entete) + 1rem); }
+@media (max-width: 860px) {
+  .accueil .hero-accueil { min-height: 0; }
+  .accueil .hero-accueil__in { padding-top: clamp(190px, 44vw, 380px); }
+  .accueil .mention { top: calc(var(--h-entete) + 0.5rem); }
+}
+
+.accueil .porte h2 { font-size: clamp(2.5rem, 5.4vw, 5.5rem); line-height: 0.95; font-weight: 700; }
+.accueil .porte--lab h2 { font-size: clamp(2.75rem, 6vw, 6rem); max-width: 2.3em; }
+.accueil .porte p { font-size: clamp(1.25rem, 1.9vw, 2rem); max-width: 12em; line-height: 1.15; }
+@media (max-width: 860px) {
+  .accueil .hero-accueil { min-height: 100svh; background-size: cover; background-position: 88% center; }
+  .accueil .hero-accueil__in { padding-top: calc(var(--h-entete) + 4.5rem); padding-bottom: 3rem; }
+  .accueil .mention { left: var(--gouttiere); right: var(--gouttiere); background: none; padding: 0; font-size: 0.75rem; letter-spacing: 0.2em; }
+  .accueil .portes { gap: 3rem; }
+  .accueil .porte--lab, .accueil .porte--rh { background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--noir); padding: 0; border-radius: 0; }
+  .accueil .porte--lab .porte__fleche { border-color: var(--or-texte); color: var(--or-texte); }
+  .accueil .porte h2, .accueil .porte--lab h2 { font-size: clamp(2.5rem, 12vw, 3.5rem); max-width: none; }
+  .accueil .porte p { font-size: 1.375rem; }
+}
+
+/* Étape 5 : pages communes */
+.deux-listes--seule { grid-template-columns: 1fr; }
+.grille-thematiques { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(24px, 5vw, 80px); }
+.grille-thematiques li { border-top: 1px solid var(--filet); }
+.grille-thematiques a { display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; padding-block: 1.5rem; text-decoration: none; }
+.grille-thematiques a:hover strong { text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
+.grille-thematiques .num { grid-row: span 2; font: 500 1rem/1.6 var(--sans); color: var(--or-texte); }
+.grille-thematiques strong { font: 600 1.5rem/1.2 var(--serif); }
+.grille-thematiques .acc { color: var(--gris-clair); margin-top: 0.3rem; }
+.formats--detail { list-style: none; padding: 0; }
+.formats--detail .format { display: block; }
+.formats--detail .num { display: block; font: 500 0.875rem/1 var(--sans); letter-spacing: 0.2em; color: var(--or-texte); margin-bottom: 0.5rem; }
+.formats--detail .format p { margin-top: 0.75rem; }
+.puces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem 2rem; margin-top: 1.5rem; }
+.puces li { border-top: 1px solid var(--filet); padding-top: 0.75rem; font: 500 1.375rem/1.3 var(--serif); }
+.experts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.expert .portrait-reserve { max-width: none; aspect-ratio: 4 / 5; }
+.expert h2 { font: 600 1.5rem/1.2 var(--serif); margin-top: 1rem; }
+.faq details { border-top: 1px solid var(--filet); padding-block: 1.25rem; }
+.faq details:last-child { border-bottom: 1px solid var(--filet); }
+.faq summary { cursor: pointer; font: 600 1.375rem/1.3 var(--serif); }
+.faq details p { margin-top: 0.75rem; max-width: 44em; }
+.champs { display: grid; gap: 0; max-width: 48em; }
+.champs div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.5rem; border-top: 1px solid var(--filet); padding-block: 1rem; }
+.champs dt { font-weight: 600; }
+.pied nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.fiche__visuel img { object-fit: cover; }
+@media (max-width: 860px) {
+  .grille-thematiques, .puces { grid-template-columns: 1fr; }
+  .experts { grid-template-columns: 1fr 1fr; }
+  .champs div { grid-template-columns: 1fr; gap: 0.25rem; }
+}
+
+@media (max-width: 860px) {
+  .accueil .hero-accueil { min-height: 0; }
+  .accueil .portes { flex: none; }
+  .accueil .porte { text-shadow: 0 0 14px rgba(247, 243, 236, 0.9), 0 0 4px rgba(247, 243, 236, 0.9); }
+  .accueil .hero-accueil__in { padding-bottom: clamp(48px, 10vw, 96px); }
+}
+@media (min-width: 601px) and (max-width: 860px) {
+  .accueil .hero-accueil { background-size: auto 150%; background-position: 100% 40%; }
+}
+
+.theme-noir .fiche {
+  background: linear-gradient(90deg, rgba(10, 10, 10, 0.35), rgba(10, 10, 10, 0.78) 55%), #0a0a0a url('/assets/fond-lab.webp') center / cover no-repeat;
+}
+
+/* Système de design commun : boutons, liens, navigation, pied de page, mouvement. */
+:root { --courbe: cubic-bezier(0.2, 0.7, 0.15, 1); --duree: 0.25s; --trait: rgba(138, 106, 48, 0.32); }
+.large { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gouttiere); }
+.surtitre { font: 500 0.75rem/1.4 var(--sans); letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); }
+
+/* Bouton principal : contour fin, sans pilule. Un seul par section. */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.9rem; min-height: 52px; padding: 0.7rem 1.6rem;
+  border: 1px solid currentColor; border-radius: 2px; text-decoration: none; text-align: center;
+  font: 500 0.8125rem/1.4 var(--sans); letter-spacing: 0.18em; text-transform: uppercase;
+  transition: background-color var(--duree) ease, color var(--duree) ease, border-color var(--duree) ease;
+}
+.theme-ivoire .bouton:hover { background: var(--noir); border-color: var(--noir); color: var(--ivoire); }
+.theme-noir .bouton:hover { background: var(--ivoire); border-color: var(--ivoire); color: var(--noir); }
+/* Lien éditorial : soulignement qui se redessine au survol. */
+.lien { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 44px; text-decoration: none; font: 500 0.9375rem/1.4 var(--sans); }
+.lien > span:first-child { padding-bottom: 3px; background: linear-gradient(var(--or), var(--or)) left bottom / 100% 1px no-repeat; transition: background-size var(--duree) var(--courbe); }
+.lien:hover > span:first-child, .lien:focus-visible > span:first-child { animation: trace 0.5s var(--courbe); }
+@keyframes trace { from { background-size: 0 1px; } to { background-size: 100% 1px; } }
+.fleche { display: inline-flex; flex: none; transition: transform var(--duree) var(--courbe); }
+.fleche svg { width: 18px; height: 18px; }
+a:hover > .fleche, a:focus-visible > .fleche { transform: translateX(4px); }
+.retour-lien { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; text-decoration: none; color: var(--discret); }
+.retour-lien:hover { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Les anciens boutons des pages secondaires reprennent le même dessin. */
+.contenu .btn--or { background: transparent; border: 1px solid currentColor; border-radius: 2px; color: inherit; font: 500 0.8125rem/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; }
+.contenu .btn--or:hover { background: var(--noir); color: var(--ivoire); }
+.contenu .btn--contour { border-radius: 2px; }
+
+/* Navigation : les six mêmes entrées sur les deux univers. */
+.nav-contact { display: none; }
+.theme-noir .entete .logo img { height: 56px; }
+.theme-noir .entete .btn--noir { background: transparent; border: 1px solid var(--or); color: var(--ivoire); }
+.theme-noir .entete .btn--noir:hover { background: var(--ivoire); border-color: var(--ivoire); color: var(--noir); }
+@media (max-width: 1100px) { .nav-contact { display: list-item; } }
+@media (max-width: 860px) { .theme-noir .entete .logo img { height: 48px; } }
+@media (min-width: 1101px) and (max-width: 1320px) {
+  .entete__in { gap: 1rem; }
+  .nav-principale ul { gap: 1.1rem; }
+  .nav-principale a { font-size: 0.875rem; }
+  .entete .btn { padding-inline: 0.9rem; font-size: 0.875rem; }
+}
+
+/* Pied de page commun */
+.colophon { background: var(--noir); color: var(--ivoire); --accent: var(--or); padding-block: 40px 36px; }
+.theme-noir .colophon { border-top: 1px solid var(--filet); }
+.accueil .colophon { padding-top: 8px; }
+.colophon__grille { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); gap: 1.5rem 2rem; align-items: start; }
+.colophon__marque img { width: 96px; height: auto; }
+.colophon__marque p { margin-top: 0.5rem; max-width: 22em; font-size: 0.75rem; color: var(--gris-sombre); }
+.colophon h2 { font: 500 0.7rem/1.4 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--or); margin-bottom: 0.25rem; }
+.colophon a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-size: 0.875rem; text-decoration: none; overflow-wrap: anywhere; }
+.colophon a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 700px) { .colophon__grille { grid-template-columns: minmax(0, 1fr); } }
+
+/* Transition entre univers : le voile de départ et son lever à l'arrivée. */
+.passage { position: fixed; inset: 0; z-index: 40; pointer-events: none; will-change: clip-path, opacity; }
+.passage--lab { background: var(--noir); }
+.passage--rh { background: var(--ivoire); }
+.accueil .entete { transition: background-color 0.4s ease, color 0.4s ease; }
+.accueil.passe-lab .entete { background: transparent; color: var(--ivoire); z-index: 60; }
+.accueil.passe-lab .entete .logo img { filter: brightness(0) invert(1); }
+.accueil.passe-lab .entete .btn--noir { background: var(--ivoire); color: var(--noir); }
+.accueil.passe-rh .entete { z-index: 60; }
+html.arrivee body::after { content: ""; position: fixed; inset: var(--h-entete) 0 0; z-index: 45; pointer-events: none; animation: lever 0.4s var(--courbe) forwards; }
+html.arrivee--lab body::after { background: var(--noir); }
+html.arrivee--rh body::after { background: var(--ivoire); }
+@keyframes lever { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) { .passage, html.arrivee body::after { display: none; } }
+/* La navigation bascule quand le noir l'atteint, pas avant. */
+.accueil .entete .logo img { transition: filter 0.3s ease 0.15s; }
+.accueil.passe-lab .entete { transition-delay: 0.15s; }
+.faq summary { min-height: 44px; }
+
+/* Accueil sous la bannière : une seule composition éditoriale. La bannière reste pilotée par style.css. */
+.accueil .contenu { --or-mat: #8a6a30; --trait: rgba(138, 106, 48, 0.32); --courbe: cubic-bezier(0.2, 0.7, 0.15, 1); }
+.large { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gouttiere); }
+
+.galerie__suite .lien { color: var(--noir); }
+
+/* La formation en action : une galerie d'exposition dans la continuité du halo. */
+.galerie { --carte: min(45vw, 900px); --haut: calc(var(--carte) * 0.55); position: relative; z-index: 1; overflow: hidden; margin-top: calc(-1 * var(--fondu, 0px)); padding-top: calc(var(--fondu, 0px) + clamp(12px, 2.5vw, 48px)); background: linear-gradient(transparent var(--fondu, 0px), #eedccc 0); }
+.galerie > picture { display: contents; }
+.galerie__fond { --joint: calc(0px - var(--g-y, -15.37vw)); position: absolute; max-width: none; width: var(--g-l, 100%); height: auto; left: var(--g-x, 0px); top: calc(var(--g-y, -15.37vw) + var(--fondu, 0px)); -webkit-mask-image: linear-gradient(transparent calc(var(--joint) - var(--fondu, 0px)), rgba(0, 0, 0, 0.5) calc(var(--joint) - var(--fondu, 0px) / 2), #000 var(--joint), #000 72%, transparent); mask-image: linear-gradient(transparent calc(var(--joint) - var(--fondu, 0px)), rgba(0, 0, 0, 0.5) calc(var(--joint) - var(--fondu, 0px) / 2), #000 var(--joint), #000 72%, transparent); pointer-events: none; }
+.galerie::after { content: ""; position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: clamp(150px, 18vw, 280px); background: linear-gradient(rgba(238, 220, 204, 0), #eedccc 92%); pointer-events: none; }
+.galerie__intro, .carrousel, .galerie__suite, .galerie__accroche { position: relative; z-index: 1; }
+/* Un voile de lumière sans bord, posé sur la rencontre des deux images. */
+.galerie__voile { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--fondu, 0px) * 2 + clamp(200px, 22vw, 360px)); background: radial-gradient(60% 50% at 50% 56%, rgba(248, 236, 222, 0.75), rgba(248, 236, 222, 0) 100%), linear-gradient(rgba(244, 230, 214, 0), rgba(244, 230, 214, 0.5) 34%, rgba(244, 230, 214, 0.55) 62%, rgba(244, 230, 214, 0)); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); -webkit-mask-image: linear-gradient(transparent, #000 36%, #000 62%, transparent); mask-image: linear-gradient(transparent, #000 36%, #000 62%, transparent); pointer-events: none; }
+.galerie__accroche { padding-inline: var(--gouttiere); text-align: center; font: 500 clamp(1.45rem, 2.7vw, 2.6rem)/1.28 var(--serif); letter-spacing: -0.005em; color: var(--noir); text-wrap: balance; }
+.galerie__accroche span { display: block; }
+@media (max-width: 600px) { .galerie__accroche { font-size: clamp(1.1rem, 5.2vw, 1.6rem); padding-inline: 12px; } }
+.galerie__accroche + .galerie__intro { margin-top: clamp(48px, 6vw, 110px); }
+.galerie__intro { padding-inline: var(--gouttiere); text-align: center; color: var(--noir); }
+.galerie__surtitre { display: flex; align-items: center; justify-content: center; gap: 1.25rem; font: 500 0.75rem/1.4 var(--sans); letter-spacing: 0.28em; text-transform: uppercase; }
+.galerie__surtitre::before, .galerie__surtitre::after { content: ""; width: clamp(20px, 5vw, 62px); height: 1px; background: #9a7535; }
+.galerie__intro h2 { margin-top: 0.9rem; font: 500 clamp(2.1rem, 4.8vw, 4.6rem)/1.06 var(--serif); letter-spacing: -0.015em; text-wrap: balance; }
+.galerie__sous { margin-top: 0.7rem; font: italic 500 clamp(1.15rem, 1.6vw, 1.55rem)/1.35 var(--serif); color: #6b5126; text-wrap: balance; }
+
+.carrousel { margin-top: clamp(28px, 3vw, 52px); }
+.carrousel__piste { position: relative; height: calc(var(--haut) + 34px); perspective: 1600px; touch-action: pan-y; user-select: none; }
+.carte { position: absolute; top: 0; left: 50%; width: var(--carte); height: var(--haut); overflow: hidden; border-radius: 10px; background: #2a1f16; box-shadow: 0 34px 50px -30px rgba(66, 40, 12, 0.6), 0 8px 22px -14px rgba(66, 40, 12, 0.35); transform: translateX(-50%); transition: transform 0.95s var(--courbe), opacity 0.7s ease, filter 0.95s ease; -webkit-box-reflect: below 3px linear-gradient(transparent 84%, rgba(255, 255, 255, 0.14)); }
+.carte::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(255, 232, 190, 0.75); border-radius: inherit; background: linear-gradient(115deg, rgba(255, 214, 140, 0.2), transparent 24%, transparent 80%, rgba(255, 214, 140, 0.14)); pointer-events: none; }
+.carte picture, .carte .sans-script, .carte img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.carte img { object-fit: cover; object-position: var(--cadrage, 50% 50%); }
+.carte[data-pos="0"] { z-index: 5; cursor: zoom-in; transform: translateX(-50%); }
+.carte[data-pos="-1"] { z-index: 4; transform: translateX(calc(-50% - var(--carte) * 0.63)) rotateY(17deg) scale(0.76); filter: brightness(0.92); }
+.carte[data-pos="1"] { z-index: 4; transform: translateX(calc(-50% + var(--carte) * 0.63)) rotateY(-17deg) scale(0.76); filter: brightness(0.92); }
+.carte[data-pos="-2"] { z-index: 3; transform: translateX(calc(-50% - var(--carte) * 0.96)) rotateY(23deg) scale(0.6); filter: brightness(0.82); }
+.carte[data-pos="2"] { z-index: 3; transform: translateX(calc(-50% + var(--carte) * 0.96)) rotateY(-23deg) scale(0.6); filter: brightness(0.82); }
+.carte[data-pos="avant"] { z-index: 1; opacity: 0; visibility: hidden; transform: translateX(calc(-50% - var(--carte) * 1.15)) scale(0.5); }
+.carte[data-pos="apres"] { z-index: 1; opacity: 0; visibility: hidden; transform: translateX(calc(-50% + var(--carte) * 1.15)) scale(0.5); }
+.carte:focus-visible { outline: 3px solid var(--noir); outline-offset: 4px; }
+
+.carrousel__commandes { display: flex; justify-content: center; align-items: center; gap: 0.25rem; margin-top: 0.25rem; color: #6b5126; }
+.carrousel__commandes[hidden] { display: none; }
+.carrousel__commandes button { min-width: 44px; min-height: 44px; background: none; border: 0; color: inherit; font: 400 1.7rem/1 var(--serif); cursor: pointer; }
+.carrousel__commandes button:hover { color: var(--noir); }
+.carrousel__commandes .carrousel__pause { margin-left: 0.5rem; font: 500 0.7rem/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; }
+.carrousel__compte { min-width: 4em; text-align: center; font: 500 1.05rem/1 var(--serif); }
+
+.galerie__suite { margin-top: 1.1rem; padding-bottom: clamp(24px, 3vw, 48px); text-align: center; }
+@media (max-width: 900px) {
+  .galerie { --carte: min(78vw, 640px); --haut: calc(var(--carte) * 0.72); }
+  .carte[data-pos="-1"] { transform: translateX(calc(-50% - var(--carte) * 0.8)) rotateY(14deg) scale(0.74); }
+  .carte[data-pos="1"] { transform: translateX(calc(-50% + var(--carte) * 0.8)) rotateY(-14deg) scale(0.74); }
+}
+
+.visionneuse { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; padding: clamp(12px, 3vw, 40px); background: var(--noir); color: var(--ivoire); }
+.visionneuse[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 1rem; }
+.visionneuse img { width: 100%; height: 100%; object-fit: contain; }
+.visionneuse__legende { text-align: center; }
+.visionneuse__barre { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.75rem 1.5rem; }
+.visionneuse button { min-height: 44px; min-width: 44px; padding: 0 1.1rem; background: none; border: 1px solid var(--or); color: inherit; font: 500 1rem var(--sans); cursor: pointer; }
+.visionneuse button:hover { background: var(--or); color: var(--noir); }
+.visionneuse :focus-visible { outline-color: var(--or); }
+html:has(.visionneuse[open]) { overflow: hidden; }
+
+/* Présentation : une respiration après la galerie */
+.fondatrice { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px clamp(32px, 8vw, 128px); align-items: center; max-width: 1180px; margin-inline: auto; padding: clamp(80px, 11vw, 176px) var(--gouttiere); color: var(--noir); }
+.fondatrice__portrait { justify-self: end; width: 100%; max-width: 410px; aspect-ratio: 4 / 5; overflow: hidden; background: #000; border-radius: 52% 48% 2px 2px / 36% 30% 2px 2px; box-shadow: 18px 18px 0 -1px #eedccc, 18px 18px 0 0 rgba(154, 117, 53, 0.55); }
+.fondatrice__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.fondatrice h2 { font: 500 clamp(2.1rem, 3.5vw, 3.3rem)/1.08 var(--serif); letter-spacing: -0.015em; }
+.fondatrice h2 span { display: block; }
+.fondatrice__nom { margin-top: 2.2rem; font: 600 1.45rem/1.3 var(--serif); }
+.fondatrice__role { font: italic 500 1.2rem/1.4 var(--serif); color: #6b5126; }
+.fondatrice__recit { margin-block: 1.2rem 1.4rem; max-width: 30em; }
+body.accueil .contenu > .fondatrice ~ * { position: relative; }
+.accueil .contenu { background: #eedccc; }
+@media (max-width: 860px) { .fondatrice { grid-template-columns: minmax(0, 1fr); } .fondatrice__portrait { justify-self: center; max-width: 320px; } }
+
+/* Chiffres : une double page de magazine */
+.frise-chiffres { background: linear-gradient(#eedccc, var(--ivoire) 18%, var(--ivoire) 82%, #eedccc); padding-block: clamp(64px, 8vw, 120px); color: var(--noir); }
+.frise-chiffres ul { display: grid; grid-template-columns: 5fr 6fr 5fr 5fr; align-items: end; }
+.chiffre { padding-inline: clamp(12px, 2vw, 32px); }
+.chiffre + .chiffre { border-left: 1px solid rgba(154, 117, 53, 0.4); }
+.chiffre__valeur { font: 500 1em/1 var(--serif); font-variant-numeric: lining-nums; white-space: nowrap; }
+.chiffre__valeur span { display: block; margin-bottom: 0.4rem; font: italic 500 1.3rem/1 var(--serif); color: #6b5126; }
+.chiffre__valeur strong { font-weight: 500; letter-spacing: -0.02em; }
+.chiffre--grand strong { font-size: clamp(3.2rem, 7.4vw, 6.8rem); }
+.chiffre--moyen strong { font-size: clamp(2.8rem, 5.8vw, 5.2rem); }
+.chiffre__libelle { margin-top: 1rem; font: 500 0.7rem/1.6 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; }
+.frise-chiffres__note { margin-top: 2rem; padding-inline: clamp(12px, 2vw, 32px); font-size: 0.75rem; color: #6d5c48; }
+@media (max-width: 860px) {
+  .frise-chiffres ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .chiffre:nth-child(3) { border-left: 0; }
+  .chiffre--grand strong, .chiffre--moyen strong { font-size: clamp(2.8rem, 13vw, 4.5rem); }
+  .chiffre--moyen strong { font-size: clamp(2.5rem, 11vw, 4rem); }
+}
+
+/* Références : une frise lente, interruptible */
+.alliances { background: #eedccc; padding-block: clamp(64px, 7vw, 104px) 0; text-align: center; color: var(--noir); }
+.alliances h2 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); font-weight: 500; }
+.alliances__secteurs { margin-top: 0.6rem; font: italic 500 1.2rem/1.4 var(--serif); color: #6b5126; text-wrap: balance; }
+.defile { max-width: 1100px; margin: 2.5rem auto 0; padding-inline: var(--gouttiere); }
+.defile__fenetre { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.defile__piste { display: flex; width: max-content; align-items: center; min-height: 90px; }
+.defile__piste li { flex: none; width: 190px; display: grid; place-items: center; }
+.defile__piste img { max-width: 150px; height: auto; mix-blend-mode: multiply; filter: grayscale(1); opacity: 0.8; transition: filter var(--duree) ease, opacity var(--duree) ease; }
+.defile__piste li:hover img { filter: none; opacity: 1; }
+.defile__pause { min-height: 44px; min-width: 44px; margin-top: 0.5rem; background: none; border: 0; color: #6b5126; font: 500 0.7rem var(--sans); letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+
+/* Halo final : les courbes descendent vers le noir */
+.suite { position: relative; display: flex; justify-content: center; align-items: flex-start; min-height: clamp(560px, 48vw, 800px); background: #eedccc; overflow: hidden; }
+.suite > picture { display: contents; }
+.suite__decor { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: max(100%, 1100px); max-width: none; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%); }
+.suite__contenu { position: relative; z-index: 1; padding: clamp(64px, 7vw, 110px) var(--gouttiere) 0; text-align: center; color: var(--noir); }
+.suite__question { font: 500 0.75rem var(--sans); letter-spacing: 0.24em; color: #6b5126; }
+.suite h2 { margin-top: 1rem; font: 500 clamp(2.4rem, 5vw, 4.4rem)/1.06 var(--serif); letter-spacing: -0.015em; text-wrap: balance; }
+.suite__texte { margin: 1rem auto 2rem; max-width: 30em; font: italic 500 clamp(1.2rem, 1.6vw, 1.5rem)/1.4 var(--serif); color: #5a4a37; text-wrap: balance; }
+.suite__nuit { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(80px, 11vw, 170px); }
+.suite__fond { fill: var(--noir); }
+.suite__trait { fill: none; stroke: #b99558; stroke-width: 1.2px; }
+
+/* Mouvement : une révélation brève par section, jamais en boucle */
+@media (prefers-reduced-motion: reduce) {
+  .carte { transition: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .pret .galerie__intro { opacity: 0; transform: translateY(18px); transition: opacity 0.9s ease, transform 0.9s var(--courbe); }
+  .pret .galerie__intro.est-vu { opacity: 1; transform: none; }
+  .pret .carrousel:not(.est-vu) .carte { opacity: 0; transform: translateX(-50%) translateY(40px) scale(0.86); }
+  .carrousel.est-vu .carte[data-pos="-1"], .carrousel.est-vu .carte[data-pos="1"] { transition-delay: 0.12s; }
+  .carrousel.est-vu .carte[data-pos="-2"], .carrousel.est-vu .carte[data-pos="2"] { transition-delay: 0.22s; }
+}
+
+html:not(.js) .differe { display: none !important; }
+.sans-script img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+</style>
+<script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000)document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SJ Conseil","url":"https://www.sjconseil.fr/","email":"stephanie@sjconseil.fr","foundingDate":"2019","founder":{"@type":"Person","name":"Stéphanie Beaufumé"},"sameAs":["https://www.linkedin.com/in/stephaniebeaufume/"]}</script>
 </head>
 <body class="theme-ivoire accueil">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -27,6 +689,7 @@
         <li><a href="/formations/">Recrutement, carrières &amp; formation</a></li>
         <li><a href="/references/">Références</a></li>
         <li><a href="/a-propos/">À propos</a></li>
+        <li class="nav-contact"><a href="/contact/">Me contacter</a></li>
       </ul>
     </nav>
     <a class="btn btn--noir" href="/contact/">Me contacter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -39,13 +702,13 @@
   <div class="hero-accueil__in">
     <p class="mention">Formation · RH · Transformation des métiers</p>
     <div class="portes">
-      <a class="porte porte--lab" href="/the-dark-lab/">
+      <a class="porte porte--lab" data-passage="lab" href="/the-dark-lab/">
         <h2>The Dark Lab</h2>
         <span class="porte__trait" aria-hidden="true"></span>
         <p>Des expériences immersives pour repenser le travail.</p>
         <span class="porte__fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="porte porte--rh" href="/formations/">
+      <a class="porte porte--rh" data-passage="rh" href="/formations/">
         <h2>Recrutement, carrières &amp; formation</h2>
         <span class="porte__trait" aria-hidden="true"></span>
         <p>Développer les talents et les compétences.</p>
@@ -58,7 +721,7 @@
 <section class="galerie" aria-labelledby="t-galerie">
   <picture><source type="image/avif" srcset="/assets/accueil/decor-galerie-900.avif 900w, /assets/accueil/decor-galerie-1672.avif 1672w" sizes="max(100vw, 178svh)"><img class="galerie__fond" src="/assets/accueil/decor-galerie-900.webp" srcset="/assets/accueil/decor-galerie-900.webp 900w, /assets/accueil/decor-galerie-1672.webp 1672w" sizes="max(100vw, 178svh)" width="1672" height="836" alt="" fetchpriority="low"></picture>
   <div class="galerie__voile" aria-hidden="true"></div>
-  <p class="galerie__accroche"><span>Je forme aux métiers d'aujourd'hui.</span> <span>Je prépare aux transformations de demain.</span></p>
+  <p class="galerie__accroche"><span>Je ne forme pas simplement aux métiers.</span> <span>Je prépare à leur évolution.</span></p>
   <header class="galerie__intro" data-anime>
     <p class="galerie__surtitre">La formation en action</p>
     <h2 id="t-galerie">Imaginer. Concevoir. Transmettre.</h2>
@@ -66,18 +729,18 @@
   </header>
   <div class="carrousel" data-anime role="region" aria-roledescription="carrousel" aria-label="Photographies de réalisations">
     <div class="carrousel__piste">
-      <a class="carte" href="/assets/accueil/amphi-conference-1200.webp" data-pos="0" data-legende="" style="--cadrage: 50% 58%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/amphi-conference-480.avif 480w, /assets/accueil/amphi-conference-800.avif 800w, /assets/accueil/amphi-conference-1200.avif 1200w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/amphi-conference-480.webp" data-srcset="/assets/accueil/amphi-conference-480.webp 480w, /assets/accueil/amphi-conference-800.webp 800w, /assets/accueil/amphi-conference-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 45vw" width="1200" height="1600" alt="Stéphanie Beaufumé intervient debout devant un amphithéâtre, face à un écran « BESTCoach »." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/amphi-conference-480.webp" srcset="/assets/accueil/amphi-conference-480.webp 480w, /assets/accueil/amphi-conference-800.webp 800w, /assets/accueil/amphi-conference-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 45vw" width="1200" height="1600" alt="Stéphanie Beaufumé intervient debout devant un amphithéâtre, face à un écran « BESTCoach »." decoding="async"></span></noscript></a>
-      <a class="carte" href="/assets/accueil/atelier-controle-social-1400.webp" data-pos="1" data-legende="" style="--cadrage: 50% 62%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/atelier-controle-social-480.avif 480w, /assets/accueil/atelier-controle-social-800.avif 800w, /assets/accueil/atelier-controle-social-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/atelier-controle-social-480.webp" data-srcset="/assets/accueil/atelier-controle-social-480.webp 480w, /assets/accueil/atelier-controle-social-800.webp 800w, /assets/accueil/atelier-controle-social-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1867" alt="Table d'atelier couverte de notes adhésives, avec une feuille « Contrôle social »." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/atelier-controle-social-480.webp" srcset="/assets/accueil/atelier-controle-social-480.webp 480w, /assets/accueil/atelier-controle-social-800.webp 800w, /assets/accueil/atelier-controle-social-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1867" alt="Table d'atelier couverte de notes adhésives, avec une feuille « Contrôle social »." decoding="async"></span></noscript></a>
-      <a class="carte" href="/assets/accueil/briques-1400.webp" data-pos="2" data-legende="" style="--cadrage: 50% 50%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/briques-480.avif 480w, /assets/accueil/briques-800.avif 800w, /assets/accueil/briques-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/briques-480.webp" data-srcset="/assets/accueil/briques-480.webp 480w, /assets/accueil/briques-800.webp 800w, /assets/accueil/briques-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1867" alt="Des mains autour d'un tas de briques de construction sur une table d'atelier." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/briques-480.webp" srcset="/assets/accueil/briques-480.webp 480w, /assets/accueil/briques-800.webp 800w, /assets/accueil/briques-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1867" alt="Des mains autour d'un tas de briques de construction sur une table d'atelier." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/table-ronde-828.webp" data-pos="0" data-legende="" style="--cadrage: 50% 42%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/table-ronde-480.avif 480w, /assets/accueil/table-ronde-800.avif 800w, /assets/accueil/table-ronde-828.avif 828w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/table-ronde-480.webp" data-srcset="/assets/accueil/table-ronde-480.webp 480w, /assets/accueil/table-ronde-800.webp 800w, /assets/accueil/table-ronde-828.webp 828w" sizes="(max-width: 900px) 80vw, 45vw" width="828" height="1361" alt="Table ronde « L'IA et l'éthique dans les RH » : des intervenants assis face à une salle d'étudiants." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/table-ronde-480.webp" srcset="/assets/accueil/table-ronde-480.webp 480w, /assets/accueil/table-ronde-800.webp 800w, /assets/accueil/table-ronde-828.webp 828w" sizes="(max-width: 900px) 80vw, 45vw" width="828" height="1361" alt="Table ronde « L'IA et l'éthique dans les RH » : des intervenants assis face à une salle d'étudiants." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/atelier-controle-social-1400.webp" data-pos="1" data-legende="" style="--cadrage: 50% 48%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/atelier-controle-social-480.avif 480w, /assets/accueil/atelier-controle-social-800.avif 800w, /assets/accueil/atelier-controle-social-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/atelier-controle-social-480.webp" data-srcset="/assets/accueil/atelier-controle-social-480.webp 480w, /assets/accueil/atelier-controle-social-800.webp 800w, /assets/accueil/atelier-controle-social-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1867" alt="Table d'atelier couverte de notes adhésives, avec une feuille « Contrôle social »." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/atelier-controle-social-480.webp" srcset="/assets/accueil/atelier-controle-social-480.webp 480w, /assets/accueil/atelier-controle-social-800.webp 800w, /assets/accueil/atelier-controle-social-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1867" alt="Table d'atelier couverte de notes adhésives, avec une feuille « Contrôle social »." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/amphi-conference-1200.webp" data-pos="2" data-legende="" style="--cadrage: 50% 52%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/amphi-conference-480.avif 480w, /assets/accueil/amphi-conference-800.avif 800w, /assets/accueil/amphi-conference-1200.avif 1200w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/amphi-conference-480.webp" data-srcset="/assets/accueil/amphi-conference-480.webp 480w, /assets/accueil/amphi-conference-800.webp 800w, /assets/accueil/amphi-conference-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 45vw" width="1200" height="1600" alt="Stéphanie Beaufumé intervient debout devant un amphithéâtre, face à un écran « BESTCoach »." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/amphi-conference-480.webp" srcset="/assets/accueil/amphi-conference-480.webp 480w, /assets/accueil/amphi-conference-800.webp 800w, /assets/accueil/amphi-conference-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 45vw" width="1200" height="1600" alt="Stéphanie Beaufumé intervient debout devant un amphithéâtre, face à un écran « BESTCoach »." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/matinale-equipe-1400.webp" data-pos="apres" data-legende="" style="--cadrage: 40% 45%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/matinale-equipe-480.avif 480w, /assets/accueil/matinale-equipe-800.avif 800w, /assets/accueil/matinale-equipe-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/matinale-equipe-480.webp" data-srcset="/assets/accueil/matinale-equipe-480.webp 480w, /assets/accueil/matinale-equipe-800.webp 800w, /assets/accueil/matinale-equipe-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Un groupe de quatre personnes pose dans une salle pendant une matinée sur l'IA." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/matinale-equipe-480.webp" srcset="/assets/accueil/matinale-equipe-480.webp 480w, /assets/accueil/matinale-equipe-800.webp 800w, /assets/accueil/matinale-equipe-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Un groupe de quatre personnes pose dans une salle pendant une matinée sur l'IA." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/cartes-metiers-1170.webp" data-pos="apres" data-legende="" style="--cadrage: 50% 12%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/cartes-metiers-480.avif 480w, /assets/accueil/cartes-metiers-800.avif 800w, /assets/accueil/cartes-metiers-1170.avif 1170w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/cartes-metiers-480.webp" data-srcset="/assets/accueil/cartes-metiers-480.webp 480w, /assets/accueil/cartes-metiers-800.webp 800w, /assets/accueil/cartes-metiers-1170.webp 1170w" sizes="(max-width: 900px) 80vw, 45vw" width="1170" height="2080" alt="Cartes d'atelier « Développement RH », « Paie », « Juridique » et « RH opérationnel »." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/cartes-metiers-480.webp" srcset="/assets/accueil/cartes-metiers-480.webp 480w, /assets/accueil/cartes-metiers-800.webp 800w, /assets/accueil/cartes-metiers-1170.webp 1170w" sizes="(max-width: 900px) 80vw, 45vw" width="1170" height="2080" alt="Cartes d'atelier « Développement RH », « Paie », « Juridique » et « RH opérationnel »." decoding="async"></span></noscript></a>
       <a class="carte" href="/assets/accueil/intervention-ia-1400.webp" data-pos="apres" data-legende="" style="--cadrage: 40% 45%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/intervention-ia-480.avif 480w, /assets/accueil/intervention-ia-800.avif 800w, /assets/accueil/intervention-ia-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/intervention-ia-480.webp" data-srcset="/assets/accueil/intervention-ia-480.webp 480w, /assets/accueil/intervention-ia-800.webp 800w, /assets/accueil/intervention-ia-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Une intervenante présente une diapositive sur l'intelligence artificielle devant un groupe assis." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/intervention-ia-480.webp" srcset="/assets/accueil/intervention-ia-480.webp 480w, /assets/accueil/intervention-ia-800.webp 800w, /assets/accueil/intervention-ia-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Une intervenante présente une diapositive sur l'intelligence artificielle devant un groupe assis." decoding="async"></span></noscript></a>
-      <a class="carte" href="/assets/accueil/ile-des-carrieres-1400.webp" data-pos="apres" data-legende="" style="--cadrage: 48% 40%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/ile-des-carrieres-480.avif 480w, /assets/accueil/ile-des-carrieres-800.avif 800w, /assets/accueil/ile-des-carrieres-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/ile-des-carrieres-480.webp" data-srcset="/assets/accueil/ile-des-carrieres-480.webp 480w, /assets/accueil/ile-des-carrieres-800.webp 800w, /assets/accueil/ile-des-carrieres-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Diapositive de participants : « Notre expérience de management sur L'Île des Carrières »." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/ile-des-carrieres-480.webp" srcset="/assets/accueil/ile-des-carrieres-480.webp 480w, /assets/accueil/ile-des-carrieres-800.webp 800w, /assets/accueil/ile-des-carrieres-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Diapositive de participants : « Notre expérience de management sur L'Île des Carrières »." decoding="async"></span></noscript></a>
-      <a class="carte" href="/assets/accueil/travail-de-groupe-1400.webp" data-pos="apres" data-legende="" style="--cadrage: 50% 62%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/travail-de-groupe-480.avif 480w, /assets/accueil/travail-de-groupe-800.avif 800w, /assets/accueil/travail-de-groupe-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/travail-de-groupe-480.webp" data-srcset="/assets/accueil/travail-de-groupe-480.webp 480w, /assets/accueil/travail-de-groupe-800.webp 800w, /assets/accueil/travail-de-groupe-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1867" alt="Des étudiants travaillent en groupe, assis face à face dans une salle." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/travail-de-groupe-480.webp" srcset="/assets/accueil/travail-de-groupe-480.webp 480w, /assets/accueil/travail-de-groupe-800.webp 800w, /assets/accueil/travail-de-groupe-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1867" alt="Des étudiants travaillent en groupe, assis face à face dans une salle." decoding="async"></span></noscript></a>
-      <a class="carte" href="/assets/accueil/amphi-candidater-1400.webp" data-pos="apres" data-legende="" style="--cadrage: 50% 50%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/amphi-candidater-480.avif 480w, /assets/accueil/amphi-candidater-800.avif 800w, /assets/accueil/amphi-candidater-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/amphi-candidater-480.webp" data-srcset="/assets/accueil/amphi-candidater-480.webp 480w, /assets/accueil/amphi-candidater-800.webp 800w, /assets/accueil/amphi-candidater-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1867" alt="Des étudiants assis en amphithéâtre face à une présentation « Candidater à l'ère de l'IA »." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/amphi-candidater-480.webp" srcset="/assets/accueil/amphi-candidater-480.webp 480w, /assets/accueil/amphi-candidater-800.webp 800w, /assets/accueil/amphi-candidater-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1867" alt="Des étudiants assis en amphithéâtre face à une présentation « Candidater à l'ère de l'IA »." decoding="async"></span></noscript></a>
-      <a class="carte" href="/assets/accueil/cartes-metiers-1170.webp" data-pos="avant" data-legende="" style="--cadrage: 50% 2%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/cartes-metiers-480.avif 480w, /assets/accueil/cartes-metiers-800.avif 800w, /assets/accueil/cartes-metiers-1170.avif 1170w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/cartes-metiers-480.webp" data-srcset="/assets/accueil/cartes-metiers-480.webp 480w, /assets/accueil/cartes-metiers-800.webp 800w, /assets/accueil/cartes-metiers-1170.webp 1170w" sizes="(max-width: 900px) 80vw, 45vw" width="1170" height="2080" alt="Cartes d'atelier « Développement RH », « Paie », « Juridique » et « RH opérationnel »." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/cartes-metiers-480.webp" srcset="/assets/accueil/cartes-metiers-480.webp 480w, /assets/accueil/cartes-metiers-800.webp 800w, /assets/accueil/cartes-metiers-1170.webp 1170w" sizes="(max-width: 900px) 80vw, 45vw" width="1170" height="2080" alt="Cartes d'atelier « Développement RH », « Paie », « Juridique » et « RH opérationnel »." decoding="async"></span></noscript></a>
-      <a class="carte" href="/assets/accueil/restitution-1400.webp" data-pos="avant" data-legende="" style="--cadrage: 50% 55%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/restitution-480.avif 480w, /assets/accueil/restitution-800.avif 800w, /assets/accueil/restitution-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/restitution-480.webp" data-srcset="/assets/accueil/restitution-480.webp 480w, /assets/accueil/restitution-800.webp 800w, /assets/accueil/restitution-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Un groupe présente un tableau devant des participants équipés d'ordinateurs." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/restitution-480.webp" srcset="/assets/accueil/restitution-480.webp 480w, /assets/accueil/restitution-800.webp 800w, /assets/accueil/restitution-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Un groupe présente un tableau devant des participants équipés d'ordinateurs." decoding="async"></span></noscript></a>
-      <a class="carte" href="/assets/accueil/animation-amphi-1400.webp" data-pos="avant" data-legende="" style="--cadrage: 40% 55%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/animation-amphi-480.avif 480w, /assets/accueil/animation-amphi-800.avif 800w, /assets/accueil/animation-amphi-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/animation-amphi-480.webp" data-srcset="/assets/accueil/animation-amphi-480.webp 480w, /assets/accueil/animation-amphi-800.webp 800w, /assets/accueil/animation-amphi-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Une intervenante debout anime une séance face à des étudiants attablés." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/animation-amphi-480.webp" srcset="/assets/accueil/animation-amphi-480.webp 480w, /assets/accueil/animation-amphi-800.webp 800w, /assets/accueil/animation-amphi-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Une intervenante debout anime une séance face à des étudiants attablés." decoding="async"></span></noscript></a>
-      <a class="carte" href="/assets/accueil/cours-ia-1400.webp" data-pos="-2" data-legende="" style="--cadrage: 50% 45%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/cours-ia-480.avif 480w, /assets/accueil/cours-ia-800.avif 800w, /assets/accueil/cours-ia-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/cours-ia-480.webp" data-srcset="/assets/accueil/cours-ia-480.webp 480w, /assets/accueil/cours-ia-800.webp 800w, /assets/accueil/cours-ia-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Une salle remplie d'étudiants suit une présentation projetée à l'écran." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/cours-ia-480.webp" srcset="/assets/accueil/cours-ia-480.webp 480w, /assets/accueil/cours-ia-800.webp 800w, /assets/accueil/cours-ia-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Une salle remplie d'étudiants suit une présentation projetée à l'écran." decoding="async"></span></noscript></a>
-      <a class="carte" href="/assets/accueil/salle-en-u-1400.webp" data-pos="-1" data-legende="" style="--cadrage: 50% 55%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/salle-en-u-480.avif 480w, /assets/accueil/salle-en-u-800.avif 800w, /assets/accueil/salle-en-u-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/salle-en-u-480.webp" data-srcset="/assets/accueil/salle-en-u-480.webp 480w, /assets/accueil/salle-en-u-800.webp 800w, /assets/accueil/salle-en-u-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Des participants réunis autour de tables disposées en U." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/salle-en-u-480.webp" srcset="/assets/accueil/salle-en-u-480.webp 480w, /assets/accueil/salle-en-u-800.webp 800w, /assets/accueil/salle-en-u-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Des participants réunis autour de tables disposées en U." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/webinaire-afec-1400.webp" data-pos="apres" data-legende="" style="--cadrage: 50% 50%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/webinaire-afec-480.avif 480w, /assets/accueil/webinaire-afec-800.avif 800w, /assets/accueil/webinaire-afec-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/webinaire-afec-480.webp" data-srcset="/assets/accueil/webinaire-afec-480.webp 480w, /assets/accueil/webinaire-afec-800.webp 800w, /assets/accueil/webinaire-afec-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="788" alt="Visuel du webinaire Groupe AFEC avec Stéphanie Beaufumé, « Dark Vador du recrutement »." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/webinaire-afec-480.webp" srcset="/assets/accueil/webinaire-afec-480.webp 480w, /assets/accueil/webinaire-afec-800.webp 800w, /assets/accueil/webinaire-afec-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="788" alt="Visuel du webinaire Groupe AFEC avec Stéphanie Beaufumé, « Dark Vador du recrutement »." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/atelier-cartes-1200.webp" data-pos="avant" data-legende="" style="--cadrage: 50% 36%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/atelier-cartes-480.avif 480w, /assets/accueil/atelier-cartes-800.avif 800w, /assets/accueil/atelier-cartes-1200.avif 1200w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/atelier-cartes-480.webp" data-srcset="/assets/accueil/atelier-cartes-480.webp 480w, /assets/accueil/atelier-cartes-800.webp 800w, /assets/accueil/atelier-cartes-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 45vw" width="1200" height="1600" alt="Jeu de cartes pédagogiques disposé sur une table pendant un atelier." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/atelier-cartes-480.webp" srcset="/assets/accueil/atelier-cartes-480.webp 480w, /assets/accueil/atelier-cartes-800.webp 800w, /assets/accueil/atelier-cartes-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 45vw" width="1200" height="1600" alt="Jeu de cartes pédagogiques disposé sur une table pendant un atelier." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/salle-en-u-1400.webp" data-pos="avant" data-legende="" style="--cadrage: 50% 55%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/salle-en-u-480.avif 480w, /assets/accueil/salle-en-u-800.avif 800w, /assets/accueil/salle-en-u-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/salle-en-u-480.webp" data-srcset="/assets/accueil/salle-en-u-480.webp 480w, /assets/accueil/salle-en-u-800.webp 800w, /assets/accueil/salle-en-u-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Des participants réunis autour de tables disposées en U." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/salle-en-u-480.webp" srcset="/assets/accueil/salle-en-u-480.webp 480w, /assets/accueil/salle-en-u-800.webp 800w, /assets/accueil/salle-en-u-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Des participants réunis autour de tables disposées en U." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/session-equipe-1200.webp" data-pos="avant" data-legende="" style="--cadrage: 50% 52%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/session-equipe-480.avif 480w, /assets/accueil/session-equipe-800.avif 800w, /assets/accueil/session-equipe-1200.avif 1200w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/session-equipe-480.webp" data-srcset="/assets/accueil/session-equipe-480.webp 480w, /assets/accueil/session-equipe-800.webp 800w, /assets/accueil/session-equipe-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 45vw" width="1200" height="1600" alt="Trois participants travaillent ensemble sur leurs ordinateurs." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/session-equipe-480.webp" srcset="/assets/accueil/session-equipe-480.webp 480w, /assets/accueil/session-equipe-800.webp 800w, /assets/accueil/session-equipe-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 45vw" width="1200" height="1600" alt="Trois participants travaillent ensemble sur leurs ordinateurs." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/conference-rh-1280.webp" data-pos="-2" data-legende="" style="--cadrage: 50% 55%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/conference-rh-480.avif 480w, /assets/accueil/conference-rh-800.avif 800w, /assets/accueil/conference-rh-1280.avif 1280w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/conference-rh-480.webp" data-srcset="/assets/accueil/conference-rh-480.webp 480w, /assets/accueil/conference-rh-800.webp 800w, /assets/accueil/conference-rh-1280.webp 1280w" sizes="(max-width: 900px) 80vw, 45vw" width="1280" height="1707" alt="Des intervenants et des participants écoutent une présentation projetée." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/conference-rh-480.webp" srcset="/assets/accueil/conference-rh-480.webp 480w, /assets/accueil/conference-rh-800.webp 800w, /assets/accueil/conference-rh-1280.webp 1280w" sizes="(max-width: 900px) 80vw, 45vw" width="1280" height="1707" alt="Des intervenants et des participants écoutent une présentation projetée." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/animation-amphi-1400.webp" data-pos="-1" data-legende="" style="--cadrage: 40% 50%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/animation-amphi-480.avif 480w, /assets/accueil/animation-amphi-800.avif 800w, /assets/accueil/animation-amphi-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/animation-amphi-480.webp" data-srcset="/assets/accueil/animation-amphi-480.webp 480w, /assets/accueil/animation-amphi-800.webp 800w, /assets/accueil/animation-amphi-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Une intervenante debout anime une séance face à des étudiants attablés." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/animation-amphi-480.webp" srcset="/assets/accueil/animation-amphi-480.webp 480w, /assets/accueil/animation-amphi-800.webp 800w, /assets/accueil/animation-amphi-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Une intervenante debout anime une séance face à des étudiants attablés." decoding="async"></span></noscript></a>
     </div>
     <div class="carrousel__commandes" hidden>
       <button type="button" data-recul aria-label="Photographie précédente">‹</button>
@@ -86,7 +749,7 @@
       <button type="button" class="carrousel__pause" data-pause>Pause</button>
     </div>
   </div>
-  <p class="galerie__suite"><a class="galerie__bouton" href="/references/">Découvrir mes réalisations <span class="cta__fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+  <p class="galerie__suite"><a class="lien" href="/references/"><span>Découvrir mes réalisations</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
   <dialog class="visionneuse" aria-modal="true" aria-label="Photographie agrandie">
     <img alt="">
     <p class="visionneuse__legende"></p>
@@ -99,64 +762,53 @@
   </dialog>
 </section>
 
-<section class="manifeste-scene" aria-label="Notre vision">
-  <div class="manifeste">
-    <h2 class="manifeste__titre">Le monde du travail se transforme. Ne formons pas ceux qui le feront vivre avec les méthodes d'hier.</h2>
-    <div class="manifeste__texte">
-    <p class="manifeste__qui"><strong>Stéphanie Beaufumé</strong> — Formatrice RH, IA &amp; transformation des métiers. Conférencière.</p>
-    <p>En 2019, j'ai créé SJ Conseil avec une conviction : la formation ne doit pas simplement transmettre des connaissances. Elle doit provoquer des déclics, ouvrir de nouvelles perspectives et transformer les pratiques professionnelles.</p>
-    <p>Du recrutement à l'intelligence artificielle, du développement des talents à l'évolution des métiers, je conçois et anime des formations, des conférences et des expériences pédagogiques qui bousculent les habitudes et préparent aux défis de demain.</p>
-    <p>Mon franc-parler, mon énergie, ma créativité et ma touche d'humour font partie intégrante de ma pédagogie. J'aime questionner les certitudes, sortir des cadres établis et faire de chaque intervention une expérience dont on se souvient.</p>
-    <p>Avec The Dark Lab, je pousse cette ambition encore plus loin en explorant la place de l'humain dans un monde du travail redéfini par l'intelligence artificielle.</p>
-    <p class="manifeste__devise"><span>Sérieuse sur le fond.</span> <span>Audacieuse sur la forme.</span></p>
-    <p class="manifeste__adn">C'est ma personnalité. C'est ma pédagogie. C'est l'ADN de SJ Conseil.</p>
-    <p><a class="cta cta--lien" href="/a-propos/">Découvrir mon parcours <span class="cta__fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
-    </div>
+<section class="fondatrice" aria-labelledby="t-fondatrice">
+  <div class="fondatrice__portrait"><picture><source type="image/avif" srcset="/assets/accueil/portrait-480.avif 480w, /assets/accueil/portrait-800.avif 800w, /assets/accueil/portrait-1024.avif 1024w" sizes="(max-width: 860px) 80vw, 420px"><img src="/assets/accueil/portrait-1024.webp" srcset="/assets/accueil/portrait-480.webp 480w, /assets/accueil/portrait-800.webp 800w, /assets/accueil/portrait-1024.webp 1024w" sizes="(max-width: 860px) 80vw, 420px" width="1024" height="1024" alt="Portrait de Stéphanie Beaufumé" decoding="async" loading="lazy"></picture></div>
+  <div class="fondatrice__texte">
+    <h2 id="t-fondatrice"><span>Sérieuse sur le fond.</span> <span>Audacieuse sur la forme.</span></h2>
+    <p class="fondatrice__nom">Stéphanie Beaufumé</p>
+    <p class="fondatrice__role">Formatrice RH, IA &amp; transformation des métiers. Conférencière.</p>
+    <p class="fondatrice__recit">Depuis 2019, je conçois et j'anime des formations, des conférences et des expériences pédagogiques qui bousculent les certitudes et transforment les pratiques.</p>
+    <p><a class="lien" href="/a-propos/"><span>Découvrir mon parcours</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
   </div>
 </section>
 
-<section class="chiffres" aria-labelledby="t-chiffres">
-  <svg class="chiffres__bande chiffres__bande--large" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="chiffres__surface" d="M0 66C230 6 450 108 770 70C1080 33 1250 6 1440 42V204C1210 168 1010 196 720 222C420 248 190 190 0 214Z"/><path class="chiffres__filet" d="M0 66C230 6 450 108 770 70C1080 33 1250 6 1440 42" vector-effect="non-scaling-stroke"/></svg>
-  <svg class="chiffres__bande chiffres__bande--etroit" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="chiffres__surface" d="M0 22C230 2 450 36 770 24C1080 12 1250 2 1440 14V226C1210 214 1010 222 720 230C420 238 190 228 0 234Z"/><path class="chiffres__filet" d="M0 22C230 2 450 36 770 24C1080 12 1250 2 1440 14" vector-effect="non-scaling-stroke"/></svg>
-  <div class="large chiffres__contenu">
+<section class="frise-chiffres" aria-labelledby="t-chiffres">
+  <div class="large">
     <h2 id="t-chiffres" class="sr-only">SJ Conseil en chiffres</h2>
-    <ul class="chiffres__liste">
-      <li>
-        <p class="chiffres__valeur"><span class="chiffres__avant"></span>2019</p>
-        <p class="chiffres__libelle">Création de SJ Conseil</p>
-      </li>
-      <li>
-        <p class="chiffres__valeur"><span class="chiffres__avant"></span>15<span class="chiffres__apres"> ans</span></p>
-        <p class="chiffres__libelle">D'expérience professionnelle</p>
-      </li>
-      <li>
-        <p class="chiffres__valeur"><span class="chiffres__avant"></span>350</p>
-        <p class="chiffres__libelle">Personnes formées par an</p>
-      </li>
-      <li>
-        <p class="chiffres__valeur"><span class="chiffres__avant"></span>800<span class="chiffres__apres"> h</span></p>
-        <p class="chiffres__libelle">De formation par an</p>
-      </li>
+    <ul>
+      <li class="chiffre chiffre--grand"><p class="chiffre__valeur"><strong>2019</strong></p><p class="chiffre__libelle">Création de SJ Conseil</p></li>
+      <li class="chiffre chiffre--moyen"><p class="chiffre__valeur"><span>Depuis</span> <strong>2011</strong></p><p class="chiffre__libelle">Expérience professionnelle</p></li>
+      <li class="chiffre chiffre--grand"><p class="chiffre__valeur"><span>Environ</span> <strong>350</strong></p><p class="chiffre__libelle">Personnes formées chaque année</p></li>
+      <li class="chiffre chiffre--moyen"><p class="chiffre__valeur"><span>Environ</span> <strong>800</strong></p><p class="chiffre__libelle">Heures de formation chaque année</p></li>
     </ul>
-    <p class="chiffres__note">Volumes annuels moyens estimés.</p>
+    <p class="frise-chiffres__note">Volumes annuels : estimations moyennes.</p>
   </div>
 </section>
 
 <section class="alliances" aria-labelledby="t-alliances">
   <div class="large">
-    <h2 id="t-alliances">Ils me font confiance.</h2>
-    <ul class="logos">
-      <li><img src="/assets/accueil/logo-ppa.webp" width="88" height="52" alt="PPA Business School" loading="lazy"></li>
-      <li><img src="/assets/accueil/logo-ppasport.webp" width="87" height="53" alt="PPA Sport" loading="lazy"></li>
-      <li><img src="/assets/accueil/logo-inseec.webp" width="58" height="61" alt="INSEEC" loading="lazy"></li>
-      <li><img src="/assets/accueil/logo-engde.webp" width="99" height="46" alt="ENGDE" loading="lazy"></li>
-      <li><img src="/assets/accueil/logo-iscod.webp" width="63" height="58" alt="ISCOD" loading="lazy"></li>
-      <li><img src="/assets/accueil/logo-efficom.webp" width="134" height="34" alt="EFFICOM" loading="lazy"></li>
-      <li><img src="/assets/accueil/logo-epitechdigital.webp" width="123" height="38" alt="Epitech Digital" loading="lazy"></li>
-      <li><img src="/assets/accueil/logo-efab.svg" width="60" height="60" alt="EFAB" loading="lazy"></li>
-      <li><img src="/assets/accueil/logo-saintaspais.webp" width="82" height="56" alt="Saint-Aspais Melun" loading="lazy"></li>
-      <li><img src="/assets/accueil/logo-w.webp" width="94" height="49" alt="Paris Panthéon-Assas Université" loading="lazy"></li>
-    </ul>
+    <h2 id="t-alliances">Quelques références</h2>
+    <p class="alliances__secteurs">Banque · Formation professionnelle · Enseignement supérieur</p>
+  </div>
+  <div class="defile" data-defile>
+    <div class="defile__fenetre" tabindex="0" role="group" aria-label="Logos de références, liste défilante">
+      <ul class="defile__piste">
+        <li><img src="/assets/accueil/logo-ppa.webp" width="88" height="52" alt="PPA Business School" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-ppasport.webp" width="87" height="53" alt="PPA Sport" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-inseec.webp" width="58" height="61" alt="INSEEC" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-engde.webp" width="99" height="46" alt="ENGDE" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-iscod.webp" width="63" height="58" alt="ISCOD" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-efficom.webp" width="134" height="34" alt="EFFICOM" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-epitechdigital.webp" width="123" height="38" alt="Epitech Digital" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-efab.svg" width="60" height="60" alt="EFAB" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-saintaspais.webp" width="82" height="56" alt="Saint-Aspais Melun" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-w.webp" width="94" height="49" alt="Paris Panthéon-Assas Université" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-edc.webp" width="144" height="32" alt="EDC Paris Business School" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-cerfal.webp" width="84" height="55" alt="Cerfal" loading="lazy"></li>
+      </ul>
+    </div>
+    <p><button type="button" class="defile__pause" data-pause hidden>Pause</button></p>
   </div>
 </section>
 
@@ -166,7 +818,7 @@
     <p class="suite__question">ET MAINTENANT ?</p>
     <h2 id="t-suite">La suite s'écrit ensemble.</h2>
     <p class="suite__texte">Un projet de formation, une conférence, un défi pédagogique ? Parlons-en.</p>
-    <p><a class="galerie__bouton" href="/contact/">Échangeons sur votre projet <span class="cta__fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+    <p><a class="bouton" href="/contact/">Échangeons sur votre projet <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
   </div>
   <svg class="suite__nuit" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="suite__fond" d="M0 70C250 20 520 142 860 112C1140 88 1270 30 1440 52V160H0Z"/><path class="suite__trait" d="M0 70C250 20 520 142 860 112C1140 88 1270 30 1440 52" vector-effect="non-scaling-stroke"/></svg>
 </section>
@@ -177,13 +829,9 @@
       <img src="/assets/logo-sjconseil-blanc.png" alt="SJ Conseil" width="261" height="135" loading="lazy">
       <p>Organisme de formation · Recrutement, carrières & formation · The Dark Lab</p>
     </div>
-    <nav aria-labelledby="p-liens">
-      <h2 id="p-liens">Liens utiles</h2>
-      <ul><li><a href="/formats-pedagogiques/">Formats pédagogiques</a></li><li><a href="/pedagogie/">Pédagogie</a></li><li><a href="/experts-partenaires/">Experts partenaires</a></li><li><a href="/faq/">FAQ</a></li></ul>
-    </nav>
     <div>
       <h2>Coordonnées</h2>
-      <ul><li><a href="/contact/">Contact</a></li><li><a href="mailto:stephanie@sjconseil.fr">stephanie@sjconseil.fr</a></li><li><a href="https://www.linkedin.com/in/stephaniebeaufume/" rel="noopener noreferrer" target="_blank">LinkedIn</a></li></ul>
+      <ul><li><a href="mailto:stephanie@sjconseil.fr">stephanie@sjconseil.fr</a></li><li><a href="https://www.linkedin.com/in/stephaniebeaufume/" target="_blank" rel="noopener">LinkedIn</a></li></ul>
     </div>
     <nav aria-labelledby="p-legal">
       <h2 id="p-legal">Informations légales</h2>
@@ -193,5 +841,6 @@
 </footer>
 <script src="/js/main.js" defer></script>
 <script src="/js/accueil.js" defer></script>
+<script src="/js/passage.js" defer></script>
 </body>
 </html>
