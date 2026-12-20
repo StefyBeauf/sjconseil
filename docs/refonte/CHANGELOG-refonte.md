@@ -1,5 +1,21 @@
 # Journal de la refonte
 
+## Refonte quatre pages (20 décembre 2026)
+
+Branche `refonte-4-pages` (le nom `refonte/4-pages` était impossible à côté de la branche `refonte`). Prévisualisation uniquement, rien en production.
+
+- Système commun : navigation à six entrées, pied de page unique, boutons à contour fin, variables de courbe et de durée (`css/systeme.css`).
+- Accueil : signature validée, présentation avec portrait, frise de chiffres, galerie de 12 photos, frise de logos avec pause, conclusion.
+- Transition entre univers depuis l'arc choisi (`js/passage.js`), désactivée si les animations sont réduites.
+- The Dark Lab : page repensée et six fiches avec les visuels officiels.
+- Recrutement, carrières et formation : trois univers et 19 fiches (`js/cartographie.js`).
+- À propos : nouveau contenu à la première personne.
+- Redirections 301 des anciennes adresses (`site/vercel.json`).
+- Performance : styles de l'accueil intégrés à la page, visuel du premier écran en AVIF.
+- Points en attente : `POINTS-A-VALIDER.md`.
+
+Les contenus se modifient dans `site-src/data/`, puis `node site-src/build.mjs`.
+
 ## Étape 4 : pages pilotes (17 décembre 2026)
 
 Branche : `refonte` (le site en ligne sur `main` n'est pas modifié). Aucun commit, aucun déploiement.
