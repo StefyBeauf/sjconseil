@@ -43,6 +43,30 @@
   const initial = actuel();
   window.addEventListener("popstate", () => {
     const n = volets.findIndex((v) => v.pathname === location.pathname);
-    choisir(n < 0 ? (location.pathname === "/formations/" ? 0 : initial) : n, { memoriser: false });
+    choisir(n < 0 ? (location.pathname === "/formations/" ? 1 : initial) : n, { memoriser: false });
   });
+})();
+
+// Branches : un clic distingue l'expertise et affiche son objectif ; les autres restent accessibles. Orientation par public sans masquage.
+(() => {
+  const carto = document.querySelector(".carto");
+  if (!carto) return;
+  carto.addEventListener("click", (e) => {
+    const b = e.target.closest(".branche__bouton");
+    if (!b) return;
+    const liste = b.closest(".familles-liste");
+    liste.querySelectorAll(".branche__bouton").forEach((x) => {
+      const ouvert = x === b && x.getAttribute("aria-expanded") !== "true";
+      x.setAttribute("aria-expanded", String(ouvert));
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !ouvert;
+      x.closest(".branche").classList.toggle("branche--active", ouvert);
+    });
+    liste.classList.toggle("a-selection", !!liste.querySelector('[aria-expanded="true"]'));
+  });
+  const entrees = document.querySelectorAll("[data-public]");
+  entrees.forEach((a) => a.addEventListener("click", () => {
+    const v = a.getAttribute("aria-pressed") === "true" ? "" : a.dataset.public;
+    entrees.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.public === v)));
+    if (v) carto.dataset.public = v; else delete carto.dataset.public;
+  }));
 })();

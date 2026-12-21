@@ -536,6 +536,7 @@ html.arrivee--rh body::after { background: var(--ivoire); }
 .accueil .entete .logo img { transition: filter 0.3s ease 0.15s; }
 .accueil.passe-lab .entete { transition-delay: 0.15s; }
 .faq summary { min-height: 44px; }
+.colophon__plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
 
 /* Accueil sous la bannière : une seule composition éditoriale. La bannière reste pilotée par style.css. */
 .accueil .contenu { --or-mat: #8a6a30; --trait: rgba(138, 106, 48, 0.32); --courbe: cubic-bezier(0.2, 0.7, 0.15, 1); }
@@ -852,10 +853,10 @@ html:not(.js) .differe { display: none !important; }
       <img src="/assets/logo-sjconseil-blanc.png" alt="SJ Conseil" width="261" height="135" loading="lazy">
       <p>Organisme de formation · Recrutement, carrières & formation · The Dark Lab</p>
     </div>
-    <div>
-      <h2>Coordonnées</h2>
-      <ul><li><a href="mailto:stephanie@sjconseil.fr">stephanie@sjconseil.fr</a></li><li><a href="https://www.linkedin.com/in/stephaniebeaufume/" target="_blank" rel="noopener">LinkedIn</a></li></ul>
-    </div>
+    <nav aria-labelledby="p-plan">
+      <h2 id="p-plan">Parcourir</h2>
+      <ul class="colophon__plan"><li><a href="/">Accueil</a></li><li><a href="/the-dark-lab/">The Dark Lab</a></li><li><a href="/formations/">Recrutement, carrières &amp; formation</a></li><li><a href="/references/">Références</a></li><li><a href="/a-propos/">À propos</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://www.linkedin.com/in/stephaniebeaufume/" target="_blank" rel="noopener">LinkedIn</a></li></ul>
+    </nav>
     <nav aria-labelledby="p-legal">
       <h2 id="p-legal">Informations légales</h2>
       <ul><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Politique de confidentialité</a></li></ul>

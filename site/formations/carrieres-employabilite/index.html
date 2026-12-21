@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/systeme.css">
 <link rel="stylesheet" href="/css/univers.css">
+<link rel="stylesheet" href="/css/rh.css">
 <script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
   if(location.pathname==="/the-dark-lab/"&&document.referrer.indexOf("/the-dark-lab/")<0&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
 </head>
@@ -44,59 +45,182 @@
 </section>
 
 <section class="large rh-publics" aria-label="Votre situation">
-  <div><h2>Vous êtes une entreprise</h2><p>Accompagnez vos recrutements, vos talents et vos transformations avec des formations adaptées à vos métiers, à vos équipes et à vos enjeux.</p><p><a class="lien" href="#cartographie"><span>Voir la cartographie</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p></div>
-  <div><h2>Vous êtes un établissement de formation</h2><p>Construisons des interventions professionnalisantes, adaptées à vos programmes, aux niveaux de vos apprenants et à vos objectifs pédagogiques.</p><p><a class="lien" href="#cartographie"><span>Voir la cartographie</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p></div>
+  <div><h2>Vous êtes une entreprise</h2><p>Accompagnez vos recrutements, vos talents et vos transformations avec des formations adaptées à vos métiers, à vos équipes et à vos enjeux.</p><p><a class="lien" href="#cartographie" data-public="entreprises" aria-pressed="false"><span>Mettre en avant les expertises concernées</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p></div>
+  <div><h2>Vous êtes un établissement de formation</h2><p>Construisons des interventions professionnalisantes, adaptées à vos programmes, aux niveaux de vos apprenants et à vos objectifs pédagogiques.</p><p><a class="lien" href="#cartographie" data-public="etablissements" aria-pressed="false"><span>Mettre en avant les expertises concernées</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p></div>
 </section>
 
 <section class="carto" id="cartographie" aria-labelledby="t-carto">
   <h2 id="t-carto" class="sr-only">Cartographie des formations</h2>
   <div class="volets large" role="tablist" aria-label="Les trois univers">
-    <a class="volet" role="tab" id="onglet-recrutement" href="/formations/recrutement/#cartographie" aria-controls="panneau-recrutement" aria-selected="false" tabindex="-1" data-rang="0" data-pos="2"><span class="volet__numero">01</span><span class="volet__nom">Recrutement</span></a>
-    <a class="volet" role="tab" id="onglet-carrieres-employabilite" href="/formations/carrieres-employabilite/#cartographie" aria-controls="panneau-carrieres-employabilite" aria-selected="true" data-rang="1" data-pos="0"><span class="volet__numero">02</span><span class="volet__nom">Carrières &amp; employabilité</span></a>
-    <a class="volet" role="tab" id="onglet-formation-transformation" href="/formations/formation-transformation/#cartographie" aria-controls="panneau-formation-transformation" aria-selected="false" tabindex="-1" data-rang="2" data-pos="1"><span class="volet__numero">03</span><span class="volet__nom">Formation &amp; transformation des organisations</span></a>
+    <a class="volet" role="tab" id="onglet-recrutement" href="/formations/recrutement/#cartographie" aria-controls="panneau-recrutement" aria-selected="false" tabindex="-1" data-rang="0" data-pos="2"><span class="volet__photo"><picture><source type="image/avif" srcset="/assets/accueil/session-equipe-480.avif 480w, /assets/accueil/session-equipe-800.avif 800w, /assets/accueil/session-equipe-1200.avif 1200w" sizes="(max-width: 700px) 0px, 30vw"><img src="/assets/accueil/session-equipe-1200.webp" srcset="/assets/accueil/session-equipe-480.webp 480w, /assets/accueil/session-equipe-800.webp 800w, /assets/accueil/session-equipe-1200.webp 1200w" sizes="(max-width: 700px) 0px, 30vw" width="1200" height="1600" alt="" decoding="async" loading="lazy"></picture></span><span class="volet__numero">01</span><span class="volet__nom">Recrutement<small>6 familles</small></span></a>
+    <a class="volet" role="tab" id="onglet-carrieres-employabilite" href="/formations/carrieres-employabilite/#cartographie" aria-controls="panneau-carrieres-employabilite" aria-selected="true" data-rang="1" data-pos="0"><span class="volet__photo"><picture><source type="image/avif" srcset="/assets/accueil/animation-amphi-480.avif 480w, /assets/accueil/animation-amphi-800.avif 800w, /assets/accueil/animation-amphi-1400.avif 1400w" sizes="(max-width: 700px) 0px, 30vw"><img src="/assets/accueil/animation-amphi-1400.webp" srcset="/assets/accueil/animation-amphi-480.webp 480w, /assets/accueil/animation-amphi-800.webp 800w, /assets/accueil/animation-amphi-1400.webp 1400w" sizes="(max-width: 700px) 0px, 30vw" width="1400" height="1050" alt="" decoding="async" loading="lazy"></picture></span><span class="volet__numero">02</span><span class="volet__nom">Carrières &amp; employabilité<small>9 familles</small></span></a>
+    <a class="volet" role="tab" id="onglet-formation-transformation" href="/formations/formation-transformation/#cartographie" aria-controls="panneau-formation-transformation" aria-selected="false" tabindex="-1" data-rang="2" data-pos="1"><span class="volet__photo"><picture><source type="image/avif" srcset="/assets/accueil/atelier-cartes-480.avif 480w, /assets/accueil/atelier-cartes-800.avif 800w, /assets/accueil/atelier-cartes-1200.avif 1200w" sizes="(max-width: 700px) 0px, 30vw"><img src="/assets/accueil/atelier-cartes-1200.webp" srcset="/assets/accueil/atelier-cartes-480.webp 480w, /assets/accueil/atelier-cartes-800.webp 800w, /assets/accueil/atelier-cartes-1200.webp 1200w" sizes="(max-width: 700px) 0px, 30vw" width="1200" height="1600" alt="" decoding="async" loading="lazy"></picture></span><span class="volet__numero">03</span><span class="volet__nom">Formation &amp; transformation des organisations<small>4 familles</small></span></a>
   </div>
-  <div class="panneau large" role="tabpanel" id="panneau-recrutement" aria-labelledby="onglet-recrutement" hidden>
+  <div class="panneau large" role="tabpanel" data-colonnes id="panneau-recrutement" aria-labelledby="onglet-recrutement" hidden>
     <div class="panneau__presentation">
       <h3>Recruter autrement. Recruter efficacement. Recruter durablement.</h3>
       <div><p>Le recrutement évolue avec les attentes des candidats, les transformations du marché du travail et l'émergence de nouvelles technologies.</p><p>SJ Conseil accompagne les professionnels et les futurs acteurs du recrutement dans le développement de pratiques structurées, performantes, responsables et adaptées aux réalités du terrain.</p></div>
     </div>
-    <ol class="familles-liste">
-      <li><a href="/formations/recrutement/fondamentaux-du-recrutement/"><span class="familles-liste__num">01</span><span>Les fondamentaux du recrutement</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="/formations/recrutement/sourcing-recrutement-digital/"><span class="familles-liste__num">02</span><span>Sourcing &amp; recrutement digital</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="/formations/recrutement/techniques-entretien-recrutement/"><span class="familles-liste__num">03</span><span>Conduire et réussir ses entretiens de recrutement</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="/formations/recrutement/recrutement-et-ia/"><span class="familles-liste__num">04</span><span>Intelligence artificielle appliquée au recrutement</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="/formations/recrutement/marque-employeur-attractivite/"><span class="familles-liste__num">05</span><span>Marque employeur, communication RH &amp; attractivité</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="/formations/recrutement/experience-candidat-onboarding-offboarding/"><span class="familles-liste__num">06</span><span>Expérience candidat &amp; parcours collaborateur</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-    </ol>
+    <div class="branches">
+      <p class="branches__nom"><span>Recrutement</span></p>
+      <ol class="familles-liste">
+        <li class="branche" style="--n:0" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-recrutement-fondamentaux-du-recrutement"><span class="familles-liste__num">01</span><span>Les fondamentaux du recrutement</span></button>
+          <div class="branche__detail" id="b-recrutement-fondamentaux-du-recrutement" hidden>
+            <p><strong>Objectif.</strong> Comprendre l'évolution du recrutement et ses enjeux actuels.</p>
+            <p><a class="lien" href="/formations/recrutement/fondamentaux-du-recrutement/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+        <li class="branche" style="--n:1" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-recrutement-sourcing-recrutement-digital"><span class="familles-liste__num">02</span><span>Sourcing &amp; recrutement digital</span></button>
+          <div class="branche__detail" id="b-recrutement-sourcing-recrutement-digital" hidden>
+            <p><strong>Objectif.</strong> Construire une stratégie de sourcing adaptée aux profils recherchés.</p>
+            <p><a class="lien" href="/formations/recrutement/sourcing-recrutement-digital/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+        <li class="branche" style="--n:2" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-recrutement-techniques-entretien-recrutement"><span class="familles-liste__num">03</span><span>Conduire et réussir ses entretiens de recrutement</span></button>
+          <div class="branche__detail" id="b-recrutement-techniques-entretien-recrutement" hidden>
+            <p><strong>Objectif.</strong> Préparer et structurer un entretien de recrutement.</p>
+            <p><a class="lien" href="/formations/recrutement/techniques-entretien-recrutement/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+        <li class="branche" style="--n:3" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-recrutement-recrutement-et-ia"><span class="familles-liste__num">04</span><span>Intelligence artificielle appliquée au recrutement</span></button>
+          <div class="branche__detail" id="b-recrutement-recrutement-et-ia" hidden>
+            <p><strong>Objectif.</strong> Comprendre les transformations du métier de recruteur liées à l'IA.</p>
+            <p><a class="lien" href="/formations/recrutement/recrutement-et-ia/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+        <li class="branche" style="--n:4" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-recrutement-marque-employeur-attractivite"><span class="familles-liste__num">05</span><span>Marque employeur, communication RH &amp; attractivité</span></button>
+          <div class="branche__detail" id="b-recrutement-marque-employeur-attractivite" hidden>
+            <p><strong>Objectif.</strong> Comprendre les composantes de la marque employeur.</p>
+            <p><a class="lien" href="/formations/recrutement/marque-employeur-attractivite/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+        <li class="branche" style="--n:5" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-recrutement-experience-candidat-onboarding-offboarding"><span class="familles-liste__num">06</span><span>Expérience candidat &amp; parcours collaborateur</span></button>
+          <div class="branche__detail" id="b-recrutement-experience-candidat-onboarding-offboarding" hidden>
+            <p><strong>Objectif.</strong> Identifier les moments clés du parcours candidat et collaborateur.</p>
+            <p><a class="lien" href="/formations/recrutement/experience-candidat-onboarding-offboarding/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+      </ol>
+    </div>
   </div>
-  <div class="panneau large" role="tabpanel" id="panneau-carrieres-employabilite" aria-labelledby="onglet-carrieres-employabilite">
+  <div class="panneau large" role="tabpanel" data-colonnes id="panneau-carrieres-employabilite" aria-labelledby="onglet-carrieres-employabilite">
     <div class="panneau__presentation">
       <h3>Construire son parcours. Valoriser ses compétences. Devenir acteur de son avenir professionnel.</h3>
       <div><p>Dans un monde du travail en constante évolution, l'employabilité ne repose plus uniquement sur un diplôme, une expérience ou un métier.</p><p>SJ Conseil accompagne les étudiants, les salariés et les personnes en transition professionnelle dans la construction de leur projet, la valorisation de leurs compétences et l'évolution de leur parcours.</p></div>
     </div>
-    <ol class="familles-liste">
-      <li><a href="/formations/carrieres-employabilite/projet-professionnel/"><span class="familles-liste__num">01</span><span>Projet professionnel &amp; connaissance de soi</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="/formations/carrieres-employabilite/candidature-differenciante/"><span class="familles-liste__num">02</span><span>Techniques de candidature : CV &amp; lettre de motivation</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="/formations/carrieres-employabilite/linkedin-personal-branding/"><span class="familles-liste__num">03</span><span>LinkedIn, personal branding &amp; réseau professionnel</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="/formations/carrieres-employabilite/strategie-recherche-emploi/"><span class="familles-liste__num">04</span><span>Stratégie de recherche d'emploi &amp; marché caché</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="/formations/carrieres-employabilite/reussir-ses-entretiens/"><span class="familles-liste__num">05</span><span>Préparation aux entretiens de recrutement</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="/formations/carrieres-employabilite/negocier-sa-remuneration/"><span class="familles-liste__num">06</span><span>Négociation salariale</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="/formations/carrieres-employabilite/emploi-ere-ia/"><span class="familles-liste__num">07</span><span>Intelligence artificielle &amp; recherche d'emploi</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="/formations/carrieres-employabilite/gestion-carriere-mobilite/"><span class="familles-liste__num">08</span><span>Gestion de carrière &amp; mobilité professionnelle</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="/formations/carrieres-employabilite/competences-transferables-employabilite/"><span class="familles-liste__num">09</span><span>Compétences transférables &amp; plan d'employabilité</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-    </ol>
+    <div class="branches">
+      <p class="branches__nom"><span>Carrières &amp; employabilité</span></p>
+      <ol class="familles-liste">
+        <li class="branche" style="--n:0" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-carrieres-employabilite-projet-professionnel"><span class="familles-liste__num">01</span><span>Projet professionnel &amp; connaissance de soi</span></button>
+          <div class="branche__detail" id="b-carrieres-employabilite-projet-professionnel" hidden>
+            <p><strong>Objectif.</strong> Identifier ses motivations, ses valeurs et ses aspirations.</p>
+            <p><a class="lien" href="/formations/carrieres-employabilite/projet-professionnel/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+        <li class="branche" style="--n:1" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-carrieres-employabilite-candidature-differenciante"><span class="familles-liste__num">02</span><span>Techniques de candidature : CV &amp; lettre de motivation</span></button>
+          <div class="branche__detail" id="b-carrieres-employabilite-candidature-differenciante" hidden>
+            <p><strong>Objectif.</strong> Décrypter les attentes exprimées dans une offre d'emploi.</p>
+            <p><a class="lien" href="/formations/carrieres-employabilite/candidature-differenciante/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+        <li class="branche" style="--n:2" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-carrieres-employabilite-linkedin-personal-branding"><span class="familles-liste__num">03</span><span>LinkedIn, personal branding &amp; réseau professionnel</span></button>
+          <div class="branche__detail" id="b-carrieres-employabilite-linkedin-personal-branding" hidden>
+            <p><strong>Objectif.</strong> Construire et optimiser son profil LinkedIn.</p>
+            <p><a class="lien" href="/formations/carrieres-employabilite/linkedin-personal-branding/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+        <li class="branche" style="--n:3" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-carrieres-employabilite-strategie-recherche-emploi"><span class="familles-liste__num">04</span><span>Stratégie de recherche d'emploi &amp; marché caché</span></button>
+          <div class="branche__detail" id="b-carrieres-employabilite-strategie-recherche-emploi" hidden>
+            <p><strong>Objectif.</strong> Construire une stratégie de recherche adaptée à son projet.</p>
+            <p><a class="lien" href="/formations/carrieres-employabilite/strategie-recherche-emploi/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+        <li class="branche" style="--n:4" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-carrieres-employabilite-reussir-ses-entretiens"><span class="familles-liste__num">05</span><span>Préparation aux entretiens de recrutement</span></button>
+          <div class="branche__detail" id="b-carrieres-employabilite-reussir-ses-entretiens" hidden>
+            <p><strong>Objectif.</strong> Comprendre les attentes et les critères d'évaluation des recruteurs.</p>
+            <p><a class="lien" href="/formations/carrieres-employabilite/reussir-ses-entretiens/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+        <li class="branche" style="--n:5" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-carrieres-employabilite-negocier-sa-remuneration"><span class="familles-liste__num">06</span><span>Négociation salariale</span></button>
+          <div class="branche__detail" id="b-carrieres-employabilite-negocier-sa-remuneration" hidden>
+            <p><strong>Objectif.</strong> Analyser son positionnement sur le marché du travail.</p>
+            <p><a class="lien" href="/formations/carrieres-employabilite/negocier-sa-remuneration/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+        <li class="branche" style="--n:6" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-carrieres-employabilite-emploi-ere-ia"><span class="familles-liste__num">07</span><span>Intelligence artificielle &amp; recherche d'emploi</span></button>
+          <div class="branche__detail" id="b-carrieres-employabilite-emploi-ere-ia" hidden>
+            <p><strong>Objectif.</strong> Identifier les usages pertinents de l'IA dans sa recherche d'emploi.</p>
+            <p><a class="lien" href="/formations/carrieres-employabilite/emploi-ere-ia/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+        <li class="branche" style="--n:7" data-publics="entreprises">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-carrieres-employabilite-gestion-carriere-mobilite"><span class="familles-liste__num">08</span><span>Gestion de carrière &amp; mobilité professionnelle</span></button>
+          <div class="branche__detail" id="b-carrieres-employabilite-gestion-carriere-mobilite" hidden>
+            <p><strong>Objectif.</strong> Analyser son parcours et ses acquis professionnels.</p>
+            <p><a class="lien" href="/formations/carrieres-employabilite/gestion-carriere-mobilite/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+        <li class="branche" style="--n:8" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-carrieres-employabilite-competences-transferables-employabilite"><span class="familles-liste__num">09</span><span>Compétences transférables &amp; plan d'employabilité</span></button>
+          <div class="branche__detail" id="b-carrieres-employabilite-competences-transferables-employabilite" hidden>
+            <p><strong>Objectif.</strong> Identifier les transformations susceptibles d'affecter son métier.</p>
+            <p><a class="lien" href="/formations/carrieres-employabilite/competences-transferables-employabilite/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+      </ol>
+    </div>
   </div>
   <div class="panneau large" role="tabpanel" id="panneau-formation-transformation" aria-labelledby="onglet-formation-transformation" hidden>
     <div class="panneau__presentation">
       <h3>Développer les compétences. Faire évoluer les pratiques. Accompagner les transformations.</h3>
       <div><p>Les organisations doivent continuellement adapter leurs compétences, leurs méthodes et leurs pratiques aux évolutions économiques, sociales, pédagogiques et environnementales.</p><p>SJ Conseil propose des formations permettant d'accompagner ces transformations en plaçant l'humain, l'apprentissage et la responsabilité au cœur des démarches.</p></div>
     </div>
-    <ol class="familles-liste">
-      <li><a href="/formations/formation-transformation/ingenierie-de-formation/"><span class="familles-liste__num">01</span><span>Ingénierie de formation</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="/formations/formation-transformation/pedagogie-active/"><span class="familles-liste__num">02</span><span>Pédagogie active</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="/formations/formation-transformation/qvct-prevention-risques-professionnels/"><span class="familles-liste__num">03</span><span>QVCT &amp; prévention des risques professionnels</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="/formations/formation-transformation/rse-csrd-performance-durable/"><span class="familles-liste__num">04</span><span>RSE, CSRD &amp; performance durable</span><span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-    </ol>
+    <div class="branches">
+      <p class="branches__nom"><span>Formation &amp; transformation des organisations</span></p>
+      <ol class="familles-liste">
+        <li class="branche" style="--n:0" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-formation-transformation-ingenierie-de-formation"><span class="familles-liste__num">01</span><span>Ingénierie de formation</span></button>
+          <div class="branche__detail" id="b-formation-transformation-ingenierie-de-formation" hidden>
+            <p><strong>Objectif.</strong> Analyser les besoins d'une organisation et de ses apprenants.</p>
+            <p><a class="lien" href="/formations/formation-transformation/ingenierie-de-formation/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+        <li class="branche" style="--n:1" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-formation-transformation-pedagogie-active"><span class="familles-liste__num">02</span><span>Pédagogie active</span></button>
+          <div class="branche__detail" id="b-formation-transformation-pedagogie-active" hidden>
+            <p><strong>Objectif.</strong> Comprendre les mécanismes favorisant l'apprentissage et l'engagement.</p>
+            <p><a class="lien" href="/formations/formation-transformation/pedagogie-active/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+        <li class="branche" style="--n:2" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-formation-transformation-qvct-prevention-risques-professionnels"><span class="familles-liste__num">03</span><span>QVCT &amp; prévention des risques professionnels</span></button>
+          <div class="branche__detail" id="b-formation-transformation-qvct-prevention-risques-professionnels" hidden>
+            <p><strong>Objectif.</strong> Comprendre les enjeux et les principes de la QVCT.</p>
+            <p><a class="lien" href="/formations/formation-transformation/qvct-prevention-risques-professionnels/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+        <li class="branche" style="--n:3" data-publics="entreprises etablissements">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-formation-transformation-rse-csrd-performance-durable"><span class="familles-liste__num">04</span><span>RSE, CSRD &amp; performance durable</span></button>
+          <div class="branche__detail" id="b-formation-transformation-rse-csrd-performance-durable" hidden>
+            <p><strong>Objectif.</strong> Comprendre les enjeux stratégiques de la responsabilité sociétale.</p>
+            <p><a class="lien" href="/formations/formation-transformation/rse-csrd-performance-durable/"><span>Consulter le programme</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+          </div>
+        </li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -126,10 +250,10 @@
       <img src="/assets/logo-sjconseil-blanc.png" alt="SJ Conseil" width="261" height="135" loading="lazy">
       <p>Organisme de formation · Recrutement, carrières & formation · The Dark Lab</p>
     </div>
-    <div>
-      <h2>Coordonnées</h2>
-      <ul><li><a href="mailto:stephanie@sjconseil.fr">stephanie@sjconseil.fr</a></li><li><a href="https://www.linkedin.com/in/stephaniebeaufume/" target="_blank" rel="noopener">LinkedIn</a></li></ul>
-    </div>
+    <nav aria-labelledby="p-plan">
+      <h2 id="p-plan">Parcourir</h2>
+      <ul class="colophon__plan"><li><a href="/">Accueil</a></li><li><a href="/the-dark-lab/">The Dark Lab</a></li><li><a href="/formations/">Recrutement, carrières &amp; formation</a></li><li><a href="/references/">Références</a></li><li><a href="/a-propos/">À propos</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://www.linkedin.com/in/stephaniebeaufume/" target="_blank" rel="noopener">LinkedIn</a></li></ul>
+    </nav>
     <nav aria-labelledby="p-legal">
       <h2 id="p-legal">Informations légales</h2>
       <ul><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Politique de confidentialité</a></li></ul>

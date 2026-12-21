@@ -88,10 +88,10 @@ function pied(theme) {
       <img src="/assets/logo-sjconseil-blanc.png" alt="SJ Conseil" width="261" height="135" loading="lazy">
       <p>Organisme de formation · Recrutement, carrières & formation · The Dark Lab</p>
     </div>
-    <div>
-      <h2>Coordonnées</h2>
-      <ul>${a(site.email, `mailto:${site.email}`)}${a("LinkedIn", site.linkedin, exterieur)}${theme === "noir" ? a("Accès participant", site.accesParticipant, exterieur) : ""}</ul>
-    </div>
+    <nav aria-labelledby="p-plan">
+      <h2 id="p-plan">Parcourir</h2>
+      <ul class="colophon__plan">${NAV.map(([n, h]) => a(n, h)).join("")}${a("Contact", "/contact/")}${a("LinkedIn", site.linkedin, exterieur)}${theme === "noir" ? a("Accès participant", site.accesParticipant, exterieur) : ""}</ul>
+    </nav>
     <nav aria-labelledby="p-legal">
       <h2 id="p-legal">Informations légales</h2>
       <ul>${a("Mentions légales", "/mentions-legales/")}${a("Politique de confidentialité", "/confidentialite/")}</ul>
@@ -424,6 +424,9 @@ const conclusionRh = (sujet) => `<section class="rh-fin" aria-labelledby="t-fin"
   </div>
 </section>`;
 
+// Visuels provisoires des arches : photographies authentiques de la galerie, à remplacer par les trois nouveaux visuels.
+const ARCHES = [{ photo: "session-equipe" }, { photo: "animation-amphi" }, { photo: "atelier-cartes" }];
+const PUBLICS = { entreprises: /manager|RH|recrut|salari|dirigeant|entreprise|professionnels|responsables/i, etablissements: /étudiant|apprenant|formateur|enseignant|établissement|pédagog|alternan|jeunes/i };
 function cartographie(choisi, chemin) {
   const corps = `<section class="rh-tete">
   <div class="large">
@@ -433,22 +436,31 @@ function cartographie(choisi, chemin) {
 </section>
 
 <section class="large rh-publics" aria-label="Votre situation">
-${rh.publics.map((p) => `  <div><h2>${typo(p.titre)}</h2><p>${typo(p.texte)}</p><p>${lien("Voir la cartographie", "#cartographie")}</p></div>`).join("\n")}
+${rh.publics.map((p, n) => `  <div><h2>${typo(p.titre)}</h2><p>${typo(p.texte)}</p><p><a class="lien" href="#cartographie" data-public="${n ? "etablissements" : "entreprises"}" aria-pressed="false"><span>Mettre en avant les expertises concernées</span> ${FLECHE}</a></p></div>`).join("\n")}
 </section>
 
 <section class="carto" id="cartographie" aria-labelledby="t-carto">
   <h2 id="t-carto" class="sr-only">Cartographie des formations</h2>
   <div class="volets large" role="tablist" aria-label="Les trois univers">
-${rh.univers.map((u, i) => `    <a class="volet" role="tab" id="onglet-${u.slug}" href="/formations/${u.slug}/#cartographie" aria-controls="panneau-${u.slug}" aria-selected="${i === choisi}"${i === choisi ? "" : ' tabindex="-1"'} data-rang="${i}" data-pos="${(i - choisi + 3) % 3}"><span class="volet__numero">0${i + 1}</span><span class="volet__nom">${typo(u.nom)}</span></a>`).join("\n")}
+${rh.univers.map((u, i) => `    <a class="volet" role="tab" id="onglet-${u.slug}" href="/formations/${u.slug}/#cartographie" aria-controls="panneau-${u.slug}" aria-selected="${i === choisi}"${i === choisi ? "" : ' tabindex="-1"'} data-rang="${i}" data-pos="${(i - choisi + 3) % 3}"><span class="volet__photo">${visuel(ARCHES[i].photo, images.photos[ARCHES[i].photo], "", "(max-width: 700px) 0px, 30vw")}</span><span class="volet__numero">0${i + 1}</span><span class="volet__nom">${typo(u.nom)}<small>${u.familles.length} familles</small></span></a>`).join("\n")}
   </div>
-${rh.univers.map((u, i) => `  <div class="panneau large" role="tabpanel" id="panneau-${u.slug}" aria-labelledby="onglet-${u.slug}"${i === choisi ? "" : " hidden"}>
+${rh.univers.map((u, i) => `  <div class="panneau large" role="tabpanel"${u.familles.length > 4 ? " data-colonnes" : ""} id="panneau-${u.slug}" aria-labelledby="onglet-${u.slug}"${i === choisi ? "" : " hidden"}>
     <div class="panneau__presentation">
       <h3>${typo(u.accroche)}</h3>
       <div>${u.textes.map((t) => `<p>${typo(t)}</p>`).join("")}</div>
     </div>
-    <ol class="familles-liste">
-${u.familles.map((f) => `      <li><a href="/formations/${u.slug}/${f.slug}/"><span class="familles-liste__num">${f.numero}</span><span>${typo(f.titre)}</span>${FLECHE}</a></li>`).join("\n")}
-    </ol>
+    <div class="branches">
+      <p class="branches__nom"><span>${typo(u.nom)}</span></p>
+      <ol class="familles-liste">
+${u.familles.map((f, n) => { const cible = `${u.slug}-${f.slug}`; const pub = Object.keys(PUBLICS).filter((k) => PUBLICS[k].test(f.publics)).join(" "); return `        <li class="branche" style="--n:${n}" data-publics="${pub}">
+          <button type="button" class="branche__bouton" aria-expanded="false" aria-controls="b-${cible}"><span class="familles-liste__num">${f.numero}</span><span>${typo(f.titre)}</span></button>
+          <div class="branche__detail" id="b-${cible}" hidden>
+            <p><strong>Objectif.</strong> ${typo(f.objectifs[0])}</p>
+            <p>${lien("Consulter le programme", `/formations/${u.slug}/${f.slug}/`)}</p>
+          </div>
+        </li>`; }).join("\n")}
+      </ol>
+    </div>
   </div>`).join("\n")}
 </section>
 
@@ -470,7 +482,7 @@ ${conclusionRh("Construire une formation")}`;
     chemin,
     titre: chemin === "/formations/" ? "Formation RH, recrutement et employabilité | SJ Conseil" : `${u.nom} : formations sur mesure | SJ Conseil`,
     description: chemin === "/formations/" ? "Formation RH, formation recrutement, employabilité et ingénierie de formation : des formations modulables et sur mesure pour entreprises et établissements." : `${u.accroche} ${u.textes[0]}`,
-    theme: "ivoire", courant: "rh", corps, styles: ["/css/univers.css"], scripts: ["/js/cartographie.js"],
+    theme: "ivoire", courant: "rh", corps, styles: ["/css/univers.css", "/css/rh.css"], scripts: ["/js/cartographie.js"],
   });
 }
 
@@ -743,7 +755,7 @@ for (const d of ["formations", "the-dark-lab"]) rmSync(join(racine, "site", d), 
 accueil();
 theDarkLab();
 lab.experiences.forEach(experience);
-cartographie(0, "/formations/");
+cartographie(1, "/formations/");
 rh.univers.forEach((u, i) => { cartographie(i, `/formations/${u.slug}/`); u.familles.forEach((f) => fiche(u, f)); });
 formats();
 pedagogie();

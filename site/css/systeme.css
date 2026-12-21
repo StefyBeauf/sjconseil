@@ -73,3 +73,4 @@ html.arrivee--rh body::after { background: var(--ivoire); }
 .accueil .entete .logo img { transition: filter 0.3s ease 0.15s; }
 .accueil.passe-lab .entete { transition-delay: 0.15s; }
 .faq summary { min-height: 44px; }
+.colophon__plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
