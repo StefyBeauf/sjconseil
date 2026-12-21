@@ -618,5 +618,23 @@
     }
   ],
   "titre": "Recruter. Évoluer. Transmettre.",
-  "introduction": "Des formations concrètes pour accompagner les parcours et les organisations."
+  "introduction": "Des formations concrètes pour accompagner les parcours et les organisations.",
+  "page": {
+    "titre": "Recrutement, carrières & formation",
+    "intro": "Des formations sur mesure pour accompagner les talents et les organisations.",
+    "publics": [
+      {
+        "question": "Vous êtes une entreprise ?",
+        "court": "Recrutez, développez vos talents et accompagnez vos transformations."
+      },
+      {
+        "question": "Vous êtes un établissement de formation ?",
+        "court": "Concevons ensemble des parcours à impact, conformes aux exigences actuelles et futures."
+      }
+    ],
+    "conclusion": {
+      "titre": "Construisons votre parcours de formation.",
+      "bouton": "Échangeons sur votre projet"
+    }
+  }
 }

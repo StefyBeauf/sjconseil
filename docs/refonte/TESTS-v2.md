@@ -67,3 +67,10 @@ Contrôles : aucun déplacement d'élément entre les deux thèmes (positions co
 Limites : les pages internes ne sont pas concernées (elles gardent leur thème propre) ; en tactile le thème sombre ne s'applique qu'après un premier défilement, pour garder l'accueil ivoire à l'ouverture ; rendu du halo sombre jugé sur captures, à valider par Stéphanie.
 
 Halo sombre adouci (21/12/2026) : filtre du halo passé de « brightness 0,36 / saturation 1,9 / contraste 1,2 » à « 0,58 / 1,45 / 1,08 » ; fondu de bas de bannière allongé et lissé en cinq paliers ; porte inactive moins atténuée (0,88) pour rester lisible. Lignes dorées toujours visibles.
+
+## Références en thème sombre
+- Logos raster dérivés en versions monochromes claires par `site-src/logos-clairs.py` (ce ne sont pas des logos officiels blancs). Fondu d'opacité entre version d'origine et version claire, plus de bandeau ivoire. Logo EFAB (SVG) inchangé. Thème ivoire inchangé.
+
+## Page Recrutement d'après la planche
+- Titre sur une ligne, sous-titre entre filets, trois arches à plat (l'univers choisi au centre, plus grand), carte mentale (noyau + une branche courbe par famille, 6/9/4 = 19 familles), fiche éditoriale au clic (texte validé, public, objectifs, axes, lien vers le programme), blocs « entreprise / établissement de formation », conclusion unique.
+- Test `tests-playwright/rec2.mjs` à 1440, 768 et 375 px : aucun débordement, URLs d'univers conservées, flèches clavier, Entrée ouvre la fiche, Échap la ferme, aucun prix ni durée dans les fiches, mise en avant par public.
