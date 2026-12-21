@@ -431,7 +431,8 @@ function cartographie(choisi, chemin) {
   const corps = `<section class="rh-tete">
   <div class="large">
     <p class="surtitre">Recrutement, carrières & formation</p>
-    <h1>${typo(rh.accroche)}</h1>
+    <h1>${typo(rh.titre)}</h1>
+    <p class="rh-tete__intro">${typo(rh.introduction)}</p>
   </div>
 </section>
 

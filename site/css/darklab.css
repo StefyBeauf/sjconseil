@@ -1,5 +1,5 @@
 /* The Dark Lab : univers noir, cinématographique. Chargé après univers.css, il le remplace pour la page d'accueil du Lab. */
-body.theme-noir { background: #050505; --noir: #050505; --discret: #b7b7b7; --filet: rgba(234, 232, 227, 0.18); color: #eae8e3; }
+body.theme-noir { overflow-x: clip; background: #050505; --noir: #050505; --discret: #b7b7b7; --filet: rgba(234, 232, 227, 0.18); color: #eae8e3; }
 .lab-seuil { background: #050505; min-height: clamp(520px, 78svh, 760px); position: relative; text-align: center; padding-block: 72px; }
 .lab-seuil .large { display: flex; flex-direction: column; align-items: center; }
 .lab-seuil h1 { font: 500 clamp(1.75rem, 6vw, 6rem)/1 var(--serif); text-transform: uppercase; letter-spacing: 0.3em; margin-right: -0.3em; white-space: nowrap; color: #eae8e3;
@@ -98,3 +98,4 @@ body.theme-noir { background: #050505; --noir: #050505; --discret: #b7b7b7; --fi
 .xp2__contenu .rangee p + p { margin-top: 0.9em; }
 .xp2__contenu .xp__fin { text-align: left; padding-block: clamp(32px, 4vw, 56px) clamp(64px, 8vw, 112px); }
 @media (max-width: 900px) { .xp2__grille { grid-template-columns: minmax(0, 1fr); } .xp2__image { position: static; margin-bottom: 24px; } }
+html.ouverture, html.ouverture body { overflow-x: clip; } .lab-seuil { overflow: clip; }
