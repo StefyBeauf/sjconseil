@@ -684,7 +684,7 @@ html:has(.visionneuse[open]) { overflow: hidden; }
 .defile__piste { display: flex; width: max-content; align-items: center; min-height: 90px; }
 .defile__piste li { flex: none; width: 190px; display: grid; place-items: center; }
 .defile__piste img { max-width: 150px; height: auto; mix-blend-mode: multiply; filter: grayscale(1); opacity: 0.8; transition: filter var(--duree) ease, opacity var(--duree) ease; }
-.defile__piste li:hover img { filter: none; opacity: 1; }
+.defile__piste li:hover img:not(.logo-clair) { filter: none; opacity: 1; }
 .defile__pause { min-height: 44px; min-width: 44px; margin-top: 0.5rem; background: none; border: 0; color: var(--th-doux); font: 500 0.7rem var(--sans); letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
 
 /* Halo final : les courbes descendent vers le noir */
@@ -751,8 +751,11 @@ body.accueil.theme-ivoire { background: var(--th-fond); color: var(--th-texte); 
 .hero-accueil[data-zone="lab"], .hero-accueil[data-zone="rh"] { cursor: pointer; }
 
 /* Les logos de références gardent leur fond blanc : en thème sombre, ils défilent sur un bandeau ivoire. */
-.defile__fenetre { background: var(--th-bandeau); }
-.accueil[data-theme="lab"] .defile__piste li + li::before { background: #6b5126; }
+.defile__piste img { transition: opacity 1s var(--bascule), filter 0.4s ease; }
+.defile__piste .logo-clair { position: absolute; left: 50%; top: 50%; translate: -50% -50%; opacity: 0; mix-blend-mode: normal; filter: none; }
+.accueil[data-theme="lab"] .defile__piste img:not(.logo-clair):not([src$=".svg"]) { opacity: 0; }
+.accueil[data-theme="lab"] .defile__piste .logo-clair { opacity: 0.9; }
+.accueil[data-theme="lab"] .defile__piste li:hover .logo-clair { opacity: 1; }
 
 @media (max-width: 860px) {
   .accueil .porte--lab, .accueil .porte--rh { color: var(--th-texte); }
@@ -886,18 +889,18 @@ body.accueil.theme-ivoire { background: var(--th-fond); color: var(--th-texte); 
   <div class="defile" data-defile>
     <div class="defile__fenetre" tabindex="0" role="group" aria-label="Logos de références, liste défilante">
       <ul class="defile__piste">
-        <li><img src="/assets/accueil/logo-ppa.webp" width="88" height="52" alt="PPA Business School" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-ppasport.webp" width="87" height="53" alt="PPA Sport" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-inseec.webp" width="58" height="61" alt="INSEEC" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-engde.webp" width="99" height="46" alt="ENGDE" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-iscod.webp" width="63" height="58" alt="ISCOD" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-efficom.webp" width="134" height="34" alt="EFFICOM" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-epitechdigital.webp" width="123" height="38" alt="Epitech Digital" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-ppa.webp" width="88" height="52" alt="PPA Business School" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-ppa-clair.webp" width="88" height="52" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-ppasport.webp" width="87" height="53" alt="PPA Sport" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-ppasport-clair.webp" width="87" height="53" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-inseec.webp" width="58" height="61" alt="INSEEC" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-inseec-clair.webp" width="58" height="61" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-engde.webp" width="99" height="46" alt="ENGDE" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-engde-clair.webp" width="99" height="46" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-iscod.webp" width="63" height="58" alt="ISCOD" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-iscod-clair.webp" width="63" height="58" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-efficom.webp" width="134" height="34" alt="EFFICOM" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-efficom-clair.webp" width="134" height="34" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-epitechdigital.webp" width="123" height="38" alt="Epitech Digital" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-epitechdigital-clair.webp" width="123" height="38" alt="" loading="lazy"></li>
         <li><img src="/assets/accueil/logo-efab.svg" width="60" height="60" alt="EFAB" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-saintaspais.webp" width="82" height="56" alt="Saint-Aspais Melun" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-w.webp" width="94" height="49" alt="Paris Panthéon-Assas Université" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-edc.webp" width="144" height="32" alt="EDC Paris Business School" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-cerfal.webp" width="84" height="55" alt="Cerfal" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-saintaspais.webp" width="82" height="56" alt="Saint-Aspais Melun" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-saintaspais-clair.webp" width="82" height="56" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-w.webp" width="94" height="49" alt="Paris Panthéon-Assas Université" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-w-clair.webp" width="94" height="49" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-edc.webp" width="144" height="32" alt="EDC Paris Business School" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-edc-clair.webp" width="144" height="32" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-cerfal.webp" width="84" height="55" alt="Cerfal" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-cerfal-clair.webp" width="84" height="55" alt="" loading="lazy"></li>
       </ul>
     </div>
     <p><button type="button" class="defile__pause" data-pause hidden>Pause</button></p>

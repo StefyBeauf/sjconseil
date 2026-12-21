@@ -217,7 +217,7 @@ ${stats.chiffres.map((x) => `      <li class="chiffre"><p class="chiffre__valeur
   <div class="defile" data-defile>
     <div class="defile__fenetre" tabindex="0" role="group" aria-label="Logos de références, liste défilante">
       <ul class="defile__piste">
-${refs.logos.filter((l) => images.logos[l.source]).map((l) => `        <li><img src="/assets/accueil/${images.logos[l.source].fichier}" ${taille(images.logos[l.source])} alt="${esc(l.nom)}" loading="lazy"></li>`).join("\n")}
+${refs.logos.filter((l) => images.logos[l.source]).map((l) => `        <li><img src="/assets/accueil/${images.logos[l.source].fichier}" ${taille(images.logos[l.source])} alt="${esc(l.nom)}" loading="lazy">${images.logos[l.source].fichier.endsWith(".webp") ? `<img class="logo-clair" src="/assets/accueil/${images.logos[l.source].fichier.replace(".webp", "-clair.webp")}" ${taille(images.logos[l.source])} alt="" loading="lazy">` : ""}</li>`).join("\n")}
       </ul>
     </div>
     <p><button type="button" class="defile__pause" data-pause hidden>Pause</button></p>
