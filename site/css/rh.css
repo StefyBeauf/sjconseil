@@ -48,3 +48,5 @@
 }
 @media (prefers-reduced-motion: reduce) { .volet { transition: none; } .branche::before { animation: none; } }
 .rh-tete__intro { margin-top: 1.25rem; font: italic 500 clamp(1.25rem, 2vw, 1.75rem)/1.3 var(--serif); color: var(--or-texte); }
+.volet__photo img { object-position: 62% 50%; }
+.volet[data-rang="1"] .volet__photo img { object-position: 66% 50%; }

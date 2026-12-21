@@ -107,6 +107,41 @@
       ],
       "l": 1400,
       "h": 1050
+    },
+    "arche-recrutement": {
+      "largeurs": [
+        480,
+        800,
+        1400
+      ],
+      "l": 1400,
+      "h": 788
+    },
+    "arche-carrieres": {
+      "largeurs": [
+        480,
+        800,
+        1400
+      ],
+      "l": 1400,
+      "h": 788
+    },
+    "arche-formation": {
+      "largeurs": [
+        480,
+        800,
+        1400
+      ],
+      "l": 1400,
+      "h": 788
+    },
+    "malik-issad": {
+      "largeurs": [
+        480,
+        800
+      ],
+      "l": 800,
+      "h": 800
     }
   },
   "logos": {

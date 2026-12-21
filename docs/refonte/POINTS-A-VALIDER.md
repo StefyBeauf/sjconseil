@@ -60,6 +60,6 @@ Le cahier des charges ne les fournissait pas :
 ## Passe DA v2 (21/12/2026)
 
 - **Logos introuvables dans le projet** : Ascencia, Efrei, Sup de Luxe, Campus Montsouris, ESC Amiens. La page Références affiche les 12 logos déjà présents sur le site. À fournir (SVG ou PNG HD).
-- **Portrait de Malik Issad** : absent. La page Références utilise une composition typographique (RH × Finance) ; le champ `portrait` de `references.json` reçoit la photo, sans retoucher la mise en page.
-- **Trois nouveaux visuels des arches** et **planches graphiques RH** : non trouvés dans le projet. La page Recrutement n'est pas encore refaite.
+- **Portrait de Malik Issad** : reçu le 21/12/2026, intégré (champ `portrait` de `references.json`). Autorisation de publication à confirmer. Pour ajouter un partenaire : une entrée de plus dans `partenaires`.
+- **Trois visuels des arches** : reçus et intégrés (entretien de recrutement, escalier, atelier collectif). **Planches graphiques RH** : toujours non reçues, la fidélité à la planche reste à contrôler.
 - **Dark Map** : l'aide « Choisir une expérience, ou en combiner plusieurs. » est une micro-phrase rédigée pour faire comprendre le principe ; à valider.

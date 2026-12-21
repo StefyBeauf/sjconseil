@@ -424,8 +424,8 @@ const conclusionRh = (sujet) => `<section class="rh-fin" aria-labelledby="t-fin"
   </div>
 </section>`;
 
-// Visuels provisoires des arches : photographies authentiques de la galerie, à remplacer par les trois nouveaux visuels.
-const ARCHES = [{ photo: "session-equipe" }, { photo: "animation-amphi" }, { photo: "atelier-cartes" }];
+// Visuels des arches : entretien de recrutement, professionnelle dans un escalier, atelier collectif.
+const ARCHES = [{ photo: "arche-recrutement" }, { photo: "arche-carrieres" }, { photo: "arche-formation" }];
 const PUBLICS = { entreprises: /manager|RH|recrut|salari|dirigeant|entreprise|professionnels|responsables/i, etablissements: /étudiant|apprenant|formateur|enseignant|établissement|pédagog|alternan|jeunes/i };
 function cartographie(choisi, chemin) {
   const corps = `<section class="rh-tete">
@@ -627,7 +627,7 @@ function references() {
   const partenaire = (m, i) => {
     const [titre, question] = m.croise.question.split(" — ");
     return `<article class="rf-partenaire${i % 2 ? " rf-partenaire--inverse" : ""}" aria-labelledby="pt-${i}">
-    <div class="rf-partenaire__portrait">${m.portrait ? `<img src="${esc(m.portrait)}" alt="Portrait de ${esc(m.nom)}" loading="lazy">` : `<p class="rf-croix" aria-hidden="true">${m.mots.map((x) => `<span>${typo(x)}</span>`).join('<i>×</i>')}</p>`}</div>
+    <div class="rf-partenaire__portrait">${m.portrait ? visuel(m.portrait, images.photos[m.portrait], `Portrait de ${m.nom}`, "(max-width: 900px) 80vw, 40vw") : `<p class="rf-croix" aria-hidden="true">${m.mots.map((x) => `<span>${typo(x)}</span>`).join('<i>×</i>')}</p>`}</div>
     <div class="rf-partenaire__texte">
       <h3 id="pt-${i}">${typo(m.nom)}</h3>
       <p class="rf-signature">${typo(m.signature)}</p>

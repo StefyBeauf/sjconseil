@@ -96,3 +96,5 @@
   .rf-marques ul { justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .rf-marques img { transition: none; } }
+.rf-partenaire__portrait picture { display: block; }
+.rf-partenaire__portrait img { object-position: 50% 30%; }
