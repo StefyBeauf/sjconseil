@@ -77,3 +77,6 @@ Halo sombre adouci (21/12/2026) : filtre du halo passé de « brightness 0,36 / 
 
 ## À propos et Références d'après les planches
 - Mise en page seule (textes et visuels déjà validés conservés ; pas de logos Ascencia/Efrei, de montage photo ni de carnet, qui n'existent pas dans les fichiers). Bandeau photo en haut de Références, grille de logos à filets verticaux, ligne des secteurs, conclusion sur fond sombre. Aucun débordement à 375, 768 et 1440 px.
+
+## Texte À propos fourni par Stéphanie
+- Page À propos réécrite avec le texte transmis (Derrière SJ Conseil, Un parcours une conviction, Trois questions pour me connaître, Au-delà du métier, Et si nous faisions connaissance). Pas de photo de carnet (fichier non fourni). Aucun débordement à 375, 768 et 1440 px.

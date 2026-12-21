@@ -62,76 +62,61 @@
     "signature": "Comprendre. Expérimenter. Appliquer."
   },
   "aPropos": {
-    "titre": "À propos de Stéphanie Beaufumé",
+    "titre": "Derrière SJ Conseil.",
     "ouverture": {
+      "titre": "Derrière SJ Conseil.",
       "devise": [
         "Sérieuse sur le fond.",
         "Audacieuse sur la forme."
       ],
       "nom": "Stéphanie Beaufumé",
       "roles": [
-        "Formatrice RH, IA & transformation des métiers.",
-        "Conférencière.",
-        "Fondatrice de SJ Conseil."
+        "Formatrice RH, IA & transformation des métiers. Conférencière.",
+        "Fondatrice de SJ Conseil et créatrice de The Dark Lab."
       ]
     },
     "parcours": {
-      "titre": "J'ai toujours travaillé à la rencontre des talents et des organisations.",
-      "reperes": [
+      "titre": "Un parcours, une conviction.",
+      "textes": [
+        "Depuis 2011, mon parcours professionnel évolue à la croisée des ressources humaines, du recrutement, de l'enseignement supérieur et du développement des compétences.",
+        "Mes expériences en entreprise et en école de commerce m'ont permis de comprendre les attentes des recruteurs, les enjeux des organisations, mais aussi les difficultés rencontrées par celles et ceux qui construisent leur avenir professionnel.",
+        "En 2019, j'ai créé SJ Conseil avec une conviction : la formation doit dépasser la simple transmission de connaissances.",
+        "Aujourd'hui, je conçois et anime des formations, des séminaires, des conférences et des expériences pédagogiques auprès des entreprises et des établissements d'enseignement supérieur."
+      ],
+      "particularite": "Ma particularité ? Associer expertise métier, pédagogie active et innovation numérique.",
+      "citation": "J'aime transmettre. Mais surtout, j'aime provoquer des déclics."
+    },
+    "questions": {
+      "titre": "Trois questions pour me connaître.",
+      "liste": [
         {
-          "repere": "2011",
-          "textes": [
-            "Depuis 2011, mon parcours professionnel s'est construit entre le monde de l'entreprise et celui de l'enseignement supérieur.",
-            "Le recrutement, les relations écoles, le développement commercial et l'accompagnement des trajectoires professionnelles m'ont permis de comprendre les attentes des entreprises comme celles des candidats.",
-            "J'ai notamment exercé des responsabilités dans l'enseignement supérieur avant de rejoindre l'enseigne Nicolas, où j'ai travaillé sur le recrutement et les relations écoles à l'échelle nationale."
-          ]
+          "q": "Pourquoi la formation ?",
+          "r": "Parce que transmettre, c'est donner à chacun les moyens de comprendre, de progresser et d'agir. J'aime rendre accessibles des sujets complexes et transformer les connaissances en compétences concrètes."
         },
         {
-          "repere": "2019",
-          "textes": [
-            "En 2019, j'ai créé SJ Conseil avec l'envie de réunir ces différentes expériences autour d'un métier qui me passionne : la formation."
-          ]
+          "q": "Pourquoi l'innovation pédagogique ?",
+          "r": "Parce qu'on ne retient pas uniquement ce que l'on écoute, mais aussi ce que l'on expérimente. J'aime imaginer des dispositifs qui suscitent la curiosité, favorisent l'engagement et bousculent les habitudes."
         },
         {
-          "repere": "Aujourd'hui",
-          "textes": [
-            "Aujourd'hui, j'interviens auprès d'entreprises, de professionnels et d'étudiants sur les enjeux RH, l'employabilité, l'intelligence artificielle et la transformation des métiers."
-          ]
+          "q": "Pourquoi l'intelligence artificielle ?",
+          "r": "Parce que l'IA ne transforme pas seulement nos outils. Elle transforme nos métiers, nos compétences et notre rapport au travail."
         }
       ],
-      "lien": "Découvrir mon parcours sur LinkedIn"
-    },
-    "conception": {
-      "titre": "Une formation réussie commence parfois par une certitude que l'on accepte de remettre en question.",
-      "citation": "J'aime transmettre. Mais surtout, j'aime provoquer des déclics.",
-      "textes": [
-        "J'accorde autant d'importance à ce que les participants apprennent qu'à la manière dont ils vont le vivre.",
-        "Une mise en situation, un débat, un exercice inattendu ou une expérience immersive peuvent parfois faire évoluer un regard bien davantage qu'un long discours.",
-        "C'est cette conviction qui guide la conception de mes formations."
-      ]
-    },
-    "numerique": {
-      "titre": "La curiosité comme moteur. Le numérique comme terrain d'exploration.",
-      "textes": [
-        "J'ai toujours aimé explorer les possibilités offertes par le numérique, expérimenter de nouveaux outils et imaginer d'autres façons d'apprendre.",
-        "L'intelligence artificielle a ouvert un nouveau champ de réflexion dans ma pratique.",
-        "Que deviennent nos compétences lorsque certaines tâches sont automatisées ? Comment évoluent nos métiers ? Quelle place voulons-nous conserver dans nos décisions ?",
-        "Ces questions m'ont conduite à concevoir The Dark Lab, un univers d'expériences pédagogiques immersives consacré aux transformations du travail."
-      ],
-      "lien": "Découvrir The Dark Lab"
+      "suite": "C'est de cette réflexion qu'est né The Dark Lab : un laboratoire d'expériences pédagogiques pour comprendre ces mutations et s'y préparer."
     },
     "personnalite": {
-      "titre": "Et derrière la formatrice ?",
+      "titre": "Au-delà du métier.",
       "textes": [
-        "Une passionnée de voyages, de sport et de Formule 1. Une grande curieuse, toujours à la recherche d'une nouvelle idée à explorer, d'un projet à construire ou d'une façon différente de faire les choses."
-      ],
-      "vador": "Et puis, il y a **Dark Vador**.",
-      "suite": [
-        "Si vous me connaissez déjà, vous connaissez peut-être aussi mon surnom : Dark Vador du recrutement.",
-        "Un clin d'œil qui en dit finalement assez long sur ma façon de travailler : de l'exigence, de l'humour et une certaine liberté dans la manière de transmettre."
-      ],
-      "signature": "J'aime prendre mon métier très au sérieux, sans jamais me prendre trop au sérieux.",
-      "cta": "Faisons connaissance"
+        "Curieuse, exigeante et passionnée, j'aime explorer de nouveaux horizons, voyager, me dépasser à travers le sport et vibrer devant un Grand Prix de Formule 1.",
+        "Et si certains me connaissent sous le nom de Dark Vador du recrutement, ce n'est pas tout à fait un hasard.",
+        "J'aime sortir des sentiers battus, questionner les évidences et cultiver une certaine audace.",
+        "Je crois que l'on peut être profondément professionnelle sans se prendre constamment au sérieux. C'est aussi ce qui fait ma marque de fabrique."
+      ]
+    },
+    "fin": {
+      "titre": "Et si nous faisions connaissance ?",
+      "linkedin": "Découvrir mon parcours sur LinkedIn",
+      "contact": "Échanger sur votre projet"
     }
   },
   "experts": {

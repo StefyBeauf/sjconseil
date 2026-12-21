@@ -164,3 +164,49 @@
   .rf-marques li:nth-child(2n) { border-left: 1px solid rgba(185, 149, 88, 0.55); }
   .rf-fin { text-align: center; }
 }
+
+/* ---------- À propos : nouvelle structure ---------- */
+.ap-ouverture__texte { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 48px); align-items: center; }
+.ap-ouverture__titre { padding-right: clamp(16px, 2vw, 32px); border-right: 1px solid var(--or); }
+.ap-ouverture h1 { grid-column: auto; grid-row: auto; padding: 0; border: 0; font: 700 clamp(2.2rem, 4.4vw, 4rem)/1.02 var(--serif); letter-spacing: -0.015em; }
+.ap-ouverture h1::after { content: ""; display: block; width: 56px; height: 1px; margin-block: 1.2rem; background: var(--or); }
+.ap-ouverture__devise { font: italic 500 clamp(1.3rem, 2.2vw, 2rem)/1.2 var(--serif); }
+.ap-ouverture__devise span { display: block; }
+.ap-ouverture__qui .ap-ouverture__nom { grid-column: auto; grid-row: auto; }
+.ap-ouverture__qui .ap-ouverture__roles { grid-column: auto; grid-row: auto; }
+.ap-ouverture__roles span + span { margin-top: 0.6rem; }
+.ap-parcours { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 clamp(24px, 5vw, 80px); align-items: center; }
+.ap-parcours__texte p { max-width: 36em; font-size: 1.0625rem; line-height: 1.6; }
+.ap-parcours__texte p + p { margin-top: 0.9em; }
+.ap-parcours__texte h2 { grid-column: auto; max-width: none; margin-bottom: 1.2rem; }
+.ap-particularite { font-weight: 600; }
+.ap-parcours .ap-citation { grid-column: auto; grid-row: auto; margin: 0; padding-left: clamp(24px, 4vw, 64px); border-left: 1px solid var(--or); max-width: 12em !important; font: italic 500 clamp(1.9rem, 3.6vw, 3.1rem)/1.15 var(--serif); letter-spacing: -0.01em; }
+.ap-questions { width: 100%; max-width: 1240px; margin-inline: auto; padding: clamp(32px, 4vw, 56px) var(--gouttiere); border-top: 1px solid var(--or); }
+.ap-questions h2 { font: 700 clamp(1.7rem, 3vw, 2.6rem)/1.1 var(--serif); }
+.ap-questions__liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(20px, 3vw, 36px); }
+.ap-questions__liste > div { padding-inline: clamp(16px, 2.4vw, 36px); }
+.ap-questions__liste > div:first-child { padding-left: 0; }
+.ap-questions__liste > div + div { border-left: 1px solid rgba(185, 149, 88, 0.6); }
+.ap-questions__liste h3 { font: 500 clamp(1.3rem, 2vw, 1.75rem)/1.15 var(--serif); }
+.ap-questions__liste p { margin-top: 0.8rem; font-size: 1.0625rem; line-height: 1.55; }
+.ap-questions__suite { margin-top: clamp(24px, 3vw, 40px); max-width: 44em !important; font: italic 500 clamp(1.2rem, 1.8vw, 1.5rem)/1.35 var(--serif); color: var(--or-texte); }
+.ap-personnalite { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 clamp(24px, 5vw, 80px); max-width: 1240px; }
+.ap-personnalite h2 { font: 700 clamp(1.7rem, 3vw, 2.6rem)/1.1 var(--serif); margin: 0; }
+.ap-personnalite p { font-size: 1.0625rem; line-height: 1.6; }
+.ap-personnalite p + p { margin-top: 0.9em; }
+.ap-fin { width: 100%; max-width: 1240px; margin-inline: auto; padding: clamp(32px, 4vw, 56px) var(--gouttiere) clamp(48px, 6vw, 88px); text-align: center; }
+.ap-fin h2 { font: italic 500 clamp(1.8rem, 3.6vw, 3.1rem)/1.1 var(--serif); }
+.ap-fin p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px clamp(20px, 4vw, 56px); max-width: none; margin: 1.5rem auto 0; }
+.ap-fin__filet { width: 1px; height: 1.6rem; background: var(--or); }
+@media (max-width: 900px) {
+  .ap-ouverture__texte, .ap-parcours, .ap-personnalite { grid-template-columns: minmax(0, 1fr); }
+  .ap-ouverture__titre { padding-right: 0; border-right: 0; }
+  .ap-ouverture__qui { margin-top: 1.5rem; }
+  .ap-parcours .ap-citation { margin-top: 1.5rem; padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--or); }
+  .ap-questions__liste { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .ap-questions__liste > div { padding-inline: 0; }
+  .ap-questions__liste > div + div { border-left: 0; border-top: 1px solid rgba(185, 149, 88, 0.6); padding-top: 20px; }
+  .ap-personnalite h2 { margin-bottom: 1rem; }
+  .ap-fin__filet { display: none; }
+}
+.ap-parcours__texte h2 { font: 700 clamp(1.7rem, 3vw, 2.6rem)/1.1 var(--serif); }

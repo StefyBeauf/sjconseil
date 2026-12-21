@@ -525,45 +525,47 @@ ${f.mentions ? `  <div class="fiche-rh__mentions">${f.mentions.map((m) => `<p>${
 /* ---------- 4. À propos ---------- */
 function aPropos() {
   const p = pg.aPropos;
-  const o = p.ouverture, pa = p.parcours, c = p.conception, n = p.numerique, pe = p.personnalite;
+  const o = p.ouverture, pa = p.parcours, q = p.questions, pe = p.personnalite, f = p.fin;
   const par = (t) => `<p>${typo(t)}</p>`;
   const corps = `<section class="ap-ouverture" aria-labelledby="t-apropos">
   <div class="ap-ouverture__texte">
-    <h1 id="t-apropos">${o.devise.map((l) => `<span>${typo(l)}</span>`).join(" ")}</h1>
-    <p class="ap-ouverture__nom">${typo(o.nom)}</p>
-    <p class="ap-ouverture__roles">${o.roles.map((r) => `<span>${typo(r)}</span>`).join(" ")}</p>
+    <div class="ap-ouverture__titre">
+      <h1 id="t-apropos">${typo(o.titre)}</h1>
+      <p class="ap-ouverture__devise">${o.devise.map((l) => `<span>${typo(l)}</span>`).join(" ")}</p>
+    </div>
+    <div class="ap-ouverture__qui">
+      <p class="ap-ouverture__nom">${typo(o.nom)}</p>
+      <p class="ap-ouverture__roles">${o.roles.map((r) => `<span>${typo(r)}</span>`).join(" ")}</p>
+    </div>
   </div>
   <div class="ap-ouverture__portrait">${visuel("portrait", images.portrait, "Portrait de Stéphanie Beaufumé", "(max-width: 860px) 80vw, 460px", { prioritaire: true })}</div>
 </section>
 
 <section class="ap-parcours" aria-labelledby="t-parcours">
-  <h2 id="t-parcours">${typo(pa.titre)}</h2>
-${pa.reperes.map((r) => `  <div class="ap-repere">
-    <p class="ap-repere__date${/^\d/.test(r.repere) ? "" : " ap-repere__date--mot"}" aria-hidden="true">${typo(r.repere)}</p>
-    <div class="ap-repere__texte">${r.textes.map(par).join("")}</div>
-  </div>`).join("\n")}
-  <p class="ap-parcours__lien">${lien(pa.lien, site.linkedin, exterieur)}</p>
+  <div class="ap-parcours__texte">
+    <h2 id="t-parcours">${typo(pa.titre)}</h2>
+    ${pa.textes.map(par).join("\n    ")}
+    <p class="ap-particularite">${typo(pa.particularite)}</p>
+  </div>
+  <p class="ap-citation">${typo(pa.citation)}</p>
 </section>
 
-<section class="ap-conception" aria-labelledby="t-conception">
-  <h2 id="t-conception">${typo(c.titre)}</h2>
-  <p class="ap-citation">${typo(c.citation)}</p>
-  <div class="ap-conception__texte">${c.textes.map(par).join("")}</div>
-</section>
-
-<section class="ap-numerique" aria-labelledby="t-numerique">
-  <div class="ap-numerique__astre" aria-hidden="true"></div>
-  <h2 id="t-numerique">${typo(n.titre)}</h2>
-  <div class="ap-numerique__texte">${n.textes.map(par).join("")}<p>${lien(n.lien, "/the-dark-lab/")}</p></div>
+<section class="ap-questions" aria-labelledby="t-questions">
+  <h2 id="t-questions">${typo(q.titre)}</h2>
+  <div class="ap-questions__liste">
+${q.liste.map((x) => `    <div><h3>${typo(x.q)}</h3>${par(x.r)}</div>`).join("\n")}
+  </div>
+  <p class="ap-questions__suite">${typo(q.suite)}</p>
 </section>
 
 <section class="ap-personnalite" aria-labelledby="t-personnalite">
   <h2 id="t-personnalite">${typo(pe.titre)}</h2>
-  ${pe.textes.map(par).join("")}
-  <p class="ap-vador">${typo(pe.vador)}</p>
-  ${pe.suite.map(par).join("")}
-  <p class="ap-signature">${typo(pe.signature)}</p>
-  <p class="ap-cta">${lien(pe.cta, "/contact/")}</p>
+  <div>${pe.textes.map(par).join("")}</div>
+</section>
+
+<section class="ap-fin" aria-labelledby="t-fin">
+  <h2 id="t-fin">${typo(f.titre)}</h2>
+  <p>${lien(f.linkedin, site.linkedin, exterieur)}<span class="ap-fin__filet" aria-hidden="true"></span>${lien(f.contact, "/contact/")}</p>
 </section>`;
   page({ chemin: "/a-propos/", titre: "À propos de Stéphanie Beaufumé, formatrice RH et IA | SJ Conseil", description: "Stéphanie Beaufumé, formatrice RH, IA et transformation des métiers : parcours, conviction, pédagogie active et naissance de The Dark Lab.", theme: "ivoire", courant: "apropos", corps, styles: ["/css/editorial.css"], donnees: ORGANISATION });
 }
