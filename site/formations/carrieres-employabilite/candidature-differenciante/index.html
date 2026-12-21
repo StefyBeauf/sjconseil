@@ -13,7 +13,8 @@
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/systeme.css">
 <link rel="stylesheet" href="/css/univers.css">
-<script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000)document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
+  if(location.pathname==="/the-dark-lab/"&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Techniques de candidature : CV & lettre de motivation","description":"Une candidature efficace ne consiste pas à raconter l'intégralité de son parcours, mais à démontrer sa capacité à répondre aux besoins d'une organisation. Cette formation permet de construire des candidatures ciblées, authentiques et adaptées aux attentes des recruteurs.","url":"https://www.sjconseil.fr/formations/carrieres-employabilite/candidature-differenciante/","provider":{"@type":"Organization","name":"SJ Conseil","sameAs":"https://www.sjconseil.fr/"}}</script>
 </head>
 <body class="theme-ivoire">

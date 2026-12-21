@@ -13,7 +13,8 @@
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/systeme.css">
 <link rel="stylesheet" href="/css/univers.css">
-<script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000)document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
+  if(location.pathname==="/the-dark-lab/"&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Marque employeur, communication RH & attractivité","description":"La marque employeur ne se résume pas à une campagne de communication. Elle repose sur la capacité d'une organisation à développer une identité attractive, à valoriser sa culture et à garantir la cohérence entre sa promesse employeur et l'expérience réellement vécue par ses collaborateurs. Cette formation aborde les dimensions internes et externes de l'attractivité employeur.","url":"https://www.sjconseil.fr/formations/recrutement/marque-employeur-attractivite/","provider":{"@type":"Organization","name":"SJ Conseil","sameAs":"https://www.sjconseil.fr/"}}</script>
 </head>
 <body class="theme-ivoire">

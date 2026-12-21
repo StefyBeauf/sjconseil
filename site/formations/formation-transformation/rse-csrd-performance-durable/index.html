@@ -13,7 +13,8 @@
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/systeme.css">
 <link rel="stylesheet" href="/css/univers.css">
-<script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000)document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
+  if(location.pathname==="/the-dark-lab/"&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"RSE, CSRD & performance durable","description":"La responsabilité sociétale et les enjeux de durabilité prennent une place croissante dans la stratégie et le pilotage des organisations. Les dimensions environnementales, sociales, économiques et financières doivent être appréhendées de manière complémentaire. Cette formation permet de comprendre les enjeux de la RSE, les principes du reporting de durabilité et les implications de ces transformations pour les organisations.","url":"https://www.sjconseil.fr/formations/formation-transformation/rse-csrd-performance-durable/","provider":{"@type":"Organization","name":"SJ Conseil","sameAs":"https://www.sjconseil.fr/"}}</script>
 </head>
 <body class="theme-ivoire">

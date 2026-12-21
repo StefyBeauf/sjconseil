@@ -109,7 +109,8 @@ function feuilles(chemin, liste) {
 function page({ chemin, titre, description, theme, courant, corps, fichier, styles = [], scripts = [], prioritaire, donnees }) {
   const canon = `${site.domaine}${chemin}`;
   // L'arrivée depuis l'accueil est signalée avant le premier rendu, pour prolonger la transition.
-  const arrivee = `document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000)document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}`;
+  const arrivee = `document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
+  if(location.pathname==="/the-dark-lab/"&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");`;
   const html = `<!doctype html>
 <html lang="fr">
 <head>

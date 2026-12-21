@@ -36,3 +36,12 @@ const anciennesAncres = {
 if (location.pathname === "/" && anciennesAncres[location.hash]) {
   location.replace(anciennesAncres[location.hash]);
 }
+
+// Retour navigateur : une page restaurée depuis la mémoire rejoue l'ouverture de The Dark Lab.
+window.addEventListener("pageshow", (e) => {
+  const h = document.documentElement;
+  if (!e.persisted || location.pathname !== "/the-dark-lab/" || typeof CSSPropertyRule === "undefined" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  h.classList.remove("ouverture");
+  void h.offsetWidth;
+  h.classList.add("ouverture");
+});
