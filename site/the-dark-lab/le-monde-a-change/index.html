@@ -14,8 +14,9 @@
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/systeme.css">
 <link rel="stylesheet" href="/css/univers.css">
+<link rel="stylesheet" href="/css/darklab.css">
 <script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
-  if(location.pathname==="/the-dark-lab/"&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
+  if(location.pathname==="/the-dark-lab/"&&document.referrer.indexOf("/the-dark-lab/")<0&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Le monde a changé","description":"Prendre conscience des transformations du travail.","url":"https://www.sjconseil.fr/the-dark-lab/le-monde-a-change/","provider":{"@type":"Organization","name":"SJ Conseil","sameAs":"https://www.sjconseil.fr/"}}</script>
 </head>
 <body class="theme-noir">
@@ -38,24 +39,19 @@
   </div>
 </header>
 <main id="contenu" class="contenu">
-<article class="xp" style="--teinte:#1e150b">
-<header class="xp__ecran">
-  <div class="xp__image"><picture><source type="image/avif" srcset="/assets/accueil/exp-le-monde-a-change-640.avif 640w, /assets/accueil/exp-le-monde-a-change-1100.avif 1100w, /assets/accueil/exp-le-monde-a-change-1672.avif 1672w" sizes="(max-width: 900px) 100vw, min(100vw, 1100px)"><img src="/assets/accueil/exp-le-monde-a-change-1672.webp" srcset="/assets/accueil/exp-le-monde-a-change-640.webp 640w, /assets/accueil/exp-le-monde-a-change-1100.webp 1100w, /assets/accueil/exp-le-monde-a-change-1672.webp 1672w" sizes="(max-width: 900px) 100vw, min(100vw, 1100px)" width="1672" height="941" alt="" decoding="async" fetchpriority="high"></picture></div>
-  <div class="large xp__tete">
-    <div>
-      <p><a class="retour-lien" href="/the-dark-lab/">← Toutes les expériences</a></p>
-      <p class="surtitre">Conférence immersive de prise de conscience.</p>
-      <h1>Le monde a changé</h1>
-      <p class="xp__accroche">Nous nous demandons ce que l'IA va changer dans notre travail. Mais nous demandons-nous suffisamment ce qu'elle va changer en nous ?</p>
-    </div>
+<article class="xp xp2" style="--teinte:#1e150b">
+<div class="xp2__grille">
+  <figure class="xp2__image" style="view-transition-name:xp-le-monde-a-change"><picture><source type="image/avif" srcset="/assets/accueil/exp-le-monde-a-change-640.avif 640w, /assets/accueil/exp-le-monde-a-change-1100.avif 1100w, /assets/accueil/exp-le-monde-a-change-1672.avif 1672w" sizes="(max-width: 900px) 100vw, 52vw"><img src="/assets/accueil/exp-le-monde-a-change-1672.webp" srcset="/assets/accueil/exp-le-monde-a-change-640.webp 640w, /assets/accueil/exp-le-monde-a-change-1100.webp 1100w, /assets/accueil/exp-le-monde-a-change-1672.webp 1672w" sizes="(max-width: 900px) 100vw, 52vw" width="1672" height="941" alt="" decoding="async" fetchpriority="high"></picture></figure>
+  <div class="xp2__contenu">
+    <p><a class="retour-lien" href="/the-dark-lab/">← Toutes les expériences</a></p>
+    <p class="surtitre">Conférence immersive de prise de conscience.</p>
+    <h1>Le monde a changé</h1>
+    <p class="xp__accroche">Nous nous demandons ce que l'IA va changer dans notre travail. Mais nous demandons-nous suffisamment ce qu'elle va changer en nous ?</p>
     <dl class="xp__essentiel">
       <div><dt>Durée</dt><dd>2 heures.</dd></div>
       <div><dt>Modalités</dt><dd>présentiel ou distanciel.</dd></div>
       <div><dt>Participants</dt><dd>petits ou grands groupes.</dd></div>
     </dl>
-  </div>
-</header>
-<div class="large xp__corps">
   <section class="rangee" aria-labelledby="r1"><h2 id="r1">Présentation</h2><div><p>L'intelligence artificielle ne transforme pas seulement nos outils. Elle bouleverse nos métiers, nos compétences, nos comportements et notre rapport au travail.</p>
 <p>À travers des chiffres marquants, des situations concrètes et des questionnements parfois dérangeants, cette conférence invite les participants à prendre conscience des transformations en cours et de leurs conséquences humaines et professionnelles.</p>
 <p>Il ne s'agit pas d'une conférence technique sur l'intelligence artificielle, mais d'une réflexion accessible à tous sur l'évolution du monde du travail.</p></div></section>
@@ -66,9 +62,10 @@
   <section class="rangee" aria-labelledby="r6"><h2 id="r6">Ce que les participants vont vivre</h2><div><p>Une conférence interactive associant apports, chiffres clés, situations concrètes, questionnements et prises de recul.</p></div></section>
   <section class="rangee" aria-labelledby="r7"><h2 id="r7">Prérequis</h2><div><p>aucun prérequis technique.</p></div></section>
   <section class="rangee" aria-labelledby="r8"><h2 id="r8">Complémentarité</h2><div><p>Destination 2040 permet de prolonger cette prise de conscience par une réflexion prospective plus approfondie.</p></div></section>
-  <div class="xp__fin">
+    <div class="xp__fin">
     <p class="signature">Comprendre. Questionner. Anticiper.</p>
     <p><a class="bouton" href="/contact/?sujet=Organiser%20l'exp%C3%A9rience%20Le%20monde%20a%20chang%C3%A9">Organiser cette expérience <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+  </div>
   </div>
 </div>
 </article>

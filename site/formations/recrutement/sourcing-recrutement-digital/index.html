@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/systeme.css">
 <link rel="stylesheet" href="/css/univers.css">
 <script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
-  if(location.pathname==="/the-dark-lab/"&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
+  if(location.pathname==="/the-dark-lab/"&&document.referrer.indexOf("/the-dark-lab/")<0&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Sourcing & recrutement digital","description":"Attendre les candidatures ne suffit plus toujours. Les recruteurs doivent diversifier leurs méthodes de recherche, identifier de nouveaux viviers et développer des stratégies d'approche adaptées aux attentes des talents. Cette formation permet de maîtriser les méthodes et outils du recrutement digital pour gagner en pertinence et en efficacité.","url":"https://www.sjconseil.fr/formations/recrutement/sourcing-recrutement-digital/","provider":{"@type":"Organization","name":"SJ Conseil","sameAs":"https://www.sjconseil.fr/"}}</script>
 </head>
 <body class="theme-ivoire">

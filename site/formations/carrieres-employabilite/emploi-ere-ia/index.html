@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/systeme.css">
 <link rel="stylesheet" href="/css/univers.css">
 <script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
-  if(location.pathname==="/the-dark-lab/"&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
+  if(location.pathname==="/the-dark-lab/"&&document.referrer.indexOf("/the-dark-lab/")<0&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Intelligence artificielle & recherche d'emploi","description":"L'intelligence artificielle offre de nouvelles possibilités pour rechercher un emploi, analyser les opportunités, préparer ses candidatures et organiser ses démarches. Encore faut-il savoir l'utiliser efficacement, sans produire des candidatures standardisées ni perdre son authenticité. Cette formation permet d'intégrer l'IA comme un véritable outil d'accompagnement de sa recherche d'emploi.","url":"https://www.sjconseil.fr/formations/carrieres-employabilite/emploi-ere-ia/","provider":{"@type":"Organization","name":"SJ Conseil","sameAs":"https://www.sjconseil.fr/"}}</script>
 </head>
 <body class="theme-ivoire">

@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/css/univers.css">
 <link rel="stylesheet" href="/css/darklab.css">
 <script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
-  if(location.pathname==="/the-dark-lab/"&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
+  if(location.pathname==="/the-dark-lab/"&&document.referrer.indexOf("/the-dark-lab/")<0&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
 </head>
 <body class="theme-noir">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -49,7 +49,7 @@
   <h2 id="t-six" class="sr-only">Les six expériences</h2>
   <ul class="lg-grille">
     <li class="lg lg--1"><a class="lg__lien" href="/the-dark-lab/le-monde-a-change/">
-      <span class="lg__image"><picture><source type="image/avif" srcset="/assets/accueil/exp-le-monde-a-change-640.avif 640w, /assets/accueil/exp-le-monde-a-change-1100.avif 1100w, /assets/accueil/exp-le-monde-a-change-1672.avif 1672w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-le-monde-a-change-1672.webp" srcset="/assets/accueil/exp-le-monde-a-change-640.webp 640w, /assets/accueil/exp-le-monde-a-change-1100.webp 1100w, /assets/accueil/exp-le-monde-a-change-1672.webp 1672w" sizes="(max-width: 900px) 92vw, 52vw" width="1672" height="941" alt="" decoding="async" loading="lazy"></picture></span>
+      <span class="lg__image" style="view-transition-name:xp-le-monde-a-change"><picture><source type="image/avif" srcset="/assets/accueil/exp-le-monde-a-change-640.avif 640w, /assets/accueil/exp-le-monde-a-change-1100.avif 1100w, /assets/accueil/exp-le-monde-a-change-1672.avif 1672w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-le-monde-a-change-1672.webp" srcset="/assets/accueil/exp-le-monde-a-change-640.webp 640w, /assets/accueil/exp-le-monde-a-change-1100.webp 1100w, /assets/accueil/exp-le-monde-a-change-1672.webp 1672w" sizes="(max-width: 900px) 92vw, 52vw" width="1672" height="941" alt="" decoding="async" loading="lazy"></picture></span>
       <span class="lg__legende">
         <span class="lg__titre">Le monde a changé</span>
         <span class="lg__promesse">Prendre conscience des transformations du travail.</span>
@@ -57,7 +57,7 @@
       </span>
     </a></li>
     <li class="lg lg--2"><a class="lg__lien" href="/the-dark-lab/destination-2040/">
-      <span class="lg__image"><picture><source type="image/avif" srcset="/assets/accueil/exp-destination-2040-640.avif 640w, /assets/accueil/exp-destination-2040-1100.avif 1100w, /assets/accueil/exp-destination-2040-1672.avif 1672w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-destination-2040-1672.webp" srcset="/assets/accueil/exp-destination-2040-640.webp 640w, /assets/accueil/exp-destination-2040-1100.webp 1100w, /assets/accueil/exp-destination-2040-1672.webp 1672w" sizes="(max-width: 900px) 92vw, 52vw" width="1672" height="941" alt="" decoding="async" loading="lazy"></picture></span>
+      <span class="lg__image" style="view-transition-name:xp-destination-2040"><picture><source type="image/avif" srcset="/assets/accueil/exp-destination-2040-640.avif 640w, /assets/accueil/exp-destination-2040-1100.avif 1100w, /assets/accueil/exp-destination-2040-1672.avif 1672w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-destination-2040-1672.webp" srcset="/assets/accueil/exp-destination-2040-640.webp 640w, /assets/accueil/exp-destination-2040-1100.webp 1100w, /assets/accueil/exp-destination-2040-1672.webp 1672w" sizes="(max-width: 900px) 92vw, 52vw" width="1672" height="941" alt="" decoding="async" loading="lazy"></picture></span>
       <span class="lg__legende">
         <span class="lg__titre">Destination 2040</span>
         <span class="lg__promesse">Se projeter dans le monde professionnel de demain.</span>
@@ -65,7 +65,7 @@
       </span>
     </a></li>
     <li class="lg lg--3"><a class="lg__lien" href="/the-dark-lab/alliance-des-intelligences/">
-      <span class="lg__image"><picture><source type="image/avif" srcset="/assets/accueil/exp-alliance-des-intelligences-640.avif 640w, /assets/accueil/exp-alliance-des-intelligences-1100.avif 1100w, /assets/accueil/exp-alliance-des-intelligences-1672.avif 1672w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-alliance-des-intelligences-1672.webp" srcset="/assets/accueil/exp-alliance-des-intelligences-640.webp 640w, /assets/accueil/exp-alliance-des-intelligences-1100.webp 1100w, /assets/accueil/exp-alliance-des-intelligences-1672.webp 1672w" sizes="(max-width: 900px) 92vw, 52vw" width="1672" height="941" alt="" decoding="async" loading="lazy"></picture></span>
+      <span class="lg__image" style="view-transition-name:xp-alliance-des-intelligences"><picture><source type="image/avif" srcset="/assets/accueil/exp-alliance-des-intelligences-640.avif 640w, /assets/accueil/exp-alliance-des-intelligences-1100.avif 1100w, /assets/accueil/exp-alliance-des-intelligences-1672.avif 1672w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-alliance-des-intelligences-1672.webp" srcset="/assets/accueil/exp-alliance-des-intelligences-640.webp 640w, /assets/accueil/exp-alliance-des-intelligences-1100.webp 1100w, /assets/accueil/exp-alliance-des-intelligences-1672.webp 1672w" sizes="(max-width: 900px) 92vw, 52vw" width="1672" height="941" alt="" decoding="async" loading="lazy"></picture></span>
       <span class="lg__legende">
         <span class="lg__titre">L'Alliance des intelligences</span>
         <span class="lg__promesse">Repenser son métier et arbitrer les usages de l'IA.</span>
@@ -73,7 +73,7 @@
       </span>
     </a></li>
     <li class="lg lg--4"><a class="lg__lien" href="/the-dark-lab/zone-rouge/">
-      <span class="lg__image"><picture><source type="image/avif" srcset="/assets/accueil/exp-zone-rouge-640.avif 640w, /assets/accueil/exp-zone-rouge-1100.avif 1100w, /assets/accueil/exp-zone-rouge-1671.avif 1671w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-zone-rouge-1671.webp" srcset="/assets/accueil/exp-zone-rouge-640.webp 640w, /assets/accueil/exp-zone-rouge-1100.webp 1100w, /assets/accueil/exp-zone-rouge-1671.webp 1671w" sizes="(max-width: 900px) 92vw, 52vw" width="1671" height="941" alt="" decoding="async" loading="lazy"></picture></span>
+      <span class="lg__image" style="view-transition-name:xp-zone-rouge"><picture><source type="image/avif" srcset="/assets/accueil/exp-zone-rouge-640.avif 640w, /assets/accueil/exp-zone-rouge-1100.avif 1100w, /assets/accueil/exp-zone-rouge-1671.avif 1671w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-zone-rouge-1671.webp" srcset="/assets/accueil/exp-zone-rouge-640.webp 640w, /assets/accueil/exp-zone-rouge-1100.webp 1100w, /assets/accueil/exp-zone-rouge-1671.webp 1671w" sizes="(max-width: 900px) 92vw, 52vw" width="1671" height="941" alt="" decoding="async" loading="lazy"></picture></span>
       <span class="lg__legende">
         <span class="lg__titre">Zone rouge</span>
         <span class="lg__promesse">Questionner ses limites et ses responsabilités.</span>
@@ -81,7 +81,7 @@
       </span>
     </a></li>
     <li class="lg lg--5"><a class="lg__lien" href="/the-dark-lab/code-dark/">
-      <span class="lg__image"><picture><source type="image/avif" srcset="/assets/accueil/exp-code-dark-640.avif 640w, /assets/accueil/exp-code-dark-1100.avif 1100w, /assets/accueil/exp-code-dark-1672.avif 1672w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-code-dark-1672.webp" srcset="/assets/accueil/exp-code-dark-640.webp 640w, /assets/accueil/exp-code-dark-1100.webp 1100w, /assets/accueil/exp-code-dark-1672.webp 1672w" sizes="(max-width: 900px) 92vw, 52vw" width="1672" height="941" alt="" decoding="async" loading="lazy"></picture></span>
+      <span class="lg__image" style="view-transition-name:xp-code-dark"><picture><source type="image/avif" srcset="/assets/accueil/exp-code-dark-640.avif 640w, /assets/accueil/exp-code-dark-1100.avif 1100w, /assets/accueil/exp-code-dark-1672.avif 1672w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-code-dark-1672.webp" srcset="/assets/accueil/exp-code-dark-640.webp 640w, /assets/accueil/exp-code-dark-1100.webp 1100w, /assets/accueil/exp-code-dark-1672.webp 1672w" sizes="(max-width: 900px) 92vw, 52vw" width="1672" height="941" alt="" decoding="async" loading="lazy"></picture></span>
       <span class="lg__legende">
         <span class="lg__titre">Code DARK</span>
         <span class="lg__promesse">Développer une utilisation efficace et optimisée de ChatGPT.</span>
@@ -89,7 +89,7 @@
       </span>
     </a></li>
     <li class="lg lg--6"><a class="lg__lien" href="/the-dark-lab/protocole-404/">
-      <span class="lg__image"><picture><source type="image/avif" srcset="/assets/accueil/exp-protocole-404-640.avif 640w, /assets/accueil/exp-protocole-404-1100.avif 1100w, /assets/accueil/exp-protocole-404-1671.avif 1671w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-protocole-404-1671.webp" srcset="/assets/accueil/exp-protocole-404-640.webp 640w, /assets/accueil/exp-protocole-404-1100.webp 1100w, /assets/accueil/exp-protocole-404-1671.webp 1671w" sizes="(max-width: 900px) 92vw, 52vw" width="1671" height="941" alt="" decoding="async" loading="lazy"></picture></span>
+      <span class="lg__image" style="view-transition-name:xp-protocole-404"><picture><source type="image/avif" srcset="/assets/accueil/exp-protocole-404-640.avif 640w, /assets/accueil/exp-protocole-404-1100.avif 1100w, /assets/accueil/exp-protocole-404-1671.avif 1671w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-protocole-404-1671.webp" srcset="/assets/accueil/exp-protocole-404-640.webp 640w, /assets/accueil/exp-protocole-404-1100.webp 1100w, /assets/accueil/exp-protocole-404-1671.webp 1671w" sizes="(max-width: 900px) 92vw, 52vw" width="1671" height="941" alt="" decoding="async" loading="lazy"></picture></span>
       <span class="lg__legende">
         <span class="lg__titre">Protocole 404</span>
         <span class="lg__promesse">Transformer une idée en prototype avec Claude.</span>

@@ -14,8 +14,9 @@
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/systeme.css">
 <link rel="stylesheet" href="/css/univers.css">
+<link rel="stylesheet" href="/css/darklab.css">
 <script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
-  if(location.pathname==="/the-dark-lab/"&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
+  if(location.pathname==="/the-dark-lab/"&&document.referrer.indexOf("/the-dark-lab/")<0&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Zone rouge","description":"Questionner ses limites et ses responsabilités.","url":"https://www.sjconseil.fr/the-dark-lab/zone-rouge/","provider":{"@type":"Organization","name":"SJ Conseil","sameAs":"https://www.sjconseil.fr/"}}</script>
 </head>
 <body class="theme-noir">
@@ -38,24 +39,19 @@
   </div>
 </header>
 <main id="contenu" class="contenu">
-<article class="xp" style="--teinte:#240702">
-<header class="xp__ecran">
-  <div class="xp__image"><picture><source type="image/avif" srcset="/assets/accueil/exp-zone-rouge-640.avif 640w, /assets/accueil/exp-zone-rouge-1100.avif 1100w, /assets/accueil/exp-zone-rouge-1671.avif 1671w" sizes="(max-width: 900px) 100vw, min(100vw, 1100px)"><img src="/assets/accueil/exp-zone-rouge-1671.webp" srcset="/assets/accueil/exp-zone-rouge-640.webp 640w, /assets/accueil/exp-zone-rouge-1100.webp 1100w, /assets/accueil/exp-zone-rouge-1671.webp 1671w" sizes="(max-width: 900px) 100vw, min(100vw, 1100px)" width="1671" height="941" alt="" decoding="async" fetchpriority="high"></picture></div>
-  <div class="large xp__tete">
-    <div>
-      <p><a class="retour-lien" href="/the-dark-lab/">← Toutes les expériences</a></p>
-      <p class="surtitre">Jeu de décision immersif consacré aux limites et à la responsabilité dans les usages de l'IA.</p>
-      <h1>Zone rouge</h1>
-      <p class="xp__accroche">Jusqu'où êtes-vous prêt à aller ?</p>
-    </div>
+<article class="xp xp2" style="--teinte:#240702">
+<div class="xp2__grille">
+  <figure class="xp2__image" style="view-transition-name:xp-zone-rouge"><picture><source type="image/avif" srcset="/assets/accueil/exp-zone-rouge-640.avif 640w, /assets/accueil/exp-zone-rouge-1100.avif 1100w, /assets/accueil/exp-zone-rouge-1671.avif 1671w" sizes="(max-width: 900px) 100vw, 52vw"><img src="/assets/accueil/exp-zone-rouge-1671.webp" srcset="/assets/accueil/exp-zone-rouge-640.webp 640w, /assets/accueil/exp-zone-rouge-1100.webp 1100w, /assets/accueil/exp-zone-rouge-1671.webp 1671w" sizes="(max-width: 900px) 100vw, 52vw" width="1671" height="941" alt="" decoding="async" fetchpriority="high"></picture></figure>
+  <div class="xp2__contenu">
+    <p><a class="retour-lien" href="/the-dark-lab/">← Toutes les expériences</a></p>
+    <p class="surtitre">Jeu de décision immersif consacré aux limites et à la responsabilité dans les usages de l'IA.</p>
+    <h1>Zone rouge</h1>
+    <p class="xp__accroche">Jusqu'où êtes-vous prêt à aller ?</p>
     <dl class="xp__essentiel">
       <div><dt>Durée</dt><dd>3 heures.</dd></div>
       <div><dt>Modalités</dt><dd>présentiel exclusivement.</dd></div>
       <div><dt>Participants</dt><dd>de 5 à 15.</dd></div>
     </dl>
-  </div>
-</header>
-<div class="large xp__corps">
   <section class="rangee" aria-labelledby="r1"><h2 id="r1">Présentation</h2><div><p>Gagner du temps. Réduire les coûts. Améliorer la performance.</p>
 <p>Mais à quel prix ?</p>
 <p>Plongés dans des situations professionnelles sous tension, les participants confrontent leurs intérêts, leurs valeurs et leurs responsabilités face à des dilemmes liés à l'utilisation de l'intelligence artificielle.</p>
@@ -68,9 +64,10 @@
   <section class="rangee" aria-labelledby="r4"><h2 id="r4">Bénéfices pour l'organisation</h2><div><p>Sensibiliser les équipes aux risques, faire émerger des lignes rouges communes et ouvrir un dialogue sur les usages responsables de l'intelligence artificielle.</p></div></section>
   <section class="rangee" aria-labelledby="r5"><h2 id="r5">Objectifs pédagogiques</h2><div><ul class="puces-fines"><li>Identifier les risques associés aux usages de l'IA.</li><li>Questionner ses propres limites et comportements.</li><li>Arbitrer entre performance, éthique et responsabilité.</li><li>Développer son esprit critique face aux situations sous tension.</li><li>Favoriser l'émergence de pratiques responsables.</li></ul></div></section>
   <section class="rangee" aria-labelledby="r6"><h2 id="r6">Ce que les participants vont vivre</h2><div><p>Des dilemmes professionnels, des jeux de rôles, des prises de décision, des votes interactifs, des débats et un débriefing collectif. Des apports sur les enjeux éthiques et réglementaires complètent l'expérience.</p></div></section>
-  <div class="xp__fin">
+    <div class="xp__fin">
     <p class="signature">Choisir. Décider. Assumer.</p>
     <p><a class="bouton" href="/contact/?sujet=Organiser%20l'exp%C3%A9rience%20Zone%20rouge">Organiser cette expérience <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+  </div>
   </div>
 </div>
 </article>

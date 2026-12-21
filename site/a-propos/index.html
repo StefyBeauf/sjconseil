@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/systeme.css">
 <link rel="stylesheet" href="/css/editorial.css">
 <script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
-  if(location.pathname==="/the-dark-lab/"&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
+  if(location.pathname==="/the-dark-lab/"&&document.referrer.indexOf("/the-dark-lab/")<0&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SJ Conseil","url":"https://www.sjconseil.fr/","email":"stephanie@sjconseil.fr","foundingDate":"2019","founder":{"@type":"Person","name":"Stéphanie Beaufumé"},"sameAs":["https://www.linkedin.com/in/stephaniebeaufume/"]}</script>
 </head>
 <body class="theme-ivoire">

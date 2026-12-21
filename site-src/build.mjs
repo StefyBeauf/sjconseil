@@ -110,7 +110,7 @@ function page({ chemin, titre, description, theme, courant, corps, fichier, styl
   const canon = `${site.domaine}${chemin}`;
   // L'arrivée depuis l'accueil est signalée avant le premier rendu, pour prolonger la transition.
   const arrivee = `document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
-  if(location.pathname==="/the-dark-lab/"&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");`;
+  if(location.pathname==="/the-dark-lab/"&&document.referrer.indexOf("/the-dark-lab/")<0&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");`;
   const html = `<!doctype html>
 <html lang="fr">
 <head>
@@ -299,7 +299,7 @@ function theDarkLab() {
   const oeuvre = (slug, n) => {
     const e = exp(slug), img = images.experiences[slug];
     return `    <li class="lg lg--${n + 1}"><a class="lg__lien" href="/the-dark-lab/${slug}/">
-      <span class="lg__image">${visuel(`exp-${slug}`, img, "", "(max-width: 900px) 92vw, 52vw")}</span>
+      <span class="lg__image" style="view-transition-name:xp-${slug}">${visuel(`exp-${slug}`, img, "", "(max-width: 900px) 92vw, 52vw")}</span>
       <span class="lg__legende">
         <span class="lg__titre">${typo(e.titre)}</span>
         <span class="lg__promesse">${typo(e.promesse)}</span>
@@ -379,22 +379,17 @@ function experience(e) {
   const approches = [["Approche intra-entreprise", e.intra], ["Approche inter-entreprises", e.inter]].filter(([, v]) => v);
   let n = 0;
   const rang = (titre, contenu) => { const id = `r${++n}`; return `  <section class="rangee" aria-labelledby="${id}"><h2 id="${id}">${typo(titre)}</h2><div>${contenu}</div></section>`; };
-  const corps = `<article class="xp" style="--teinte:${img.teinte}">
-<header class="xp__ecran">
-  <div class="xp__image">${visuel(`exp-${e.slug}`, img, "", "(max-width: 900px) 100vw, min(100vw, 1100px)", { prioritaire: true })}</div>
-  <div class="large xp__tete">
-    <div>
-      <p><a class="retour-lien" href="/the-dark-lab/">← Toutes les expériences</a></p>
-      <p class="surtitre">${typo(e.positionnement)}</p>
-      <h1>${typo(e.titre)}</h1>
-      <p class="xp__accroche">${typo(e.accroche)}</p>
-    </div>
+  const corps = `<article class="xp xp2" style="--teinte:${img.teinte}">
+<div class="xp2__grille">
+  <figure class="xp2__image" style="view-transition-name:xp-${e.slug}">${visuel(`exp-${e.slug}`, img, "", "(max-width: 900px) 100vw, 52vw", { prioritaire: true })}</figure>
+  <div class="xp2__contenu">
+    <p><a class="retour-lien" href="/the-dark-lab/">← Toutes les expériences</a></p>
+    <p class="surtitre">${typo(e.positionnement)}</p>
+    <h1>${typo(e.titre)}</h1>
+    <p class="xp__accroche">${typo(e.accroche)}</p>
     <dl class="xp__essentiel">
 ${essentiel.map(([k, v]) => `      <div><dt>${k}</dt><dd>${typo(v)}</dd></div>`).join("\n")}
     </dl>
-  </div>
-</header>
-<div class="large xp__corps">
 ${[
   rang("Présentation", prose(e.presentation)),
   rang("Public concerné", `<p>${typo(info(e, "Public"))}</p>`),
@@ -405,15 +400,16 @@ ${[
   prerequis ? rang("Prérequis", `<p>${typo(prerequis)}</p>`) : "",
   e.complementarite ? rang("Complémentarité", `<p>${typo(e.complementarite)}</p>`) : "",
 ].filter(Boolean).join("\n")}
-  <div class="xp__fin">
+    <div class="xp__fin">
     <p class="signature">${typo(e.signature)}</p>
     <p>${bouton("Organiser cette expérience", contact(`Organiser l'expérience ${e.titre}`))}</p>
 ${e.programmePdf ? `    <p>${lien("Télécharger le programme", e.programmePdf)}</p>\n` : ""}  </div>
+  </div>
 </div>
 </article>`;
   page({
     chemin, titre: `${e.titre} | The Dark Lab, SJ Conseil`, description: `${e.titre} : ${e.positionnement} ${e.promesse}`,
-    theme: "noir", courant: "lab", corps, styles: ["/css/univers.css"],
+    theme: "noir", courant: "lab", corps, styles: ["/css/univers.css", "/css/darklab.css"],
     donnees: cours(e.titre, e.promesse, chemin),
     prioritaire: `href="/assets/accueil/exp-${e.slug}-1100.webp" imagesrcset="${jeu(`exp-${e.slug}`, img, "avif")}" imagesizes="(max-width: 900px) 100vw, min(100vw, 1100px)" type="image/avif"`,
   });
