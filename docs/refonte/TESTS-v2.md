@@ -80,3 +80,15 @@ Halo sombre adouci (21/12/2026) : filtre du halo passé de « brightness 0,36 / 
 
 ## Texte À propos fourni par Stéphanie
 - Page À propos réécrite avec le texte transmis (Derrière SJ Conseil, Un parcours une conviction, Trois questions pour me connaître, Au-delà du métier, Et si nous faisions connaissance). Pas de photo de carnet (fichier non fourni). Aucun débordement à 375, 768 et 1440 px.
+
+## Espace d'exploration interactif (page Recrutement, carrières & formation)
+
+Moteur : `site/js/cartographie.js` (sans librairie, SVG + Web Animations), données lues dans le catalogue embarqué (`#catalogue`).
+
+Recette automatisée (Chrome, scripts `tests-playwright/explore-full.mjs` et `explore-nav.mjs`) : 292 vérifications OK sur 1440, 768 (tactile), 375 (tactile) et 1280 avec animations réduites.
+- Les 19 familles (6/9/4) sont explorées : nombre de familles, de branches et d'axes conforme aux données ; aucun chevauchement de textes ni débordement horizontal à chaque état.
+- Fiche ouverte (titre, objectifs, axes présents, aucun prix ni durée) pour toutes les familles testées au bureau ; retour fiche → famille → carte → trois univers.
+- Survol : une seule rotation, sans oscillation, curseur immobile 4 s. Clic = confirmation. Tactile : un geste amène l'arche au centre, un second entre.
+- Historique : adresses /formations/, /formations/<univers>/, ?famille=, /formations/<univers>/<famille>/ ; Précédent/Suivant cohérents ; Échap remonte d'un niveau ; changement d'univers sans rechargement.
+- Clavier : flèches, Tab, Entrée. Console sans erreur.
+Non testé : appareil tactile réel.

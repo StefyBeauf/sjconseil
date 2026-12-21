@@ -422,44 +422,20 @@ const conclusionRh = (sujet) => `<section class="rh-fin" aria-labelledby="t-fin"
 const ARCHES = [{ photo: "arche-recrutement" }, { photo: "arche-carrieres" }, { photo: "arche-formation" }];
 const PUBLICS = { entreprises: /manager|RH|recrut|salari|dirigeant|entreprise|professionnels|responsables/i, etablissements: /étudiant|apprenant|formateur|enseignant|établissement|pédagog|alternan|jeunes/i };
 
-// Carte mentale d'un univers : un noyau, une branche par famille, une fiche éditoriale qui s'ouvre au clic.
-function carteMentale(u) {
-  const moitie = Math.ceil(u.familles.length / 2);
-  const noeud = (f) => { const cible = `${u.slug}-${f.slug}`; const pub = Object.keys(PUBLICS).filter((k) => PUBLICS[k].test(f.publics)).join(" "); return `        <li class="cm__noeud" data-publics="${pub}"><button type="button" class="cm__bouton" aria-expanded="false" aria-controls="fiche-${cible}"><span class="cm__titre">${typo(f.titre)}</span><span class="cm__point" aria-hidden="true"></span></button></li>`; };
-  const fiches = u.familles.map((f) => { const cible = `${u.slug}-${f.slug}`; return `    <article class="cm__fiche" id="fiche-${cible}" aria-labelledby="ft-${cible}" hidden>
-      <p class="cm__surtitre">${typo(u.nom)}</p>
-      <h3 id="ft-${cible}">${typo(f.titre)}</h3>
-      <div class="cm__corps">
-        <div class="cm__texte">${f.presentation.map((t) => `<p>${typo(t)}</p>`).join("")}<p>${lien("Consulter le programme", `/formations/${u.slug}/${f.slug}/`)}</p></div>
-        <div class="cm__listes">
-          <h4>Public</h4><p>${typo(f.publics)}</p>
-          <h4>Objectifs</h4><ul>${f.objectifs.map((o) => `<li>${typo(o)}</li>`).join("")}</ul>
-          <h4>Axes</h4><ul>${f.axes.map((o) => `<li>${typo(o)}</li>`).join("")}</ul>
-        </div>
-      </div>
-    </article>`; }).join("\n");
-  return `    <div class="cm" data-univers="${u.slug}">
-      <ol class="cm__col cm__col--g" aria-label="${esc(u.nom)}, première série">
-${u.familles.slice(0, moitie).map(noeud).join("\n")}
-      </ol>
-      <button type="button" class="cm__noyau" aria-expanded="false" aria-controls="fiche-${u.slug}-presentation"><span>${typo(u.nom)}</span></button>
-      <ol class="cm__col cm__col--d" aria-label="${esc(u.nom)}, seconde série">
-${u.familles.slice(moitie).map(noeud).join("\n")}
-      </ol>
-      <svg class="cm__traits" aria-hidden="true" focusable="false"></svg>
-    </div>
-    <div class="cm__fiches" aria-live="polite">
-    <article class="cm__fiche" id="fiche-${u.slug}-presentation" aria-labelledby="ft-${u.slug}-presentation" hidden>
-      <p class="cm__surtitre">${typo(u.nom)}</p>
-      <h3 id="ft-${u.slug}-presentation">${typo(u.accroche)}</h3>
-      <div class="cm__corps"><div class="cm__texte">${u.textes.map((t) => `<p>${typo(t)}</p>`).join("")}</div></div>
-    </article>
-${fiches}
-    </div>`;
-}
-
+// Cartographie interactive : les arches, la carte et la fiche sont construites par js/cartographie.js à partir du catalogue embarqué.
 function cartographie(choisi, chemin) {
   const pg = rh.page;
+  const vue = chemin === "/formations/" ? "choix" : "carte";
+  const catalogue = {
+    univers: rh.univers.map((u) => ({
+      slug: u.slug, nom: u.nom, accroche: u.accroche, textes: u.textes,
+      familles: u.familles.map((f) => ({
+        slug: f.slug, numero: f.numero, titre: f.titre, presentation: f.presentation, publicsTexte: f.publics,
+        publics: Object.keys(PUBLICS).filter((k) => PUBLICS[k].test(f.publics)), objectifs: f.objectifs, axes: f.axes,
+      })),
+    })),
+    noteAxes: rh.noteAxes, mention: rh.mentionCommune, bouton: rh.conclusion.bouton,
+  };
   const corps = `<section class="rh-tete">
   <div class="large">
     <h1>${typo(pg.titre)}</h1>
@@ -467,14 +443,30 @@ function cartographie(choisi, chemin) {
   </div>
 </section>
 
-<section class="carto" id="cartographie" aria-labelledby="t-carto">
+<section class="explore" id="cartographie" aria-labelledby="t-carto" data-vue="${vue}" data-u="${choisi}">
   <h2 id="t-carto" class="sr-only">Cartographie des formations</h2>
-  <div class="volets large" role="tablist" aria-label="Les trois univers">
-${rh.univers.map((u, i) => `    <a class="volet" role="tab" id="onglet-${u.slug}" href="/formations/${u.slug}/#cartographie" aria-controls="panneau-${u.slug}" aria-selected="${i === choisi}"${i === choisi ? "" : ' tabindex="-1"'} data-rang="${i}" data-pos="${(i - choisi + 3) % 3}"><span class="volet__photo">${visuel(ARCHES[i].photo, images.photos[ARCHES[i].photo], "", "(max-width: 700px) 90px, 30vw")}</span><span class="volet__nom">${typo(u.nom)}</span></a>`).join("\n")}
+  <nav class="explore__barre" aria-label="Position dans la cartographie" hidden>
+    <ol class="fil"></ol>
+    <div class="explore__outils"><div class="commut" role="group" aria-label="Changer d'univers"></div><button type="button" class="explore__retour"></button></div>
+  </nav>
+  <div class="explore__scene">
+    <div class="arches" role="group" aria-label="Les trois univers">
+${rh.univers.map((u, i) => `      <a class="volet" id="onglet-${u.slug}" href="/formations/${u.slug}/" data-rang="${i}"><span class="volet__photo">${visuel(ARCHES[i].photo, images.photos[ARCHES[i].photo], "", "(max-width: 900px) 60vw, 34vw")}</span><span class="volet__nom">${typo(u.nom)}</span></a>`).join("\n")}
+    </div>
+    <svg class="carte__traits" aria-hidden="true" focusable="false"></svg>
+    <div class="carte__noeuds"><button type="button" class="noyau" tabindex="-1" aria-hidden="true"></button></div>
   </div>
-${rh.univers.map((u, i) => `  <div class="panneau large" role="tabpanel" id="panneau-${u.slug}" aria-labelledby="onglet-${u.slug}"${i === choisi ? "" : " hidden"}>
-${carteMentale(u)}
-  </div>`).join("\n")}
+  <div class="explore__legende">
+    <p class="explore__accroche" aria-live="polite"></p>
+    <p class="explore__geste"><span class="geste--souris">Survolez un univers pour le faire pivoter, cliquez pour y entrer.</span><span class="geste--tactile">Glissez ou touchez un univers, touchez-le de nouveau pour y entrer.</span></p>
+  </div>
+  <div class="explore__texte">
+${rh.univers.map((u, i) => `    <div data-u="${i}" hidden>${u.textes.map((t) => `<p>${typo(t)}</p>`).join("")}</div>`).join("\n")}
+  </div>
+  <div class="dossier" hidden></div>
+  <p class="sr-only explore__annonce" role="status" aria-live="polite"></p>
+  <noscript><div class="explore__sans-js">${rh.univers.map((u) => `<h3>${typo(u.nom)}</h3><ul>${u.familles.map((f) => `<li>${lien(f.titre, `/formations/${u.slug}/${f.slug}/`)}</li>`).join("")}</ul>`).join("")}</div></noscript>
+  <script type="application/json" id="catalogue">${JSON.stringify(catalogue).replace(/</g, "\\u003c")}</script>
 </section>
 
 <section class="large rh-publics" aria-label="Votre situation">
