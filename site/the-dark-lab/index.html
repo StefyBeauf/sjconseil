@@ -10,10 +10,10 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="preload" href="/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fond-lab.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/systeme.css">
 <link rel="stylesheet" href="/css/univers.css">
+<link rel="stylesheet" href="/css/darklab.css">
 <script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
   if(location.pathname==="/the-dark-lab/"&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
 </head>
@@ -41,126 +41,123 @@
   <div class="large">
     <h1 id="t-lab">The Dark Lab</h1>
     <p class="lab-seuil__question">Et si votre prochain défi n'était pas technologique, mais humain ?</p>
-    <p><a class="lien" href="https://thedarklab.vercel.app/" target="_blank" rel="noopener" aria-label="Entrer dans The Dark Lab (nouvel onglet)"><span>Entrer dans The Dark Lab</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+    <p class="lab-seuil__intro">Six expériences immersives pour comprendre les transformations du travail, questionner nos pratiques et explorer de nouvelles façons de collaborer avec l'intelligence artificielle.</p>
   </div>
 </section>
 
-<section class="lab-bloc lab-intro" aria-label="Présentation">
-  <div class="large lab-intro__grille">
-    <div><p>L'intelligence artificielle transforme nos métiers, nos compétences et notre rapport au travail.</p>
-<p>The Dark Lab accompagne les entreprises et les établissements d'enseignement supérieur dans cette transformation à travers six expériences pédagogiques immersives.</p>
-<p>Conférences interactives, ateliers, jeux de décision et laboratoires d'expérimentation : des formats conçus pour comprendre les mutations du travail, développer de nouveaux usages et renforcer le discernement humain.</p></div>
-    <p class="lab-intro__final">Six expériences. Six façons de préparer demain.</p>
-  </div>
+<section class="lg-galerie" aria-labelledby="t-six">
+  <h2 id="t-six" class="sr-only">Les six expériences</h2>
+  <ul class="lg-grille">
+    <li class="lg lg--1"><a class="lg__lien" href="/the-dark-lab/le-monde-a-change/">
+      <span class="lg__image"><picture><source type="image/avif" srcset="/assets/accueil/exp-le-monde-a-change-640.avif 640w, /assets/accueil/exp-le-monde-a-change-1100.avif 1100w, /assets/accueil/exp-le-monde-a-change-1672.avif 1672w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-le-monde-a-change-1672.webp" srcset="/assets/accueil/exp-le-monde-a-change-640.webp 640w, /assets/accueil/exp-le-monde-a-change-1100.webp 1100w, /assets/accueil/exp-le-monde-a-change-1672.webp 1672w" sizes="(max-width: 900px) 92vw, 52vw" width="1672" height="941" alt="" decoding="async" loading="lazy"></picture></span>
+      <span class="lg__legende">
+        <span class="lg__titre">Le monde a changé</span>
+        <span class="lg__promesse">Prendre conscience des transformations du travail.</span>
+        <span class="lg__reperes">2 h · Présentiel et distanciel · Petits et grands groupes</span>
+      </span>
+    </a></li>
+    <li class="lg lg--2"><a class="lg__lien" href="/the-dark-lab/destination-2040/">
+      <span class="lg__image"><picture><source type="image/avif" srcset="/assets/accueil/exp-destination-2040-640.avif 640w, /assets/accueil/exp-destination-2040-1100.avif 1100w, /assets/accueil/exp-destination-2040-1672.avif 1672w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-destination-2040-1672.webp" srcset="/assets/accueil/exp-destination-2040-640.webp 640w, /assets/accueil/exp-destination-2040-1100.webp 1100w, /assets/accueil/exp-destination-2040-1672.webp 1672w" sizes="(max-width: 900px) 92vw, 52vw" width="1672" height="941" alt="" decoding="async" loading="lazy"></picture></span>
+      <span class="lg__legende">
+        <span class="lg__titre">Destination 2040</span>
+        <span class="lg__promesse">Se projeter dans le monde professionnel de demain.</span>
+        <span class="lg__reperes">2 h · Présentiel et distanciel · 15 maximum</span>
+      </span>
+    </a></li>
+    <li class="lg lg--3"><a class="lg__lien" href="/the-dark-lab/alliance-des-intelligences/">
+      <span class="lg__image"><picture><source type="image/avif" srcset="/assets/accueil/exp-alliance-des-intelligences-640.avif 640w, /assets/accueil/exp-alliance-des-intelligences-1100.avif 1100w, /assets/accueil/exp-alliance-des-intelligences-1672.avif 1672w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-alliance-des-intelligences-1672.webp" srcset="/assets/accueil/exp-alliance-des-intelligences-640.webp 640w, /assets/accueil/exp-alliance-des-intelligences-1100.webp 1100w, /assets/accueil/exp-alliance-des-intelligences-1672.webp 1672w" sizes="(max-width: 900px) 92vw, 52vw" width="1672" height="941" alt="" decoding="async" loading="lazy"></picture></span>
+      <span class="lg__legende">
+        <span class="lg__titre">L'Alliance des intelligences</span>
+        <span class="lg__promesse">Repenser son métier et arbitrer les usages de l'IA.</span>
+        <span class="lg__reperes">2 h · Présentiel et distanciel · Individuel à 15</span>
+      </span>
+    </a></li>
+    <li class="lg lg--4"><a class="lg__lien" href="/the-dark-lab/zone-rouge/">
+      <span class="lg__image"><picture><source type="image/avif" srcset="/assets/accueil/exp-zone-rouge-640.avif 640w, /assets/accueil/exp-zone-rouge-1100.avif 1100w, /assets/accueil/exp-zone-rouge-1671.avif 1671w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-zone-rouge-1671.webp" srcset="/assets/accueil/exp-zone-rouge-640.webp 640w, /assets/accueil/exp-zone-rouge-1100.webp 1100w, /assets/accueil/exp-zone-rouge-1671.webp 1671w" sizes="(max-width: 900px) 92vw, 52vw" width="1671" height="941" alt="" decoding="async" loading="lazy"></picture></span>
+      <span class="lg__legende">
+        <span class="lg__titre">Zone rouge</span>
+        <span class="lg__promesse">Questionner ses limites et ses responsabilités.</span>
+        <span class="lg__reperes">3 h · Présentiel uniquement · 5 à 15</span>
+      </span>
+    </a></li>
+    <li class="lg lg--5"><a class="lg__lien" href="/the-dark-lab/code-dark/">
+      <span class="lg__image"><picture><source type="image/avif" srcset="/assets/accueil/exp-code-dark-640.avif 640w, /assets/accueil/exp-code-dark-1100.avif 1100w, /assets/accueil/exp-code-dark-1672.avif 1672w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-code-dark-1672.webp" srcset="/assets/accueil/exp-code-dark-640.webp 640w, /assets/accueil/exp-code-dark-1100.webp 1100w, /assets/accueil/exp-code-dark-1672.webp 1672w" sizes="(max-width: 900px) 92vw, 52vw" width="1672" height="941" alt="" decoding="async" loading="lazy"></picture></span>
+      <span class="lg__legende">
+        <span class="lg__titre">Code DARK</span>
+        <span class="lg__promesse">Développer une utilisation efficace et optimisée de ChatGPT.</span>
+        <span class="lg__reperes">3 h · Présentiel et distanciel · 15 maximum</span>
+      </span>
+    </a></li>
+    <li class="lg lg--6"><a class="lg__lien" href="/the-dark-lab/protocole-404/">
+      <span class="lg__image"><picture><source type="image/avif" srcset="/assets/accueil/exp-protocole-404-640.avif 640w, /assets/accueil/exp-protocole-404-1100.avif 1100w, /assets/accueil/exp-protocole-404-1671.avif 1671w" sizes="(max-width: 900px) 92vw, 52vw"><img src="/assets/accueil/exp-protocole-404-1671.webp" srcset="/assets/accueil/exp-protocole-404-640.webp 640w, /assets/accueil/exp-protocole-404-1100.webp 1100w, /assets/accueil/exp-protocole-404-1671.webp 1671w" sizes="(max-width: 900px) 92vw, 52vw" width="1671" height="941" alt="" decoding="async" loading="lazy"></picture></span>
+      <span class="lg__legende">
+        <span class="lg__titre">Protocole 404</span>
+        <span class="lg__promesse">Transformer une idée en prototype avec Claude.</span>
+        <span class="lg__reperes">4 h · Présentiel et distanciel · 10 maximum</span>
+      </span>
+    </a></li>
+  </ul>
+  <p class="lg-immersif"><a class="lien" href="https://thedarklab.vercel.app/" target="_blank" rel="noopener" aria-describedby="lg-note"><span>Accéder à The Dark Lab</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a><span id="lg-note">Le site immersif, une expérience complémentaire, s'ouvre dans un nouvel onglet.</span></p>
 </section>
 
-<section class="lab-bloc" aria-labelledby="t-six">
-  <div class="large">
-    <h2 id="t-six">Les six expériences</h2>
-    <div class="trois">
-    <div class="trois__entree">
-      <h3><span>01</span> Comprendre &amp; anticiper</h3>
-      <ul>
-      <li><a class="oeuvre" href="/the-dark-lab/le-monde-a-change/">
-        <span class="oeuvre__image" style="--teinte:#1e150b"><picture><source type="image/avif" srcset="/assets/accueil/exp-le-monde-a-change-640.avif 640w, /assets/accueil/exp-le-monde-a-change-1100.avif 1100w, /assets/accueil/exp-le-monde-a-change-1672.avif 1672w" sizes="(max-width: 900px) 92vw, 380px"><img src="/assets/accueil/exp-le-monde-a-change-1672.webp" srcset="/assets/accueil/exp-le-monde-a-change-640.webp 640w, /assets/accueil/exp-le-monde-a-change-1100.webp 1100w, /assets/accueil/exp-le-monde-a-change-1672.webp 1672w" sizes="(max-width: 900px) 92vw, 380px" width="1672" height="941" alt="" decoding="async" loading="lazy"></picture>
-          <span class="oeuvre__reperes">2 heures · Conférence immersive de prise de conscience</span>
-        </span>
-        <span class="oeuvre__titre">Le monde a changé</span>
-        <span class="oeuvre__promesse">Prendre conscience des transformations du travail.</span>
-      </a></li>
-      <li><a class="oeuvre" href="/the-dark-lab/destination-2040/">
-        <span class="oeuvre__image" style="--teinte:#382c25"><picture><source type="image/avif" srcset="/assets/accueil/exp-destination-2040-640.avif 640w, /assets/accueil/exp-destination-2040-1100.avif 1100w, /assets/accueil/exp-destination-2040-1672.avif 1672w" sizes="(max-width: 900px) 92vw, 380px"><img src="/assets/accueil/exp-destination-2040-1672.webp" srcset="/assets/accueil/exp-destination-2040-640.webp 640w, /assets/accueil/exp-destination-2040-1100.webp 1100w, /assets/accueil/exp-destination-2040-1672.webp 1672w" sizes="(max-width: 900px) 92vw, 380px" width="1672" height="941" alt="" decoding="async" loading="lazy"></picture>
-          <span class="oeuvre__reperes">2 heures · Atelier prospectif immersif</span>
-        </span>
-        <span class="oeuvre__titre">Destination 2040</span>
-        <span class="oeuvre__promesse">Se projeter dans le monde professionnel de demain.</span>
-      </a></li>
-      </ul>
-    </div>
-    <div class="trois__entree">
-      <h3><span>02</span> Cadrer les décisions</h3>
-      <ul>
-      <li><a class="oeuvre" href="/the-dark-lab/alliance-des-intelligences/">
-        <span class="oeuvre__image" style="--teinte:#2a1d15"><picture><source type="image/avif" srcset="/assets/accueil/exp-alliance-des-intelligences-640.avif 640w, /assets/accueil/exp-alliance-des-intelligences-1100.avif 1100w, /assets/accueil/exp-alliance-des-intelligences-1672.avif 1672w" sizes="(max-width: 900px) 92vw, 380px"><img src="/assets/accueil/exp-alliance-des-intelligences-1672.webp" srcset="/assets/accueil/exp-alliance-des-intelligences-640.webp 640w, /assets/accueil/exp-alliance-des-intelligences-1100.webp 1100w, /assets/accueil/exp-alliance-des-intelligences-1672.webp 1672w" sizes="(max-width: 900px) 92vw, 380px" width="1672" height="941" alt="" decoding="async" loading="lazy"></picture>
-          <span class="oeuvre__reperes">2 heures · Atelier de réflexion et d'arbitrage appliqué à son métier</span>
-        </span>
-        <span class="oeuvre__titre">L'Alliance des intelligences</span>
-        <span class="oeuvre__promesse">Repenser son métier et arbitrer les usages de l'IA.</span>
-      </a></li>
-      <li><a class="oeuvre" href="/the-dark-lab/zone-rouge/">
-        <span class="oeuvre__image" style="--teinte:#240702"><picture><source type="image/avif" srcset="/assets/accueil/exp-zone-rouge-640.avif 640w, /assets/accueil/exp-zone-rouge-1100.avif 1100w, /assets/accueil/exp-zone-rouge-1671.avif 1671w" sizes="(max-width: 900px) 92vw, 380px"><img src="/assets/accueil/exp-zone-rouge-1671.webp" srcset="/assets/accueil/exp-zone-rouge-640.webp 640w, /assets/accueil/exp-zone-rouge-1100.webp 1100w, /assets/accueil/exp-zone-rouge-1671.webp 1671w" sizes="(max-width: 900px) 92vw, 380px" width="1671" height="941" alt="" decoding="async" loading="lazy"></picture>
-          <span class="oeuvre__reperes">3 heures · Jeu de décision immersif consacré aux limites et à la responsabilité dans les usages de l'IA</span>
-        </span>
-        <span class="oeuvre__titre">Zone rouge</span>
-        <span class="oeuvre__promesse">Questionner ses limites et ses responsabilités.</span>
-      </a></li>
-      </ul>
-    </div>
-    <div class="trois__entree">
-      <h3><span>03</span> Pratiquer &amp; créer</h3>
-      <ul>
-      <li><a class="oeuvre" href="/the-dark-lab/code-dark/">
-        <span class="oeuvre__image" style="--teinte:#1e1006"><picture><source type="image/avif" srcset="/assets/accueil/exp-code-dark-640.avif 640w, /assets/accueil/exp-code-dark-1100.avif 1100w, /assets/accueil/exp-code-dark-1672.avif 1672w" sizes="(max-width: 900px) 92vw, 380px"><img src="/assets/accueil/exp-code-dark-1672.webp" srcset="/assets/accueil/exp-code-dark-640.webp 640w, /assets/accueil/exp-code-dark-1100.webp 1100w, /assets/accueil/exp-code-dark-1672.webp 1672w" sizes="(max-width: 900px) 92vw, 380px" width="1672" height="941" alt="" decoding="async" loading="lazy"></picture>
-          <span class="oeuvre__reperes">3 heures · Laboratoire d'expérimentation ChatGPT</span>
-        </span>
-        <span class="oeuvre__titre">Code DARK</span>
-        <span class="oeuvre__promesse">Développer une utilisation efficace et optimisée de ChatGPT.</span>
-      </a></li>
-      <li><a class="oeuvre" href="/the-dark-lab/protocole-404/">
-        <span class="oeuvre__image" style="--teinte:#2a170a"><picture><source type="image/avif" srcset="/assets/accueil/exp-protocole-404-640.avif 640w, /assets/accueil/exp-protocole-404-1100.avif 1100w, /assets/accueil/exp-protocole-404-1671.avif 1671w" sizes="(max-width: 900px) 92vw, 380px"><img src="/assets/accueil/exp-protocole-404-1671.webp" srcset="/assets/accueil/exp-protocole-404-640.webp 640w, /assets/accueil/exp-protocole-404-1100.webp 1100w, /assets/accueil/exp-protocole-404-1671.webp 1671w" sizes="(max-width: 900px) 92vw, 380px" width="1671" height="941" alt="" decoding="async" loading="lazy"></picture>
-          <span class="oeuvre__reperes">4 heures · Laboratoire de création et de prototypage avec Claude</span>
-        </span>
-        <span class="oeuvre__titre">Protocole 404</span>
-        <span class="oeuvre__promesse">Transformer une idée en prototype avec Claude.</span>
-      </a></li>
-      </ul>
-    </div>
-    </div>
+<section class="dm" aria-labelledby="t-map" data-darkmap>
+  <header class="dm__tete">
+    <h2 id="t-map">THE DARK MAP</h2>
+    <p class="dm__accroche">Par où commencer ?</p>
+  </header>
+  <div class="dm__intentions" role="group" aria-label="Choisir une intention">
+    <button type="button" data-intention="comprendre" data-texte="Le monde a changé : Prendre conscience des transformations du travail. Destination 2040 : Se projeter dans le monde professionnel de demain." aria-pressed="false">Comprendre &amp; anticiper</button>
+    <button type="button" data-intention="decider" data-texte="L'Alliance des intelligences : Repenser son métier et arbitrer les usages de l'IA. Zone rouge : Questionner ses limites et ses responsabilités." aria-pressed="false">Décider &amp; responsabiliser</button>
+    <button type="button" data-intention="pratiquer" data-texte="Code DARK : Développer une utilisation efficace et optimisée de ChatGPT. Protocole 404 : Transformer une idée en prototype avec Claude." aria-pressed="false">Pratiquer &amp; créer</button>
   </div>
+  <p class="dm__texte" data-explication data-aide="Choisir une expérience, ou en combiner plusieurs." aria-live="polite">Choisir une expérience, ou en combiner plusieurs.</p>
+  <div class="dm__carte" data-carte><svg class="dm__svg" viewBox="0 0 1020 500" role="img" aria-labelledby="dm-titre-svg dm-desc-svg" focusable="false">
+    <title id="dm-titre-svg">Carte des six expériences</title>
+    <desc id="dm-desc-svg">Les six expériences reliées par des trajectoires selon leurs complémentarités, en trois intentions : comprendre et anticiper, décider et responsabiliser, pratiquer et créer. La liste structurée ci-dessous donne le même contenu.</desc>
+    <defs><clipPath id="cp-le-monde-a-change"><circle cx="120" cy="330" r="46"/></clipPath><clipPath id="cp-destination-2040"><circle cx="300" cy="140" r="46"/></clipPath><clipPath id="cp-alliance-des-intelligences"><circle cx="470" cy="360" r="46"/></clipPath><clipPath id="cp-zone-rouge"><circle cx="640" cy="150" r="46"/></clipPath><clipPath id="cp-code-dark"><circle cx="800" cy="370" r="46"/></clipPath><clipPath id="cp-protocole-404"><circle cx="900" cy="150" r="46"/></clipPath>
+    <radialGradient id="dm-halo"><stop offset="55%" stop-color="#050505" stop-opacity="0"/><stop offset="100%" stop-color="#050505" stop-opacity="0.85"/></radialGradient></defs>
+    <path class="dm__trajet dm__trajet--comprendre" d="M120 330 Q240 217 300 140" pathLength="1" fill="none"/>
+    <path class="dm__trajet dm__trajet--decider" d="M470 360 Q525 273 640 150" pathLength="1" fill="none"/>
+    <path class="dm__trajet dm__trajet--pratiquer" d="M800 370 Q880 242 900 150" pathLength="1" fill="none"/>
+    <path class="dm__trajet dm__trajet--pont" d="M300 140 Q345 274 470 360" pathLength="1" fill="none"/>
+    <path class="dm__trajet dm__trajet--pont" d="M640 150 Q760 236 800 370" pathLength="1" fill="none"/>
+    <a class="dm__noeud dm__noeud--comprendre" href="/the-dark-lab/le-monde-a-change/" aria-label="Le monde a changé : voir la fiche">
+      <g clip-path="url(#cp-le-monde-a-change)"><image href="/assets/accueil/exp-le-monde-a-change-640.webp" x="37.2" y="284" width="165.6" height="92" preserveAspectRatio="xMidYMid slice"/></g>
+      <circle cx="120" cy="330" r="46" fill="url(#dm-halo)"/><circle class="dm__anneau" cx="120" cy="330" r="46" fill="none"/>
+      <text x="120" y="406" text-anchor="middle">Le monde a changé</text>
+    </a>
+    <a class="dm__noeud dm__noeud--comprendre" href="/the-dark-lab/destination-2040/" aria-label="Destination 2040 : voir la fiche">
+      <g clip-path="url(#cp-destination-2040)"><image href="/assets/accueil/exp-destination-2040-640.webp" x="217.2" y="94" width="165.6" height="92" preserveAspectRatio="xMidYMid slice"/></g>
+      <circle cx="300" cy="140" r="46" fill="url(#dm-halo)"/><circle class="dm__anneau" cx="300" cy="140" r="46" fill="none"/>
+      <text x="300" y="76" text-anchor="middle">Destination 2040</text>
+    </a>
+    <a class="dm__noeud dm__noeud--decider" href="/the-dark-lab/alliance-des-intelligences/" aria-label="L'Alliance des intelligences : voir la fiche">
+      <g clip-path="url(#cp-alliance-des-intelligences)"><image href="/assets/accueil/exp-alliance-des-intelligences-640.webp" x="387.2" y="314" width="165.6" height="92" preserveAspectRatio="xMidYMid slice"/></g>
+      <circle cx="470" cy="360" r="46" fill="url(#dm-halo)"/><circle class="dm__anneau" cx="470" cy="360" r="46" fill="none"/>
+      <text x="470" y="436" text-anchor="middle">L'Alliance des intelligences</text>
+    </a>
+    <a class="dm__noeud dm__noeud--decider" href="/the-dark-lab/zone-rouge/" aria-label="Zone rouge : voir la fiche">
+      <g clip-path="url(#cp-zone-rouge)"><image href="/assets/accueil/exp-zone-rouge-640.webp" x="557.2" y="104" width="165.6" height="92" preserveAspectRatio="xMidYMid slice"/></g>
+      <circle cx="640" cy="150" r="46" fill="url(#dm-halo)"/><circle class="dm__anneau" cx="640" cy="150" r="46" fill="none"/>
+      <text x="640" y="86" text-anchor="middle">Zone rouge</text>
+    </a>
+    <a class="dm__noeud dm__noeud--pratiquer" href="/the-dark-lab/code-dark/" aria-label="Code DARK : voir la fiche">
+      <g clip-path="url(#cp-code-dark)"><image href="/assets/accueil/exp-code-dark-640.webp" x="717.2" y="324" width="165.6" height="92" preserveAspectRatio="xMidYMid slice"/></g>
+      <circle cx="800" cy="370" r="46" fill="url(#dm-halo)"/><circle class="dm__anneau" cx="800" cy="370" r="46" fill="none"/>
+      <text x="800" y="446" text-anchor="middle">Code DARK</text>
+    </a>
+    <a class="dm__noeud dm__noeud--pratiquer" href="/the-dark-lab/protocole-404/" aria-label="Protocole 404 : voir la fiche">
+      <g clip-path="url(#cp-protocole-404)"><image href="/assets/accueil/exp-protocole-404-640.webp" x="817.2" y="104" width="165.6" height="92" preserveAspectRatio="xMidYMid slice"/></g>
+      <circle cx="900" cy="150" r="46" fill="url(#dm-halo)"/><circle class="dm__anneau" cx="900" cy="150" r="46" fill="none"/>
+      <text x="900" y="86" text-anchor="middle">Protocole 404</text>
+    </a>
+  </svg></div>
+  <div class="dm__liste"><section class="dm__groupe" data-groupe="comprendre"><h3>Comprendre &amp; anticiper</h3><ul><li><a href="/the-dark-lab/le-monde-a-change/">Le monde a changé</a><span>Prendre conscience des transformations du travail.</span></li><li><a href="/the-dark-lab/destination-2040/">Destination 2040</a><span>Se projeter dans le monde professionnel de demain.</span></li></ul></section><section class="dm__groupe" data-groupe="decider"><h3>Décider &amp; responsabiliser</h3><ul><li><a href="/the-dark-lab/alliance-des-intelligences/">L'Alliance des intelligences</a><span>Repenser son métier et arbitrer les usages de l'IA.</span></li><li><a href="/the-dark-lab/zone-rouge/">Zone rouge</a><span>Questionner ses limites et ses responsabilités.</span></li></ul></section><section class="dm__groupe" data-groupe="pratiquer"><h3>Pratiquer &amp; créer</h3><ul><li><a href="/the-dark-lab/code-dark/">Code DARK</a><span>Développer une utilisation efficace et optimisée de ChatGPT.</span></li><li><a href="/the-dark-lab/protocole-404/">Protocole 404</a><span>Transformer une idée en prototype avec Claude.</span></li></ul></section></div>
 </section>
 
-<section class="lab-bloc" aria-labelledby="t-parcours">
-  <div class="large rangee">
-    <h2 id="t-parcours">Construire un parcours</h2>
-    <div>
-      <p>Les expériences se suivent seules ou combinées. Voici trois suggestions, à adapter à votre besoin.</p>
-      <dl class="parcours">
-        <div><dt>Sensibiliser et anticiper</dt><dd>Le monde a changé + Destination 2040</dd></div>
-        <div><dt>Accompagner l'évolution des métiers</dt><dd>L'Alliance des intelligences + Zone rouge</dd></div>
-        <div><dt>Développer les usages opérationnels</dt><dd>Code DARK + Protocole 404</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="lab-bloc lab-difference" aria-labelledby="t-difference">
-  <div class="large">
-    <h2 id="t-difference">L'intelligence artificielle est le sujet. L'intelligence humaine reste au cœur de l'expérience.</h2>
-    <p>The Dark Lab repose sur une pédagogie immersive et expérientielle, des situations professionnelles concrètes et une réflexion sur l'évolution des comportements, des compétences et des métiers.</p>
-    <p>Les expériences sont animées et accompagnées. Il ne s'agit pas de modules e-learning autonomes.</p>
-  </div>
-</section>
-
-<section class="lab-bloc" aria-labelledby="t-faq">
-  <div class="large rangee">
-    <h2 id="t-faq">Questions fréquentes</h2>
-    <div class="faq">
-      <details><summary>Peut-on combiner plusieurs expériences ?</summary><p>Oui. Les expériences The Dark Lab peuvent être vécues indépendamment ou combinées pour répondre à vos enjeux, à vos métiers et à la maturité de vos équipes.</p></details>
-      <details><summary>Faut-il déjà maîtriser l'IA ?</summary><p>Le monde a changé ne demande aucun prérequis technique. Code DARK demande un accès personnel à ChatGPT et Protocole 404 un accès à Claude : la version gratuite est acceptée dans les deux cas.</p></details>
-      <details><summary>Les expériences sont-elles personnalisables par métier ou par service ?</summary><p>L'Alliance des intelligences et Zone rouge peuvent être organisées par service. En intra-entreprise, Protocole 404 porte sur des problématiques concrètes de votre entreprise ou de votre service. Pour les autres expériences, parlons de votre besoin.</p><p><a class="lien" href="/contact/"><span>Me contacter</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p></details>
-      <details><summary>Peut-on organiser une journée dédiée à l'intelligence artificielle ?</summary><p>Les expériences durent de 2 à 4 heures et peuvent être combinées. Le déroulé d'une journée se construit avec vous.</p></details>
-      <details><summary>Quel matériel doit-on prévoir ?</summary><p>Pour Code DARK, chaque participant doit disposer d'un accès personnel à ChatGPT, et pour Protocole 404 d'un accès à Claude. Les autres besoins matériels se précisent avec vous au moment de préparer l'intervention.</p><p><a class="lien" href="/contact/"><span>Me contacter</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p></details>
-      <details><summary>Comment organiser une intervention ?</summary><p>Contactez-moi en précisant l'expérience envisagée, votre public et votre contexte. Nous préparons ensuite l'intervention ensemble.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="lab-bloc lab-fin" aria-label="Organiser une intervention">
-  <div class="large">
-    <p>Chaque organisation avance à son rythme face à l'intelligence artificielle.</p>
-    <p>Les expériences The Dark Lab peuvent être vécues indépendamment ou combinées pour répondre à vos enjeux, à vos métiers et à la maturité de vos équipes.</p>
-    <p><a class="bouton" href="/contact/?sujet=Construire%20un%20parcours%20The%20Dark%20Lab">Construisons votre parcours <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
-  </div>
+<section class="lab-fin" aria-labelledby="t-fin-lab">
+  <h2 id="t-fin-lab">Imaginons votre expérience.</h2>
+  <p><a class="bouton" href="/contact/?sujet=Construire%20un%20parcours%20The%20Dark%20Lab">Échanger avec Stéphanie <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
 </section>
 </main>
 <footer class="colophon">
@@ -180,5 +177,6 @@
   </div>
 </footer>
 <script src="/js/main.js" defer></script>
+<script src="/js/darkmap.js" defer></script>
 </body>
 </html>

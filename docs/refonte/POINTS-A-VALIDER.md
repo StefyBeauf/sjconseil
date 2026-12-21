@@ -56,3 +56,10 @@ Le cahier des charges ne les fournissait pas :
 - Les fiches citent la CSRD, le RGPD et l'AI Act dans les textes fournis. Faire vérifier leur exactitude et leur actualité avant publication. Aucun détail réglementaire n'a été ajouté.
 - Droits d'auteur et droit à l'image (voir section 1).
 - Retirer le blocage d'indexation (`apercuNonIndexe`) au moment de la mise en production, pas avant.
+
+## Passe DA v2 (21/12/2026)
+
+- **Logos introuvables dans le projet** : Ascencia, Efrei, Sup de Luxe, Campus Montsouris, ESC Amiens. La page Références affiche les 12 logos déjà présents sur le site. À fournir (SVG ou PNG HD).
+- **Portrait de Malik Issad** : absent. La page Références utilise une composition typographique (RH × Finance) ; le champ `portrait` de `references.json` reçoit la photo, sans retoucher la mise en page.
+- **Trois nouveaux visuels des arches** et **planches graphiques RH** : non trouvés dans le projet. La page Recrutement n'est pas encore refaite.
+- **Dark Map** : l'aide « Choisir une expérience, ou en combiner plusieurs. » est une micro-phrase rédigée pour faire comprendre le principe ; à valider.

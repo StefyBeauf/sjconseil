@@ -292,86 +292,81 @@ function prose(lignes) {
 }
 
 function theDarkLab() {
-  const i = lab.intro;
-  const oeuvre = (slug, rang) => {
-    const e = lab.experiences.find((x) => x.slug === slug);
-    const img = images.experiences[slug];
-    return `      <li><a class="oeuvre" href="/the-dark-lab/${slug}/">
-        <span class="oeuvre__image" style="--teinte:${img.teinte}">${visuel(`exp-${slug}`, img, "", "(max-width: 900px) 92vw, 380px", { prioritaire: false })}
-          <span class="oeuvre__reperes">${typo(sansPoint(info(e, "Durée")))} · ${typo(sansPoint(e.positionnement))}</span>
-        </span>
-        <span class="oeuvre__titre">${typo(e.titre)}</span>
-        <span class="oeuvre__promesse">${typo(e.promesse)}</span>
-      </a></li>`;
+  const i = lab.intro, dm = lab.darkmap;
+  const exp = (slug) => lab.experiences.find((x) => x.slug === slug);
+  const ordre = dm.intentions.flatMap((g) => g.experiences);
+  const repere = (slug) => lab.catalogue[slug].map(typo).join(" · ");
+  const oeuvre = (slug, n) => {
+    const e = exp(slug), img = images.experiences[slug];
+    return `    <li class="lg lg--${n + 1}"><a class="lg__lien" href="/the-dark-lab/${slug}/">
+      <span class="lg__image">${visuel(`exp-${slug}`, img, "", "(max-width: 900px) 92vw, 52vw")}</span>
+      <span class="lg__legende">
+        <span class="lg__titre">${typo(e.titre)}</span>
+        <span class="lg__promesse">${typo(e.promesse)}</span>
+        <span class="lg__reperes">${repere(slug)}</span>
+      </span>
+    </a></li>`;
   };
+  // Constellation : six nœuds, fragments photographiques, trajectoires fines entre expériences complémentaires.
+  const noeuds = { "le-monde-a-change": [120, 330], "destination-2040": [300, 140], "alliance-des-intelligences": [470, 360], "zone-rouge": [640, 150], "code-dark": [800, 370], "protocole-404": [900, 150] };
+  const R = 46;
+  const trajet = (a, b, creux = 0) => { const [x1, y1] = noeuds[a], [x2, y2] = noeuds[b]; const mx = (x1 + x2) / 2 + creux, my = (y1 + y2) / 2 - creux * 0.6; return `M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`; };
+  const groupe = (slug) => dm.intentions.find((g) => g.experiences.includes(slug)).id;
+  const liens = [
+    ["le-monde-a-change", "destination-2040", "comprendre", 30], ["alliance-des-intelligences", "zone-rouge", "decider", -30], ["code-dark", "protocole-404", "pratiquer", 30],
+    ["destination-2040", "alliance-des-intelligences", "pont", -40], ["zone-rouge", "code-dark", "pont", 40],
+  ];
+  const carte = `<svg class="dm__svg" viewBox="0 0 1020 500" role="img" aria-labelledby="dm-titre-svg dm-desc-svg" focusable="false">
+    <title id="dm-titre-svg">Carte des six expériences</title>
+    <desc id="dm-desc-svg">Les six expériences reliées par des trajectoires selon leurs complémentarités, en trois intentions : comprendre et anticiper, décider et responsabiliser, pratiquer et créer. La liste structurée ci-dessous donne le même contenu.</desc>
+    <defs>${ordre.map((s) => `<clipPath id="cp-${s}"><circle cx="${noeuds[s][0]}" cy="${noeuds[s][1]}" r="${R}"/></clipPath>`).join("")}
+    <radialGradient id="dm-halo"><stop offset="55%" stop-color="#050505" stop-opacity="0"/><stop offset="100%" stop-color="#050505" stop-opacity="0.85"/></radialGradient></defs>
+${liens.map(([a, b, g, c]) => `    <path class="dm__trajet dm__trajet--${g}" d="${trajet(a, b, c)}" pathLength="1" fill="none"/>`).join("\n")}
+${ordre.map((s) => { const [x, y] = noeuds[s], e = exp(s), img = images.experiences[s], bas = y > 250; return `    <a class="dm__noeud dm__noeud--${groupe(s)}" href="/the-dark-lab/${s}/" aria-label="${esc(e.titre)} : voir la fiche">
+      <g clip-path="url(#cp-${s})"><image href="/assets/accueil/exp-${s}-640.webp" x="${x - R * 1.8}" y="${y - R}" width="${R * 3.6}" height="${R * 2}" preserveAspectRatio="xMidYMid slice"/></g>
+      <circle cx="${x}" cy="${y}" r="${R}" fill="url(#dm-halo)"/><circle class="dm__anneau" cx="${x}" cy="${y}" r="${R}" fill="none"/>
+      <text x="${x}" y="${bas ? y + R + 30 : y - R - 18}" text-anchor="middle">${esc(e.titre)}</text>
+    </a>`; }).join("\n")}
+  </svg>`;
+  const liste = `<div class="dm__liste">${dm.intentions.map((g) => `<section class="dm__groupe" data-groupe="${g.id}"><h3>${typo(g.nom)}</h3><ul>${g.experiences.map((s) => `<li><a href="/the-dark-lab/${s}/">${typo(exp(s).titre)}</a><span>${typo(exp(s).promesse)}</span></li>`).join("")}</ul></section>`).join("")}</div>`;
   const corps = `<section class="lab-seuil" aria-labelledby="t-lab">
   <div class="large">
     <h1 id="t-lab">${typo(i.titre)}</h1>
     <p class="lab-seuil__question">${typo(i.question)}</p>
-    <p>${lien(i.lien, i.url, exterieur + ' aria-label="Entrer dans The Dark Lab (nouvel onglet)"')}</p>
+    <p class="lab-seuil__intro">${typo(i.introduction)}</p>
   </div>
 </section>
 
-<section class="lab-bloc lab-intro" aria-label="Présentation">
-  <div class="large lab-intro__grille">
-    <div>${i.textes.map((t) => `<p>${typo(t)}</p>`).join("\n")}</div>
-    <p class="lab-intro__final">${typo(i.final)}</p>
-  </div>
+<section class="lg-galerie" aria-labelledby="t-six">
+  <h2 id="t-six" class="sr-only">Les six expériences</h2>
+  <ul class="lg-grille">
+${ordre.map(oeuvre).join("\n")}
+  </ul>
+  <p class="lg-immersif">${lien(i.lien, i.url, exterieur + ' aria-describedby="lg-note"')}<span id="lg-note">${typo(i.note)}</span></p>
 </section>
 
-<section class="lab-bloc" aria-labelledby="t-six">
-  <div class="large">
-    <h2 id="t-six">Les six expériences</h2>
-    <div class="trois">
-${lab.portes.map((porte) => `    <div class="trois__entree">
-      <h3><span>${porte.numero}</span> ${typo(porte.nom)}</h3>
-      <ul>
-${porte.experiences.map(oeuvre).join("\n")}
-      </ul>
-    </div>`).join("\n")}
-    </div>
+<section class="dm" aria-labelledby="t-map" data-darkmap>
+  <header class="dm__tete">
+    <h2 id="t-map">${typo(dm.titre)}</h2>
+    <p class="dm__accroche">${typo(dm.accroche)}</p>
+  </header>
+  <div class="dm__intentions" role="group" aria-label="Choisir une intention">
+${dm.intentions.map((g) => `    <button type="button" data-intention="${g.id}" data-texte="${esc(g.experiences.map((s) => `${exp(s).titre} : ${exp(s).promesse}`).join(" "))}" aria-pressed="false">${typo(g.nom)}</button>`).join("\n")}
   </div>
+  <p class="dm__texte" data-explication data-aide="${esc(dm.aide)}" aria-live="polite">${typo(dm.aide)}</p>
+  <div class="dm__carte" data-carte>${carte}</div>
+  ${liste}
 </section>
 
-<section class="lab-bloc" aria-labelledby="t-parcours">
-  <div class="large rangee">
-    <h2 id="t-parcours">${typo(lab.parcours.titre)}</h2>
-    <div>
-      <p>${typo(lab.parcours.texte)}</p>
-      <dl class="parcours">
-${lab.parcours.exemples.map((x) => `        <div><dt>${typo(x.besoin)}</dt><dd>${typo(x.experiences)}</dd></div>`).join("\n")}
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="lab-bloc lab-difference" aria-labelledby="t-difference">
-  <div class="large">
-    <h2 id="t-difference">${typo(lab.difference.titre)}</h2>
-    ${lab.difference.textes.map((t) => `<p>${typo(t)}</p>`).join("\n    ")}
-  </div>
-</section>
-
-<section class="lab-bloc" aria-labelledby="t-faq">
-  <div class="large rangee">
-    <h2 id="t-faq">${typo(lab.faq.titre)}</h2>
-    <div class="faq">
-${lab.faq.questions.map(([q, r], n) => `      <details><summary>${typo(q)}</summary><p>${typo(r)}</p>${n === 2 || n === 4 ? `<p>${lien("Me contacter", "/contact/")}</p>` : ""}</details>`).join("\n")}
-    </div>
-  </div>
-</section>
-
-<section class="lab-bloc lab-fin" aria-label="Organiser une intervention">
-  <div class="large">
-    ${lab.conclusion.textes.map((t) => `<p>${typo(t)}</p>`).join("\n    ")}
-    <p>${bouton(lab.conclusion.bouton, contact("Construire un parcours The Dark Lab"))}</p>
-  </div>
+<section class="lab-fin" aria-labelledby="t-fin-lab">
+  <h2 id="t-fin-lab">${typo(dm.fin.titre)}</h2>
+  <p>${bouton(dm.fin.bouton, contact("Construire un parcours The Dark Lab"))}</p>
 </section>`;
   page({
     chemin: "/the-dark-lab/",
     titre: "The Dark Lab : expériences immersives sur l'IA | SJ Conseil",
     description: "Six expériences pédagogiques immersives : formation intelligence artificielle, conférences sur l'intelligence artificielle et transformation des métiers.",
-    theme: "noir", courant: "lab", corps, styles: ["/css/univers.css"], prioritaire: 'href="/assets/fond-lab.webp"',
+    theme: "noir", courant: "lab", corps, styles: ["/css/univers.css", "/css/darklab.css"], scripts: ["/js/darkmap.js"],
   });
 }
 

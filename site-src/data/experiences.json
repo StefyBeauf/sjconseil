@@ -8,8 +8,10 @@
       "Conférences interactives, ateliers, jeux de décision et laboratoires d'expérimentation : des formats conçus pour comprendre les mutations du travail, développer de nouveaux usages et renforcer le discernement humain."
     ],
     "final": "Six expériences. Six façons de préparer demain.",
-    "lien": "Entrer dans The Dark Lab",
-    "url": "https://thedarklab.vercel.app/"
+    "lien": "Accéder à The Dark Lab",
+    "url": "https://thedarklab.vercel.app/",
+    "introduction": "Six expériences immersives pour comprendre les transformations du travail, questionner nos pratiques et explorer de nouvelles façons de collaborer avec l'intelligence artificielle.",
+    "note": "Le site immersif, une expérience complémentaire, s'ouvre dans un nouvel onglet."
   },
   "portes": [
     {
@@ -418,5 +420,72 @@
       "promesse": "Transformer une idée en prototype avec Claude.",
       "programmePdf": ""
     }
-  ]
+  ],
+  "catalogue": {
+    "le-monde-a-change": [
+      "2 h",
+      "Présentiel et distanciel",
+      "Petits et grands groupes"
+    ],
+    "destination-2040": [
+      "2 h",
+      "Présentiel et distanciel",
+      "15 maximum"
+    ],
+    "alliance-des-intelligences": [
+      "2 h",
+      "Présentiel et distanciel",
+      "Individuel à 15"
+    ],
+    "zone-rouge": [
+      "3 h",
+      "Présentiel uniquement",
+      "5 à 15"
+    ],
+    "code-dark": [
+      "3 h",
+      "Présentiel et distanciel",
+      "15 maximum"
+    ],
+    "protocole-404": [
+      "4 h",
+      "Présentiel et distanciel",
+      "10 maximum"
+    ]
+  },
+  "darkmap": {
+    "titre": "THE DARK MAP",
+    "accroche": "Par où commencer ?",
+    "aide": "Choisir une expérience, ou en combiner plusieurs.",
+    "intentions": [
+      {
+        "id": "comprendre",
+        "nom": "Comprendre & anticiper",
+        "experiences": [
+          "le-monde-a-change",
+          "destination-2040"
+        ]
+      },
+      {
+        "id": "decider",
+        "nom": "Décider & responsabiliser",
+        "experiences": [
+          "alliance-des-intelligences",
+          "zone-rouge"
+        ]
+      },
+      {
+        "id": "pratiquer",
+        "nom": "Pratiquer & créer",
+        "experiences": [
+          "code-dark",
+          "protocole-404"
+        ]
+      }
+    ],
+    "fin": {
+      "titre": "Imaginons votre expérience.",
+      "bouton": "Échanger avec Stéphanie"
+    }
+  }
 }
