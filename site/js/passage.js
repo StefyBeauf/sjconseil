@@ -22,6 +22,20 @@
   };
   const polygone = (p) => `polygon(${p.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(", ")})`;
 
+
+  // Halo réactif : le survol ou le focus d'une porte change la lumière de toute la bannière.
+  const regler = (u) => {
+    if (u) hero.dataset.halo = u; else delete hero.dataset.halo;
+    document.body.classList.toggle("halo-lab", u === "lab");
+  };
+  document.querySelectorAll("[data-passage]").forEach((p) => {
+    const u = p.dataset.passage;
+    p.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") regler(u); });
+    p.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") regler(null); });
+    p.addEventListener("focus", () => regler(u));
+    p.addEventListener("blur", () => regler(null));
+  });
+
   let enCours;
   const nettoyer = () => {
     clearTimeout(enCours);

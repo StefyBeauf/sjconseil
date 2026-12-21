@@ -134,3 +134,25 @@ body.accueil .contenu > .fondatrice ~ * { position: relative; }
 html:not(.js) .differe { display: none !important; }
 .sans-script img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
+
+/* Halo réactif : la lumière suit l'univers regardé. Seuls opacity et color changent. */
+.hero-accueil::before, .hero-accueil::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.9s var(--courbe); -webkit-mask-image: linear-gradient(#000 62%, transparent 96%); mask-image: linear-gradient(#000 62%, transparent 96%); }
+.hero-accueil::before { background: radial-gradient(70% 90% at 28% 55%, rgba(10, 10, 10, 0.55), rgba(10, 10, 10, 0.86) 70%); }
+.hero-accueil::after { background: radial-gradient(60% 85% at 76% 45%, rgba(255, 246, 228, 0.82), rgba(255, 240, 214, 0.5) 60%, rgba(255, 236, 205, 0.3)); }
+.hero-accueil[data-halo="lab"]::before, .hero-accueil[data-halo="rh"]::after { opacity: 1; }
+.hero-accueil__in { z-index: 1; }
+.porte, .mention { transition: color 0.7s var(--courbe), opacity 0.7s var(--courbe); }
+.porte__trait { transition: width 0.7s var(--courbe); }
+.hero-accueil[data-halo="lab"] .porte--lab, .hero-accueil[data-halo="lab"] .mention { color: var(--ivoire); }
+.hero-accueil[data-halo="lab"] .porte--rh { color: var(--ivoire); opacity: 0.62; }
+.hero-accueil[data-halo="rh"] .porte--lab { opacity: 0.6; }
+.hero-accueil[data-halo="lab"] .porte--lab .porte__trait, .hero-accueil[data-halo="rh"] .porte--rh .porte__trait { width: 120px; }
+.hero-accueil[data-halo="lab"] .porte--lab .porte__fleche { border-color: var(--or); color: var(--or); }
+.accueil.halo-lab .entete { background: transparent; color: var(--ivoire); z-index: 60; transition: color 0.7s var(--courbe); }
+.accueil.halo-lab .entete .logo img { filter: brightness(0) invert(1); }
+.accueil.halo-lab .entete .btn--noir { background: var(--ivoire); color: var(--noir); }
+@media (max-width: 860px), (hover: none) {
+  .hero-accueil::before, .hero-accueil::after { display: none; }
+  .hero-accueil[data-halo] .porte { color: inherit; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-accueil::before, .hero-accueil::after, .porte, .mention, .porte__trait { transition-duration: 0.01s; } }
