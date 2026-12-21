@@ -74,3 +74,6 @@ Halo sombre adouci (21/12/2026) : filtre du halo passé de « brightness 0,36 / 
 ## Page Recrutement d'après la planche
 - Titre sur une ligne, sous-titre entre filets, trois arches à plat (l'univers choisi au centre, plus grand), carte mentale (noyau + une branche courbe par famille, 6/9/4 = 19 familles), fiche éditoriale au clic (texte validé, public, objectifs, axes, lien vers le programme), blocs « entreprise / établissement de formation », conclusion unique.
 - Test `tests-playwright/rec2.mjs` à 1440, 768 et 375 px : aucun débordement, URLs d'univers conservées, flèches clavier, Entrée ouvre la fiche, Échap la ferme, aucun prix ni durée dans les fiches, mise en avant par public.
+
+## À propos et Références d'après les planches
+- Mise en page seule (textes et visuels déjà validés conservés ; pas de logos Ascencia/Efrei, de montage photo ni de carnet, qui n'existent pas dans les fichiers). Bandeau photo en haut de Références, grille de logos à filets verticaux, ligne des secteurs, conclusion sur fond sombre. Aucun débordement à 375, 768 et 1440 px.

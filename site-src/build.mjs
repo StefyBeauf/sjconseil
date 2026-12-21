@@ -656,6 +656,7 @@ function references() {
   <ul>
 ${logos.map((l) => `    <li><img src="/assets/accueil/${images.logos[l.source].fichier}" ${taille(images.logos[l.source])} alt="${esc(l.nom)}" loading="lazy"></li>`).join("\n")}
   </ul>
+  <p class="rf-secteurs">${r.secteurs.split(" · ").map((x) => `<span>${typo(x)}</span>`).join("")}</p>
 </section>
 
 <section class="rf-complement" aria-labelledby="t-compl">
