@@ -156,8 +156,6 @@ function sectionsAccueil() {
   const decor = images.decors.galerie;
   const position = (i) => { const d = i > photos.length / 2 ? i - photos.length : i; return Math.abs(d) > 2 ? (d < 0 ? "avant" : "apres") : String(d); };
   const action = `<section class="galerie" aria-labelledby="t-galerie">
-  <picture><source type="image/avif" srcset="${jeu("decor-galerie", decor, "avif")}" sizes="max(100vw, 178svh)"><img class="galerie__fond" src="/assets/accueil/decor-galerie-${decor.largeurs[0]}.webp" srcset="${jeu("decor-galerie", decor, "webp")}" sizes="max(100vw, 178svh)" width="${decor.l}" height="${decor.h}" alt="" fetchpriority="low"></picture>
-  <div class="galerie__voile" aria-hidden="true"></div>
   <p class="galerie__accroche">${site.accueil.signature.map((l) => `<span>${typo(l)}</span>`).join(" ")}</p>
   <header class="galerie__intro" data-anime>
     <p class="galerie__surtitre">${typo(g.surtitre)}</p>
@@ -227,19 +225,18 @@ ${refs.logos.filter((l) => images.logos[l.source]).map((l) => `        <li><img 
       </ul>
     </div>
     <p><button type="button" class="defile__pause" data-pause hidden>Pause</button></p>
+    <p class="alliances__tout">${lien("Toutes les références", "/references/")}</p>
   </div>
 </section>`;
 
   const final = images.decors.final;
   const suite = `<section class="suite" aria-labelledby="t-suite">
-  <picture><source type="image/avif" srcset="${jeu("decor-final", final, "avif")}" sizes="max(100vw, 1100px)"><img class="suite__decor" src="/assets/accueil/decor-final-${final.largeurs[0]}.webp" srcset="${jeu("decor-final", final, "webp")}" sizes="max(100vw, 1100px)" width="${final.l}" height="${final.h}" alt="" loading="lazy"></picture>
   <div class="suite__contenu">
     <p class="suite__question">${typo(c.question)}</p>
     <h2 id="t-suite">${typo(c.titre)}</h2>
     <p class="suite__texte">${typo(c.texte)}</p>
     <p>${bouton(c.bouton, "/contact/")}</p>
   </div>
-  <svg class="suite__nuit" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="suite__fond" d="M0 70C250 20 520 142 860 112C1140 88 1270 30 1440 52V160H0Z"/><path class="suite__trait" d="M0 70C250 20 520 142 860 112C1140 88 1270 30 1440 52" vector-effect="non-scaling-stroke"/></svg>
 </section>`;
 
   return [action, fondatrice, chiffres, references, suite].join("\n\n");

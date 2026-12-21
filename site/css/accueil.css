@@ -5,10 +5,9 @@
 .galerie__suite .lien { color: var(--noir); }
 
 /* La formation en action : une galerie d'exposition dans la continuité du halo. */
-.galerie { --carte: min(45vw, 900px); --haut: calc(var(--carte) * 0.55); position: relative; z-index: 1; overflow: hidden; margin-top: calc(-1 * var(--fondu, 0px)); padding-top: calc(var(--fondu, 0px) + clamp(12px, 2.5vw, 48px)); background: linear-gradient(transparent var(--fondu, 0px), #eedccc 0); }
+.galerie { --carte: min(45vw, 900px); --haut: calc(var(--carte) * 0.55); position: relative; z-index: 1; overflow: hidden; margin-top: calc(-1 * var(--fondu, 0px)); padding-top: calc(var(--fondu, 0px) + clamp(12px, 2.5vw, 48px)); background: linear-gradient(transparent var(--fondu, 0px), var(--ivoire) 0); }
 .galerie > picture { display: contents; }
 .galerie__fond { --joint: calc(0px - var(--g-y, -15.37vw)); position: absolute; max-width: none; width: var(--g-l, 100%); height: auto; left: var(--g-x, 0px); top: calc(var(--g-y, -15.37vw) + var(--fondu, 0px)); -webkit-mask-image: linear-gradient(transparent calc(var(--joint) - var(--fondu, 0px)), rgba(0, 0, 0, 0.5) calc(var(--joint) - var(--fondu, 0px) / 2), #000 var(--joint), #000 72%, transparent); mask-image: linear-gradient(transparent calc(var(--joint) - var(--fondu, 0px)), rgba(0, 0, 0, 0.5) calc(var(--joint) - var(--fondu, 0px) / 2), #000 var(--joint), #000 72%, transparent); pointer-events: none; }
-.galerie::after { content: ""; position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: clamp(150px, 18vw, 280px); background: linear-gradient(rgba(238, 220, 204, 0), #eedccc 92%); pointer-events: none; }
 .galerie__intro, .carrousel, .galerie__suite, .galerie__accroche { position: relative; z-index: 1; }
 /* Un voile de lumière sans bord, posé sur la rencontre des deux images. */
 .galerie__voile { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--fondu, 0px) * 2 + clamp(200px, 22vw, 360px)); background: radial-gradient(60% 50% at 50% 56%, rgba(248, 236, 222, 0.75), rgba(248, 236, 222, 0) 100%), linear-gradient(rgba(244, 230, 214, 0), rgba(244, 230, 214, 0.5) 34%, rgba(244, 230, 214, 0.55) 62%, rgba(244, 230, 214, 0)); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); -webkit-mask-image: linear-gradient(transparent, #000 36%, #000 62%, transparent); mask-image: linear-gradient(transparent, #000 36%, #000 62%, transparent); pointer-events: none; }
@@ -63,7 +62,7 @@ html:has(.visionneuse[open]) { overflow: hidden; }
 
 /* Présentation : une respiration après la galerie */
 .fondatrice { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px clamp(32px, 8vw, 128px); align-items: center; max-width: 1180px; margin-inline: auto; padding: clamp(80px, 11vw, 176px) var(--gouttiere); color: var(--noir); }
-.fondatrice__portrait { justify-self: end; width: 100%; max-width: 410px; aspect-ratio: 4 / 5; overflow: hidden; background: #000; border-radius: 52% 48% 2px 2px / 36% 30% 2px 2px; box-shadow: 18px 18px 0 -1px #eedccc, 18px 18px 0 0 rgba(154, 117, 53, 0.55); }
+.fondatrice__portrait { justify-self: end; width: 100%; max-width: 320px; aspect-ratio: 4 / 5; overflow: hidden; background: #000; border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%; }
 .fondatrice__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .fondatrice h2 { font: 500 clamp(2.1rem, 3.5vw, 3.3rem)/1.08 var(--serif); letter-spacing: -0.015em; }
 .fondatrice h2 span { display: block; }
@@ -71,11 +70,11 @@ html:has(.visionneuse[open]) { overflow: hidden; }
 .fondatrice__role { font: italic 500 1.2rem/1.4 var(--serif); color: #6b5126; }
 .fondatrice__recit { margin-block: 1.2rem 1.4rem; max-width: 30em; }
 body.accueil .contenu > .fondatrice ~ * { position: relative; }
-.accueil .contenu { background: #eedccc; }
+.accueil .contenu { background: var(--ivoire); }
 @media (max-width: 860px) { .fondatrice { grid-template-columns: minmax(0, 1fr); } .fondatrice__portrait { justify-self: center; max-width: 320px; } }
 
 /* Chiffres : une double page de magazine */
-.frise-chiffres { background: linear-gradient(#eedccc, var(--ivoire) 18%, var(--ivoire) 82%, #eedccc); padding-block: clamp(64px, 8vw, 120px); color: var(--noir); }
+.frise-chiffres { background: var(--ivoire); padding-block: clamp(40px, 5vw, 72px) clamp(24px, 3vw, 48px); color: var(--noir); }
 .frise-chiffres ul { display: grid; grid-template-columns: 5fr 6fr 5fr 5fr; align-items: end; }
 .chiffre { padding-inline: clamp(12px, 2vw, 32px); }
 .chiffre + .chiffre { border-left: 1px solid rgba(154, 117, 53, 0.4); }
@@ -94,7 +93,7 @@ body.accueil .contenu > .fondatrice ~ * { position: relative; }
 }
 
 /* Références : une frise lente, interruptible */
-.alliances { background: #eedccc; padding-block: clamp(64px, 7vw, 104px) 0; text-align: center; color: var(--noir); }
+.alliances { background: var(--ivoire); padding-block: clamp(64px, 7vw, 104px) 0; text-align: center; color: var(--noir); }
 .alliances h2 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); font-weight: 500; }
 .alliances__secteurs { margin-top: 0.6rem; font: italic 500 1.2rem/1.4 var(--serif); color: #6b5126; text-wrap: balance; }
 .defile { max-width: 1100px; margin: 2.5rem auto 0; padding-inline: var(--gouttiere); }
@@ -106,16 +105,12 @@ body.accueil .contenu > .fondatrice ~ * { position: relative; }
 .defile__pause { min-height: 44px; min-width: 44px; margin-top: 0.5rem; background: none; border: 0; color: #6b5126; font: 500 0.7rem var(--sans); letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
 
 /* Halo final : les courbes descendent vers le noir */
-.suite { position: relative; display: flex; justify-content: center; align-items: flex-start; min-height: clamp(560px, 48vw, 800px); background: #eedccc; overflow: hidden; }
+.suite { position: relative; display: flex; justify-content: center; align-items: flex-start; padding-bottom: clamp(72px, 8vw, 120px); background: var(--ivoire); overflow: hidden; }
 .suite > picture { display: contents; }
-.suite__decor { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: max(100%, 1100px); max-width: none; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%); }
 .suite__contenu { position: relative; z-index: 1; padding: clamp(64px, 7vw, 110px) var(--gouttiere) 0; text-align: center; color: var(--noir); }
 .suite__question { font: 500 0.75rem var(--sans); letter-spacing: 0.24em; color: #6b5126; }
 .suite h2 { margin-top: 1rem; font: 500 clamp(2.4rem, 5vw, 4.4rem)/1.06 var(--serif); letter-spacing: -0.015em; text-wrap: balance; }
 .suite__texte { margin: 1rem auto 2rem; max-width: 30em; font: italic 500 clamp(1.2rem, 1.6vw, 1.5rem)/1.4 var(--serif); color: #5a4a37; text-wrap: balance; }
-.suite__nuit { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(80px, 11vw, 170px); }
-.suite__fond { fill: var(--noir); }
-.suite__trait { fill: none; stroke: #b99558; stroke-width: 1.2px; }
 
 /* Mouvement : une révélation brève par section, jamais en boucle */
 @media (prefers-reduced-motion: reduce) {
@@ -156,3 +151,10 @@ html:not(.js) .differe { display: none !important; }
   .hero-accueil[data-halo] .porte { color: inherit; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-accueil::before, .hero-accueil::after, .porte, .mention, .porte__trait { transition-duration: 0.01s; } }
+
+/* Bascule douce : le bas de l'ouverture se fond dans l'ivoire uni. */
+.hero-accueil__in::after { content: ""; position: absolute; z-index: -1; left: 50%; bottom: 0; width: 100vw; height: clamp(90px, 12vw, 170px); transform: translateX(-50%); background: linear-gradient(transparent, var(--ivoire)); pointer-events: none; }
+
+.alliances__tout { margin-top: 0.5rem; padding-bottom: 0.5rem; }
+.alliances__tout .lien { color: var(--noir); }
+@media (max-width: 480px) { .mention { font-size: 0.72rem; letter-spacing: 0.18em; } }
