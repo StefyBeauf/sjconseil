@@ -5,7 +5,7 @@
 .volets { height: clamp(380px, 38vw, 560px); perspective: 1800px; perspective-origin: 50% 40%; margin-top: 0; max-width: 1360px; }
 .volet { width: min(30%, 420px); top: 0; height: 100%; padding: 0; overflow: hidden; justify-content: flex-end; border: 0; border-radius: 999px 999px 4px 4px / 260px 260px 4px 4px; background: #d9c9ac; color: #fffcf7;
   transform: translateX(-50%) translateZ(0) rotateY(0) scale(1); --e: 0.8; transition: transform 0.85s cubic-bezier(0.55, 0.05, 0.2, 1), filter 0.85s ease, box-shadow 0.85s ease; box-shadow: 0 30px 60px -30px rgba(60, 40, 10, 0.5); }
-.volet[data-pos="0"] { z-index: 3; width: min(36%, 500px); transform: translateX(-50%) translateZ(120px); filter: none; box-shadow: 0 40px 80px -30px rgba(60, 40, 10, 0.6); }
+.volet[data-pos="0"] { z-index: 3; width: min(36%, 500px); transform: translateX(-50%) translateZ(120px); filter: none; box-shadow: none; }
 .volet[data-pos="0"]:hover { transform: translateX(-50%) translateZ(130px); }
 .volet[data-pos="1"] { transform: translateX(calc(-50% + 98%)) translateZ(-60px) rotateY(-22deg) scale(var(--e)); filter: brightness(0.82) saturate(0.85); background: #d9c9ac; }
 .volet[data-pos="2"] { transform: translateX(calc(-50% - 98%)) translateZ(-60px) rotateY(22deg) scale(var(--e)); filter: brightness(0.82) saturate(0.85); background: #d9c9ac; }
@@ -50,3 +50,5 @@
 .rh-tete__intro { margin-top: 1.25rem; font: italic 500 clamp(1.25rem, 2vw, 1.75rem)/1.3 var(--serif); color: var(--or-texte); }
 .volet__photo img { object-position: 62% 50%; }
 .volet[data-rang="1"] .volet__photo img { object-position: 66% 50%; }
+
+.familles-liste .branche__detail a.lien { display: inline-flex; grid-template-columns: none; min-height: 44px; padding-block: 0; font: 500 0.9375rem/1.4 var(--sans); white-space: nowrap; }

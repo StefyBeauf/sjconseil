@@ -23,3 +23,25 @@ Modifications : suppression du halo de fin, de la vague noire, du fond pêche et
 Contrôles faits : build sans erreur ; 1271 liens et sources internes vérifiés, 0 cassé ; 19 familles RH (6 + 9 + 4) ; 6 expériences avec durées et modalités conformes à la fiche ; URL The Dark Lab répond (200) ; aucun débordement horizontal à 375 px ; captures des 5 pages à 1440, 768 et 375 px dans `screenshots/` (premier écran uniquement).
 
 Non fait : Playwright absent, donc pas de test automatisé ; clavier, animations réduites et survol tactile de l'accueil non retestés ; pas de Lighthouse ; aucun déploiement.
+
+## Recette automatisée (21/12/2026)
+
+Outil : Playwright (playwright-core, installé hors du dépôt) avec Chrome local. Scripts dans `docs/refonte/tests-playwright/` (`t.mjs` pages et débordements, `i.mjs` accueil et clavier, `j.mjs` RH et Dark Lab). Pour les relancer : serveur local sur le port 4176, puis `npm i playwright-core` dans un dossier à part.
+
+| Contrôle | Résultat |
+|---|---|
+| 7 pages × 3 largeurs (1440, 768, 375) : débordement horizontal, erreurs console | 0 débordement. 1 seule erreur : `/favicon.ico` absent (404) |
+| Accueil : survol Dark Lab et RH | `data-halo` passe bien à `lab` puis `rh` |
+| Accueil : tabulation sur 14 éléments | focus visible partout, ordre logique |
+| Frise de logos : avance seule, bouton Pause au clavier | OK |
+| Animations réduites : frise immobile, aucune animation infinie | OK |
+| RH : 3 arches visibles ensemble, clic, flèche droite, adresse mise à jour | OK |
+| RH : familles par univers | 6 + 9 + 4 = 19 |
+| RH : branche ouverte au clavier (Entrée), `aria-expanded`, aucun prix ni durée | OK |
+| RH mobile : 6 familles visibles | OK |
+| Dark Lab : 3 intentions de la Dark Map, choix au clavier | OK |
+| Fiche Zone rouge : durée 3 h, présentiel exclusivement, aucun prix | OK |
+
+Défauts trouvés et corrigés : lien « Consulter le programme » coupé en trois lignes avec flèche superposée (la grille de la liste s'appliquait au lien) ; ombres portées retirées des arches.
+
+Reste : favicon absente ; survol tactile réel de l'accueil non testé sur appareil ; Lighthouse non lancé ; relecture humaine des textes.
