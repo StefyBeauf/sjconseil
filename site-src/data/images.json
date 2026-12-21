@@ -204,6 +204,16 @@
       "fichier": "logo-cerfal.webp",
       "l": 308,
       "h": 200
+    },
+    "logo-Sup-de-Luxe.png": {
+      "fichier": "logo-supdeluxe.webp",
+      "l": 200,
+      "h": 200
+    },
+    "logo-ESC-Amiens.jpg": {
+      "fichier": "logo-escamiens.webp",
+      "l": 287,
+      "h": 85
     }
   },
   "experiences": {

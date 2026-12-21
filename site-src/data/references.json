@@ -48,6 +48,14 @@
     {
       "nom": "Cerfal",
       "source": "logo-CERFAL.jpg"
+    },
+    {
+      "nom": "Sup de Luxe Paris",
+      "source": "logo-Sup-de-Luxe.png"
+    },
+    {
+      "nom": "ESC Amiens",
+      "source": "logo-ESC-Amiens.jpg"
     }
   ],
   "secteurs": "Banque · Formation professionnelle · Enseignement supérieur",
