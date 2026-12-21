@@ -739,12 +739,13 @@ body.accueil.theme-ivoire { background: var(--th-fond); color: var(--th-texte); 
 .accueil[data-theme="lab"] .logo img:not(.logo__clair) { opacity: 0; }
 
 /* Halo : même image, assombrie en fondu. Les lignes dorées, saturées, restent lisibles. */
-.hero-accueil::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: inherit; filter: brightness(0.36) saturate(1.9) contrast(1.2); opacity: 0; transition: opacity 1s var(--bascule); }
+.hero-accueil::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: inherit; filter: brightness(0.58) saturate(1.45) contrast(1.08); opacity: 0; transition: opacity 1s var(--bascule); }
 .accueil[data-theme="lab"] .hero-accueil::before { opacity: 1; }
 .hero-accueil__in { z-index: 1; }
 .porte, .mention { transition: opacity 0.7s var(--bascule); }
 .porte__trait { transition: width 0.7s var(--bascule); }
-.hero-accueil[data-halo="lab"] .porte--rh, .hero-accueil[data-halo="rh"] .porte--lab { opacity: 0.62; }
+.hero-accueil[data-halo="rh"] .porte--lab { opacity: 0.62; }
+.hero-accueil[data-halo="lab"] .porte--rh { opacity: 0.88; }
 .hero-accueil[data-halo="lab"] .porte--lab .porte__trait, .hero-accueil[data-halo="rh"] .porte--rh .porte__trait { width: 120px; }
 .accueil[data-theme="lab"] .porte__fleche { border-color: var(--or); color: var(--or); }
 .hero-accueil[data-zone="lab"], .hero-accueil[data-zone="rh"] { cursor: pointer; }
@@ -764,7 +765,7 @@ body.accueil.theme-ivoire { background: var(--th-fond); color: var(--th-texte); 
 }
 
 /* Bascule douce : le bas de l'ouverture se fond dans l'ivoire uni. */
-.hero-accueil__in::after { content: ""; position: absolute; z-index: -1; left: 50%; bottom: 0; width: 100vw; height: clamp(90px, 12vw, 170px); transform: translateX(-50%); background: linear-gradient(transparent, var(--th-fond)); pointer-events: none; }
+.hero-accueil__in::after { content: ""; position: absolute; z-index: -1; left: 50%; bottom: 0; width: 100vw; height: clamp(120px, 16vw, 230px); transform: translateX(-50%); background: linear-gradient(transparent, color-mix(in srgb, var(--th-fond) 14%, transparent) 22%, color-mix(in srgb, var(--th-fond) 45%, transparent) 50%, color-mix(in srgb, var(--th-fond) 80%, transparent) 78%, var(--th-fond)); pointer-events: none; }
 
 .alliances__tout { margin-top: 0.5rem; padding-bottom: 0.5rem; }
 .alliances__tout .lien { color: var(--th-texte); }

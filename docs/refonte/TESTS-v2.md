@@ -65,3 +65,5 @@ Comportement : tout l'arc réagit (reconnaissance du contour sous le curseur), l
 Contrôles : aucun déplacement d'élément entre les deux thèmes (positions comparées) ; contrastes en thème sombre de 10 à 17 (minimum visé 4,5) ; 0 débordement à 375, 768 et 1440 px ; recette précédente rejouée sans régression (19 familles, arches, branches).
 
 Limites : les pages internes ne sont pas concernées (elles gardent leur thème propre) ; en tactile le thème sombre ne s'applique qu'après un premier défilement, pour garder l'accueil ivoire à l'ouverture ; rendu du halo sombre jugé sur captures, à valider par Stéphanie.
+
+Halo sombre adouci (21/12/2026) : filtre du halo passé de « brightness 0,36 / saturation 1,9 / contraste 1,2 » à « 0,58 / 1,45 / 1,08 » ; fondu de bas de bannière allongé et lissé en cinq paliers ; porte inactive moins atténuée (0,88) pour rester lisible. Lignes dorées toujours visibles.
