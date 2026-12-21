@@ -119,6 +119,9 @@ function page({ chemin, titre, description, theme, courant, corps, fichier, styl
 <title>${esc(titre)}</title>
 <meta name="description" content="${esc(court(description))}">
 ${site.apercuNonIndexe ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<link rel="canonical" href="${canon}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icone-32.png">
+<link rel="apple-touch-icon" href="/assets/icone-apple.png">
 <meta name="theme-color" content="${theme === "noir" ? "#0a0a0a" : "#f7f3ec"}">
 <link rel="preload" href="/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
