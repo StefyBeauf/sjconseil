@@ -63,196 +63,76 @@
   },
   "aPropos": {
     "titre": "À propos de Stéphanie Beaufumé",
-    "sections": [
-      {
-        "surtitre": "QUI JE SUIS",
-        "blocs": [
-          {
-            "type": "citation",
-            "lignes": [
-              "Sérieuse sur le fond. Audacieuse sur la forme."
-            ]
-          },
-          {
-            "type": "citation",
-            "lignes": [
-              "Stéphanie Beaufumé"
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "Formatrice RH, IA & transformation des métiers. Conférencière."
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "Depuis 2011, mon parcours professionnel se construit autour d'un même fil conducteur : l'humain et son évolution dans le monde du travail."
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "En 2019, j'ai créé SJ Conseil avec une conviction : la formation doit dépasser la simple transmission de connaissances."
-            ]
-          }
-        ]
-      },
-      {
-        "surtitre": "MON PARCOURS",
-        "blocs": [
-          {
-            "type": "texte",
-            "lignes": [
-              "Mon parcours m'a conduite à évoluer dans les univers du recrutement, de l'enseignement supérieur, de l'accompagnement professionnel et de la formation."
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "Ces expériences m'ont permis de développer un regard croisé sur les attentes des entreprises, les compétences recherchées et les besoins des personnes qui construisent ou font évoluer leur parcours professionnel."
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "Aujourd'hui, je mets cette double lecture au service de formations concrètes, professionnalisantes et adaptées aux transformations du monde du travail."
-            ]
-          }
-        ]
-      },
-      {
-        "surtitre": "MA CONVICTION",
-        "blocs": [
-          {
-            "type": "citation",
-            "lignes": [
-              "Je ne forme pas simplement aux métiers.",
-              "Je prépare à leur évolution."
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "Les métiers évoluent. Les compétences se transforment. Les méthodes de travail se réinventent."
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "La formation ne peut pas rester immobile."
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "Je crois en une pédagogie qui aide à comprendre, à expérimenter, à questionner ses certitudes et à devenir acteur de son évolution professionnelle."
-            ]
-          }
-        ]
-      },
-      {
-        "surtitre": "MA PÉDAGOGIE",
-        "blocs": [
-          {
-            "type": "texte",
-            "lignes": [
-              "Je conçois mes formations comme de véritables expériences d'apprentissage."
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "Études de cas, simulations, mises en situation, intelligence collective, ludification et outils numériques : je mobilise différentes approches pour rendre les apprentissages vivants et directement applicables."
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "Mon objectif n'est pas uniquement de transmettre des connaissances, mais de faire évoluer les pratiques."
-            ]
-          },
-          {
-            "type": "citation",
-            "lignes": [
-              "J'aime transmettre. Mais surtout, j'aime provoquer des déclics."
-            ]
-          }
-        ]
-      },
-      {
-        "surtitre": "AU-DELÀ DU PARCOURS",
-        "blocs": [
-          {
-            "type": "texte",
-            "lignes": [
-              "Il y a aussi la personnalité derrière la formatrice."
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "Les voyages, le sport, la Formule 1 et l'univers de Dark Vador font partie de mes passions."
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "J'aime découvrir de nouveaux horizons, me challenger, observer, expérimenter et sortir des sentiers battus."
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "Un franc-parler assumé, une énergie communicative, une créativité sans cesse renouvelée et une touche d'humour : ma personnalité fait partie intégrante de ma pédagogie."
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "Je prends mon métier très au sérieux, sans nécessairement me prendre trop au sérieux."
-            ]
-          }
-        ]
-      },
-      {
-        "surtitre": "POURQUOI THE DARK LAB ?",
-        "blocs": [
-          {
-            "type": "texte",
-            "lignes": [
-              "L'intelligence artificielle transforme profondément notre environnement professionnel."
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "Mais au-delà des outils, elle soulève une question essentielle : quelle place souhaitons-nous donner à l'humain dans le monde du travail de demain ?"
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "C'est de cette réflexion qu'est né The Dark Lab."
-            ]
-          },
-          {
-            "type": "texte",
-            "lignes": [
-              "Un espace d'expérimentation, de réflexion et de création, conçu pour accompagner l'évolution des métiers et des compétences à travers six expériences pédagogiques immersives."
-            ]
-          },
-          {
-            "type": "citation",
-            "lignes": [
-              "L'intelligence artificielle est le sujet. L'intelligence humaine reste au cœur de l'expérience."
-            ]
-          }
-        ]
-      }
-    ],
-    "lien": "Découvrir The Dark Lab"
+    "ouverture": {
+      "devise": [
+        "Sérieuse sur le fond.",
+        "Audacieuse sur la forme."
+      ],
+      "nom": "Stéphanie Beaufumé",
+      "roles": [
+        "Formatrice RH, IA & transformation des métiers.",
+        "Conférencière.",
+        "Fondatrice de SJ Conseil."
+      ]
+    },
+    "parcours": {
+      "titre": "J'ai toujours travaillé à la rencontre des talents et des organisations.",
+      "reperes": [
+        {
+          "repere": "2011",
+          "textes": [
+            "Depuis 2011, mon parcours professionnel s'est construit entre le monde de l'entreprise et celui de l'enseignement supérieur.",
+            "Le recrutement, les relations écoles, le développement commercial et l'accompagnement des trajectoires professionnelles m'ont permis de comprendre les attentes des entreprises comme celles des candidats.",
+            "J'ai notamment exercé des responsabilités dans l'enseignement supérieur avant de rejoindre l'enseigne Nicolas, où j'ai travaillé sur le recrutement et les relations écoles à l'échelle nationale."
+          ]
+        },
+        {
+          "repere": "2019",
+          "textes": [
+            "En 2019, j'ai créé SJ Conseil avec l'envie de réunir ces différentes expériences autour d'un métier qui me passionne : la formation."
+          ]
+        },
+        {
+          "repere": "Aujourd'hui",
+          "textes": [
+            "Aujourd'hui, j'interviens auprès d'entreprises, de professionnels et d'étudiants sur les enjeux RH, l'employabilité, l'intelligence artificielle et la transformation des métiers."
+          ]
+        }
+      ],
+      "lien": "Découvrir mon parcours sur LinkedIn"
+    },
+    "conception": {
+      "titre": "Une formation réussie commence parfois par une certitude que l'on accepte de remettre en question.",
+      "citation": "J'aime transmettre. Mais surtout, j'aime provoquer des déclics.",
+      "textes": [
+        "J'accorde autant d'importance à ce que les participants apprennent qu'à la manière dont ils vont le vivre.",
+        "Une mise en situation, un débat, un exercice inattendu ou une expérience immersive peuvent parfois faire évoluer un regard bien davantage qu'un long discours.",
+        "C'est cette conviction qui guide la conception de mes formations."
+      ]
+    },
+    "numerique": {
+      "titre": "La curiosité comme moteur. Le numérique comme terrain d'exploration.",
+      "textes": [
+        "J'ai toujours aimé explorer les possibilités offertes par le numérique, expérimenter de nouveaux outils et imaginer d'autres façons d'apprendre.",
+        "L'intelligence artificielle a ouvert un nouveau champ de réflexion dans ma pratique.",
+        "Que deviennent nos compétences lorsque certaines tâches sont automatisées ? Comment évoluent nos métiers ? Quelle place voulons-nous conserver dans nos décisions ?",
+        "Ces questions m'ont conduite à concevoir The Dark Lab, un univers d'expériences pédagogiques immersives consacré aux transformations du travail."
+      ],
+      "lien": "Découvrir The Dark Lab"
+    },
+    "personnalite": {
+      "titre": "Et derrière la formatrice ?",
+      "textes": [
+        "Une passionnée de voyages, de sport et de Formule 1. Une grande curieuse, toujours à la recherche d'une nouvelle idée à explorer, d'un projet à construire ou d'une façon différente de faire les choses."
+      ],
+      "vador": "Et puis, il y a **Dark Vador**.",
+      "suite": [
+        "Si vous me connaissez déjà, vous connaissez peut-être aussi mon surnom : Dark Vador du recrutement.",
+        "Un clin d'œil qui en dit finalement assez long sur ma façon de travailler : de l'exigence, de l'humour et une certaine liberté dans la manière de transmettre."
+      ],
+      "signature": "J'aime prendre mon métier très au sérieux, sans jamais me prendre trop au sérieux.",
+      "cta": "Faisons connaissance"
+    }
   },
   "experts": {
     "titre": "Des experts partenaires.",
@@ -263,9 +143,21 @@
     "nombre": 4
   },
   "references": {
-    "titre": "Références",
-    "intro": "Les entreprises et les établissements d'enseignement supérieur accompagnés par SJ Conseil.",
-    "note": "Aucune référence n'est affichée tant qu'elle n'est pas confirmée. Le site actuel présente 11 logos : leur affichage, les témoignages et les indicateurs de satisfaction sont à confirmer par Stéphanie avant publication."
+    "titre": "Ils me font confiance.",
+    "intro": "Entreprises, écoles de commerce, établissements d'enseignement supérieur et organismes de formation me confient la conception et l'animation de leurs dispositifs pédagogiques.",
+    "complement": {
+      "titre": "Des expertises complémentaires.",
+      "accroche": "Certaines problématiques méritent de croiser les regards.",
+      "textes": [
+        "Selon les enjeux de votre projet, je m'entoure de professionnels avec lesquels je partage une même exigence pédagogique et le goût du terrain.",
+        "Des expertises complémentaires pour enrichir les apprentissages, confronter les approches et donner davantage de sens aux situations professionnelles.",
+        "Je reste votre interlocutrice tout au long du projet."
+      ]
+    },
+    "fin": {
+      "titre": "Et si nous croisions nos expertises autour de votre projet ?",
+      "bouton": "Parlons-en"
+    }
   },
   "contact": {
     "titre": "Construisons votre prochaine formation.",

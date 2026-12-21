@@ -512,28 +512,47 @@ ${f.mentions ? `  <div class="fiche-rh__mentions">${f.mentions.map((m) => `<p>${
 /* ---------- 4. À propos ---------- */
 function aPropos() {
   const p = pg.aPropos;
-  const [qui, ...suite] = p.sections;
-  const [devise, nom, ...reste] = qui.blocs;
-  const rendre = (b) => b.type === "citation"
-    ? `<p class="citation">${b.lignes.map((l) => `<span>${typo(l)}</span>`).join(" ")}</p>`
-    : `<p>${typo(b.lignes[0])}</p>`;
-  const corps = `<section class="large apropos-tete" aria-labelledby="t-apropos">
-  <div>
-    <p class="surtitre">${typo(qui.surtitre)}</p>
-    <h1 id="t-apropos">${typo(devise.lignes[0]).replace(/\. /, ".<br>")}</h1>
-    <p class="apropos-tete__nom">${typo(nom.lignes[0])}</p>
-${reste.map((b, i) => i === 0 ? `    <p class="apropos-tete__role">${typo(b.lignes[0])}</p>` : `    ${rendre(b)}`).join("\n")}
+  const o = p.ouverture, pa = p.parcours, c = p.conception, n = p.numerique, pe = p.personnalite;
+  const par = (t) => `<p>${typo(t)}</p>`;
+  const corps = `<section class="ap-ouverture" aria-labelledby="t-apropos">
+  <div class="ap-ouverture__texte">
+    <h1 id="t-apropos">${o.devise.map((l) => `<span>${typo(l)}</span>`).join(" ")}</h1>
+    <p class="ap-ouverture__nom">${typo(o.nom)}</p>
+    <p class="ap-ouverture__roles">${o.roles.map((r) => `<span>${typo(r)}</span>`).join(" ")}</p>
   </div>
-  <div class="apropos-tete__portrait">${visuel("portrait", images.portrait, "Portrait de Stéphanie Beaufumé", "(max-width: 860px) 80vw, 400px", { prioritaire: true })}</div>
+  <div class="ap-ouverture__portrait">${visuel("portrait", images.portrait, "Portrait de Stéphanie Beaufumé", "(max-width: 860px) 80vw, 460px", { prioritaire: true })}</div>
 </section>
 
-${suite.map((s, i) => `<section class="large rangee apropos-bloc" aria-labelledby="a${i}">
-  <h2 id="a${i}">${typo(s.surtitre)}</h2>
-  <div>${s.blocs.map(rendre).join("\n")}</div>
-</section>`).join("\n\n")}
+<section class="ap-parcours" aria-labelledby="t-parcours">
+  <h2 id="t-parcours">${typo(pa.titre)}</h2>
+${pa.reperes.map((r) => `  <div class="ap-repere">
+    <p class="ap-repere__date${/^\d/.test(r.repere) ? "" : " ap-repere__date--mot"}" aria-hidden="true">${typo(r.repere)}</p>
+    <div class="ap-repere__texte">${r.textes.map(par).join("")}</div>
+  </div>`).join("\n")}
+  <p class="ap-parcours__lien">${lien(pa.lien, site.linkedin, exterieur)}</p>
+</section>
 
-<p class="large apropos-fin">${lien(p.lien, "/the-dark-lab/")} ${lien("LinkedIn", site.linkedin, exterieur)}</p>`;
-  page({ chemin: "/a-propos/", titre: "À propos de Stéphanie Beaufumé, formatrice RH et IA | SJ Conseil", description: "Stéphanie Beaufumé, formatrice RH, IA et transformation des métiers : parcours, conviction, pédagogie active et naissance de The Dark Lab.", theme: "ivoire", courant: "apropos", corps, styles: ["/css/univers.css"], donnees: ORGANISATION });
+<section class="ap-conception" aria-labelledby="t-conception">
+  <h2 id="t-conception">${typo(c.titre)}</h2>
+  <p class="ap-citation">${typo(c.citation)}</p>
+  <div class="ap-conception__texte">${c.textes.map(par).join("")}</div>
+</section>
+
+<section class="ap-numerique" aria-labelledby="t-numerique">
+  <div class="ap-numerique__astre" aria-hidden="true"></div>
+  <h2 id="t-numerique">${typo(n.titre)}</h2>
+  <div class="ap-numerique__texte">${n.textes.map(par).join("")}<p>${lien(n.lien, "/the-dark-lab/")}</p></div>
+</section>
+
+<section class="ap-personnalite" aria-labelledby="t-personnalite">
+  <h2 id="t-personnalite">${typo(pe.titre)}</h2>
+  ${pe.textes.map(par).join("")}
+  <p class="ap-vador">${typo(pe.vador)}</p>
+  ${pe.suite.map(par).join("")}
+  <p class="ap-signature">${typo(pe.signature)}</p>
+  <p class="ap-cta">${lien(pe.cta, "/contact/")}</p>
+</section>`;
+  page({ chemin: "/a-propos/", titre: "À propos de Stéphanie Beaufumé, formatrice RH et IA | SJ Conseil", description: "Stéphanie Beaufumé, formatrice RH, IA et transformation des métiers : parcours, conviction, pédagogie active et naissance de The Dark Lab.", theme: "ivoire", courant: "apropos", corps, styles: ["/css/editorial.css"], donnees: ORGANISATION });
 }
 
 /* ---------- 6. Pages communes ---------- */
@@ -598,13 +617,52 @@ ${ctaContact()}`;
 }
 
 function references() {
-  const p = pg.references;
-  const corps = `${enteteGenerique("Références", p.titre, [p.intro])}
-<section class="section" style="padding-top:0">
-  <div class="wrap"><p class="references-reserve">${esc(p.note)}</p></div>
+  const p = pg.references, r = lire("references.json"), cp = p.complement;
+  const taille = (i) => `width="${i.l}" height="${i.h}" style="width:${Math.round(Math.min(190, Math.max(84, Math.sqrt(11000 * i.l / i.h))))}px"`;
+  const logos = r.logos.filter((l) => images.logos[l.source]);
+  const partenaire = (m, i) => {
+    const [titre, question] = m.croise.question.split(" — ");
+    return `<article class="rf-partenaire${i % 2 ? " rf-partenaire--inverse" : ""}" aria-labelledby="pt-${i}">
+    <div class="rf-partenaire__portrait">${m.portrait ? `<img src="${esc(m.portrait)}" alt="Portrait de ${esc(m.nom)}" loading="lazy">` : `<p class="rf-croix" aria-hidden="true">${m.mots.map((x) => `<span>${typo(x)}</span>`).join('<i>×</i>')}</p>`}</div>
+    <div class="rf-partenaire__texte">
+      <h3 id="pt-${i}">${typo(m.nom)}</h3>
+      <p class="rf-signature">${typo(m.signature)}</p>
+      <p class="rf-fonction">${typo(m.fonction)}</p>
+      ${m.textes.map((t) => `<p>${typo(t)}</p>`).join("\n      ")}
+    </div>
+    <div class="rf-croise">
+      <p class="rf-croise__titre">${typo(titre)}</p>
+      <p class="rf-croise__question">${typo(question)}</p>
+      <p>${typo(m.croise.texte)}</p>
+    </div>
+  </article>`;
+  };
+  const corps = `<section class="rf-ouverture" aria-labelledby="t-refs">
+  <h1 id="t-refs">${typo(p.titre)}</h1>
+  <p class="rf-ouverture__intro">${typo(p.intro)}</p>
 </section>
-${ctaContact()}`;
-  page({ chemin: "/references/", titre: "Références | SJ Conseil", description: p.intro, theme: "ivoire", courant: "references", corps });
+
+<section class="rf-marques" aria-label="Établissements et organisations qui me font confiance">
+  <ul>
+${logos.map((l) => `    <li><img src="/assets/accueil/${images.logos[l.source].fichier}" ${taille(images.logos[l.source])} alt="${esc(l.nom)}" loading="lazy"></li>`).join("\n")}
+  </ul>
+</section>
+
+<section class="rf-complement" aria-labelledby="t-compl">
+  <h2 id="t-compl">${typo(cp.titre)}</h2>
+  <p class="rf-complement__accroche">${typo(cp.accroche)}</p>
+  <div class="rf-complement__texte">${cp.textes.map((t) => `<p>${typo(t)}</p>`).join("")}</div>
+</section>
+
+<section class="rf-partenaires" aria-label="Partenaires">
+  ${r.partenaires.map(partenaire).join("\n  ")}
+</section>
+
+<section class="rf-fin" aria-labelledby="t-fin">
+  <h2 id="t-fin">${typo(p.fin.titre)}</h2>
+  <p>${bouton(p.fin.bouton, contact("Références"))}</p>
+</section>`;
+  page({ chemin: "/references/", titre: "Références | SJ Conseil", description: p.intro, theme: "ivoire", courant: "references", corps, styles: ["/css/editorial.css"] });
 }
 
 function contact_() {

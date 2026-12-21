@@ -12,7 +12,7 @@
 <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/systeme.css">
-<link rel="stylesheet" href="/css/univers.css">
+<link rel="stylesheet" href="/css/editorial.css">
 <script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
   if(location.pathname==="/the-dark-lab/"&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SJ Conseil","url":"https://www.sjconseil.fr/","email":"stephanie@sjconseil.fr","foundingDate":"2019","founder":{"@type":"Person","name":"Stéphanie Beaufumé"},"sameAs":["https://www.linkedin.com/in/stephaniebeaufume/"]}</script>
@@ -37,60 +37,52 @@
   </div>
 </header>
 <main id="contenu" class="contenu">
-<section class="large apropos-tete" aria-labelledby="t-apropos">
-  <div>
-    <p class="surtitre">QUI JE SUIS</p>
-    <h1 id="t-apropos">Sérieuse sur le fond.<br>Audacieuse sur la forme.</h1>
-    <p class="apropos-tete__nom">Stéphanie Beaufumé</p>
-    <p class="apropos-tete__role">Formatrice RH, IA &amp; transformation des métiers. Conférencière.</p>
-    <p>Depuis 2011, mon parcours professionnel se construit autour d'un même fil conducteur : l'humain et son évolution dans le monde du travail.</p>
-    <p>En 2019, j'ai créé SJ Conseil avec une conviction : la formation doit dépasser la simple transmission de connaissances.</p>
+<section class="ap-ouverture" aria-labelledby="t-apropos">
+  <div class="ap-ouverture__texte">
+    <h1 id="t-apropos"><span>Sérieuse sur le fond.</span> <span>Audacieuse sur la forme.</span></h1>
+    <p class="ap-ouverture__nom">Stéphanie Beaufumé</p>
+    <p class="ap-ouverture__roles"><span>Formatrice RH, IA &amp; transformation des métiers.</span> <span>Conférencière.</span> <span>Fondatrice de SJ Conseil.</span></p>
   </div>
-  <div class="apropos-tete__portrait"><picture><source type="image/avif" srcset="/assets/accueil/portrait-480.avif 480w, /assets/accueil/portrait-800.avif 800w, /assets/accueil/portrait-1024.avif 1024w" sizes="(max-width: 860px) 80vw, 400px"><img src="/assets/accueil/portrait-1024.webp" srcset="/assets/accueil/portrait-480.webp 480w, /assets/accueil/portrait-800.webp 800w, /assets/accueil/portrait-1024.webp 1024w" sizes="(max-width: 860px) 80vw, 400px" width="1024" height="1024" alt="Portrait de Stéphanie Beaufumé" decoding="async" fetchpriority="high"></picture></div>
+  <div class="ap-ouverture__portrait"><picture><source type="image/avif" srcset="/assets/accueil/portrait-480.avif 480w, /assets/accueil/portrait-800.avif 800w, /assets/accueil/portrait-1024.avif 1024w" sizes="(max-width: 860px) 80vw, 460px"><img src="/assets/accueil/portrait-1024.webp" srcset="/assets/accueil/portrait-480.webp 480w, /assets/accueil/portrait-800.webp 800w, /assets/accueil/portrait-1024.webp 1024w" sizes="(max-width: 860px) 80vw, 460px" width="1024" height="1024" alt="Portrait de Stéphanie Beaufumé" decoding="async" fetchpriority="high"></picture></div>
 </section>
 
-<section class="large rangee apropos-bloc" aria-labelledby="a0">
-  <h2 id="a0">MON PARCOURS</h2>
-  <div><p>Mon parcours m'a conduite à évoluer dans les univers du recrutement, de l'enseignement supérieur, de l'accompagnement professionnel et de la formation.</p>
-<p>Ces expériences m'ont permis de développer un regard croisé sur les attentes des entreprises, les compétences recherchées et les besoins des personnes qui construisent ou font évoluer leur parcours professionnel.</p>
-<p>Aujourd'hui, je mets cette double lecture au service de formations concrètes, professionnalisantes et adaptées aux transformations du monde du travail.</p></div>
+<section class="ap-parcours" aria-labelledby="t-parcours">
+  <h2 id="t-parcours">J'ai toujours travaillé à la rencontre des talents et des organisations.</h2>
+  <div class="ap-repere">
+    <p class="ap-repere__date" aria-hidden="true">2011</p>
+    <div class="ap-repere__texte"><p>Depuis 2011, mon parcours professionnel s'est construit entre le monde de l'entreprise et celui de l'enseignement supérieur.</p><p>Le recrutement, les relations écoles, le développement commercial et l'accompagnement des trajectoires professionnelles m'ont permis de comprendre les attentes des entreprises comme celles des candidats.</p><p>J'ai notamment exercé des responsabilités dans l'enseignement supérieur avant de rejoindre l'enseigne Nicolas, où j'ai travaillé sur le recrutement et les relations écoles à l'échelle nationale.</p></div>
+  </div>
+  <div class="ap-repere">
+    <p class="ap-repere__date" aria-hidden="true">2019</p>
+    <div class="ap-repere__texte"><p>En 2019, j'ai créé SJ Conseil avec l'envie de réunir ces différentes expériences autour d'un métier qui me passionne : la formation.</p></div>
+  </div>
+  <div class="ap-repere">
+    <p class="ap-repere__date ap-repere__date--mot" aria-hidden="true">Aujourd'hui</p>
+    <div class="ap-repere__texte"><p>Aujourd'hui, j'interviens auprès d'entreprises, de professionnels et d'étudiants sur les enjeux RH, l'employabilité, l'intelligence artificielle et la transformation des métiers.</p></div>
+  </div>
+  <p class="ap-parcours__lien"><a class="lien" href="https://www.linkedin.com/in/stephaniebeaufume/" target="_blank" rel="noopener"><span>Découvrir mon parcours sur LinkedIn</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
 </section>
 
-<section class="large rangee apropos-bloc" aria-labelledby="a1">
-  <h2 id="a1">MA CONVICTION</h2>
-  <div><p class="citation"><span>Je ne forme pas simplement aux métiers.</span> <span>Je prépare à leur évolution.</span></p>
-<p>Les métiers évoluent. Les compétences se transforment. Les méthodes de travail se réinventent.</p>
-<p>La formation ne peut pas rester immobile.</p>
-<p>Je crois en une pédagogie qui aide à comprendre, à expérimenter, à questionner ses certitudes et à devenir acteur de son évolution professionnelle.</p></div>
+<section class="ap-conception" aria-labelledby="t-conception">
+  <h2 id="t-conception">Une formation réussie commence parfois par une certitude que l'on accepte de remettre en question.</h2>
+  <p class="ap-citation">J'aime transmettre. Mais surtout, j'aime provoquer des déclics.</p>
+  <div class="ap-conception__texte"><p>J'accorde autant d'importance à ce que les participants apprennent qu'à la manière dont ils vont le vivre.</p><p>Une mise en situation, un débat, un exercice inattendu ou une expérience immersive peuvent parfois faire évoluer un regard bien davantage qu'un long discours.</p><p>C'est cette conviction qui guide la conception de mes formations.</p></div>
 </section>
 
-<section class="large rangee apropos-bloc" aria-labelledby="a2">
-  <h2 id="a2">MA PÉDAGOGIE</h2>
-  <div><p>Je conçois mes formations comme de véritables expériences d'apprentissage.</p>
-<p>Études de cas, simulations, mises en situation, intelligence collective, ludification et outils numériques : je mobilise différentes approches pour rendre les apprentissages vivants et directement applicables.</p>
-<p>Mon objectif n'est pas uniquement de transmettre des connaissances, mais de faire évoluer les pratiques.</p>
-<p class="citation"><span>J'aime transmettre. Mais surtout, j'aime provoquer des déclics.</span></p></div>
+<section class="ap-numerique" aria-labelledby="t-numerique">
+  <div class="ap-numerique__astre" aria-hidden="true"></div>
+  <h2 id="t-numerique">La curiosité comme moteur. Le numérique comme terrain d'exploration.</h2>
+  <div class="ap-numerique__texte"><p>J'ai toujours aimé explorer les possibilités offertes par le numérique, expérimenter de nouveaux outils et imaginer d'autres façons d'apprendre.</p><p>L'intelligence artificielle a ouvert un nouveau champ de réflexion dans ma pratique.</p><p>Que deviennent nos compétences lorsque certaines tâches sont automatisées ? Comment évoluent nos métiers ? Quelle place voulons-nous conserver dans nos décisions ?</p><p>Ces questions m'ont conduite à concevoir The Dark Lab, un univers d'expériences pédagogiques immersives consacré aux transformations du travail.</p><p><a class="lien" href="/the-dark-lab/"><span>Découvrir The Dark Lab</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p></div>
 </section>
 
-<section class="large rangee apropos-bloc" aria-labelledby="a3">
-  <h2 id="a3">AU-DELÀ DU PARCOURS</h2>
-  <div><p>Il y a aussi la personnalité derrière la formatrice.</p>
-<p>Les voyages, le sport, la Formule 1 et l'univers de Dark Vador font partie de mes passions.</p>
-<p>J'aime découvrir de nouveaux horizons, me challenger, observer, expérimenter et sortir des sentiers battus.</p>
-<p>Un franc-parler assumé, une énergie communicative, une créativité sans cesse renouvelée et une touche d'humour : ma personnalité fait partie intégrante de ma pédagogie.</p>
-<p>Je prends mon métier très au sérieux, sans nécessairement me prendre trop au sérieux.</p></div>
+<section class="ap-personnalite" aria-labelledby="t-personnalite">
+  <h2 id="t-personnalite">Et derrière la formatrice ?</h2>
+  <p>Une passionnée de voyages, de sport et de Formule 1. Une grande curieuse, toujours à la recherche d'une nouvelle idée à explorer, d'un projet à construire ou d'une façon différente de faire les choses.</p>
+  <p class="ap-vador">Et puis, il y a <strong>Dark Vador</strong>.</p>
+  <p>Si vous me connaissez déjà, vous connaissez peut-être aussi mon surnom : Dark Vador du recrutement.</p><p>Un clin d'œil qui en dit finalement assez long sur ma façon de travailler : de l'exigence, de l'humour et une certaine liberté dans la manière de transmettre.</p>
+  <p class="ap-signature">J'aime prendre mon métier très au sérieux, sans jamais me prendre trop au sérieux.</p>
+  <p class="ap-cta"><a class="lien" href="/contact/"><span>Faisons connaissance</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
 </section>
-
-<section class="large rangee apropos-bloc" aria-labelledby="a4">
-  <h2 id="a4">POURQUOI THE DARK LAB ?</h2>
-  <div><p>L'intelligence artificielle transforme profondément notre environnement professionnel.</p>
-<p>Mais au-delà des outils, elle soulève une question essentielle : quelle place souhaitons-nous donner à l'humain dans le monde du travail de demain ?</p>
-<p>C'est de cette réflexion qu'est né The Dark Lab.</p>
-<p>Un espace d'expérimentation, de réflexion et de création, conçu pour accompagner l'évolution des métiers et des compétences à travers six expériences pédagogiques immersives.</p>
-<p class="citation"><span>L'intelligence artificielle est le sujet. L'intelligence humaine reste au cœur de l'expérience.</span></p></div>
-</section>
-
-<p class="large apropos-fin"><a class="lien" href="/the-dark-lab/"><span>Découvrir The Dark Lab</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a> <a class="lien" href="https://www.linkedin.com/in/stephaniebeaufume/" target="_blank" rel="noopener"><span>LinkedIn</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
 </main>
 <footer class="colophon">
   <div class="large colophon__grille">

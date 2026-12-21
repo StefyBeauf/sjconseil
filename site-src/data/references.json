@@ -50,5 +50,25 @@
       "source": "logo-CERFAL.jpg"
     }
   ],
-  "secteurs": "Banque · Formation professionnelle · Enseignement supérieur"
+  "secteurs": "Banque · Formation professionnelle · Enseignement supérieur",
+  "partenaires": [
+    {
+      "nom": "Malik Issad",
+      "signature": "Le Sherlock Holmes des chiffres.",
+      "fonction": "Directeur pédagogique, formateur et consultant en contrôle de gestion, comptabilité et audit.",
+      "textes": [
+        "Depuis plus de vingt ans, Malik Issad explore les chiffres, les processus et les décisions qui façonnent la performance des organisations.",
+        "Son expertise et son regard pédagogique permettent de rendre accessibles des problématiques financières complexes et de développer la capacité à analyser, comprendre et décider."
+      ],
+      "croise": {
+        "question": "Des regards croisés — Que se passe-t-il lorsque les ressources humaines rencontrent la finance ?",
+        "texte": "Ensemble, nous croisons nos expertises pour aborder les enjeux de management, de performance, de développement des compétences et de transformation des organisations sous leurs dimensions humaines et financières."
+      },
+      "mots": [
+        "RH",
+        "Finance"
+      ],
+      "portrait": null
+    }
+  ]
 }
