@@ -95,3 +95,10 @@ html.arrivee--rh body::after { background: var(--ivoire); }
 .colophon__plan { grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); }
 @media (max-width: 700px) { .colophon__plan { grid-auto-flow: row; grid-template-rows: none; } }
 @media (min-width: 1101px) { .nav-principale a { display: inline-flex; align-items: center; min-height: 44px; } }
+
+@media (min-width: 701px) { .colophon__grille > * + * { padding-left: clamp(16px, 2vw, 32px); border-left: 1px solid rgba(185, 149, 88, 0.4); } }
+@media (min-width: 701px) {
+  .colophon__grille { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 3fr); }
+  .colophon__plan { grid-template-columns: repeat(3, auto); grid-template-rows: repeat(3, auto); justify-content: start; }
+  .colophon a { min-height: 36px; }
+}

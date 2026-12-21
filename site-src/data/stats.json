@@ -2,28 +2,20 @@
   "note": "Volumes annuels : estimations moyennes.",
   "chiffres": [
     {
-      "avant": "",
       "valeur": "2019",
-      "libelle": "Création de SJ Conseil",
-      "taille": "grand"
+      "libelle": "Création de SJ Conseil"
     },
     {
-      "avant": "Depuis",
-      "valeur": "2011",
-      "libelle": "Expérience professionnelle",
-      "taille": "moyen"
+      "valeur": "Depuis 2011",
+      "libelle": "Formatrice et intervenante"
     },
     {
-      "avant": "Environ",
-      "valeur": "350",
-      "libelle": "Personnes formées chaque année",
-      "taille": "grand"
+      "valeur": "≈ 350/an",
+      "libelle": "Personnes formées"
     },
     {
-      "avant": "Environ",
-      "valeur": "800",
-      "libelle": "Heures de formation chaque année",
-      "taille": "moyen"
+      "valeur": "≈ 800 h/an",
+      "libelle": "D'animation et de formation"
     }
   ]
 }

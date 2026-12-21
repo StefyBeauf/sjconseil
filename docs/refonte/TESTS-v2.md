@@ -45,3 +45,11 @@ Outil : Playwright (playwright-core, installé hors du dépôt) avec Chrome loca
 Défauts trouvés et corrigés : lien « Consulter le programme » coupé en trois lignes avec flèche superposée (la grille de la liste s'appliquait au lien) ; ombres portées retirées des arches.
 
 Reste : favicon absente ; survol tactile réel de l'accueil non testé sur appareil ; Lighthouse non lancé ; relecture humaine des textes.
+
+## Accueil aligné sur la planche (21/12/2026)
+
+Référence : planche d'accueil fournie par Stéphanie. Changements : manifeste plus grand et plus affirmé, collé à l'ouverture ; titre « Imaginer. Concevoir. Transmettre. » en italique, sans surtitre ni sous-titre ; présentation en bandeau horizontal (devise, filet, portrait rond, nom, rôle, lien) sans paragraphe ; chiffres sur une ligne avec les libellés de la planche (« Formatrice et intervenante », « Personnes formées », « D'animation et de formation », valeurs « ≈ 350/an » et « ≈ 800 h/an ») ; titre « Quelques références » à filets, logos séparés par des points ; fin de page réduite au titre et au lien ; pied de page plus compact avec filets verticaux.
+
+Écarts assumés avec la planche : la ligne des secteurs reste sous « Quelques références » (exigée par la fiche) ; le bouton « Pause » de la frise reste visible ; le texte « Un projet de formation, une conférence… » est retiré de la fin de page (planche) mais conservé dans les données ; l'en-tête (bouton noir « Me contacter ») n'est pas modifié pour rester identique sur tout le site.
+
+Contrôles : aucun débordement à 1024, 1440 et 375 px ; captures `screenshots/accueil-planche-*.png`.

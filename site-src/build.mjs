@@ -158,9 +158,7 @@ function sectionsAccueil() {
   const action = `<section class="galerie" aria-labelledby="t-galerie">
   <p class="galerie__accroche">${site.accueil.signature.map((l) => `<span>${typo(l)}</span>`).join(" ")}</p>
   <header class="galerie__intro" data-anime>
-    <p class="galerie__surtitre">${typo(g.surtitre)}</p>
     <h2 id="t-galerie">${typo(g.titre)}</h2>
-    <p class="galerie__sous">${typo(g.sousTitre)}</p>
   </header>
   <div class="carrousel" data-anime role="region" aria-roledescription="carrousel" aria-label="Photographies de réalisations">
     <div class="carrousel__piste">
@@ -187,12 +185,11 @@ ${photos.map((p, i) => { const info = images.photos[p.id]; return `      <a clas
 </section>`;
 
   const fondatrice = `<section class="fondatrice" aria-labelledby="t-fondatrice">
-  <div class="fondatrice__portrait">${visuel("portrait", images.portrait, "Portrait de Stéphanie Beaufumé", "(max-width: 860px) 80vw, 420px")}</div>
+  <h2 id="t-fondatrice">${f.devise.map((l) => `<span>${typo(l)}</span>`).join(" ")}</h2>
+  <div class="fondatrice__portrait">${visuel("portrait", images.portrait, "Portrait de Stéphanie Beaufumé", "160px")}</div>
   <div class="fondatrice__texte">
-    <h2 id="t-fondatrice">${f.devise.map((l) => `<span>${typo(l)}</span>`).join(" ")}</h2>
     <p class="fondatrice__nom">${typo(f.nom)}</p>
     <p class="fondatrice__role">${typo(f.role)}</p>
-    <p class="fondatrice__recit">${typo(f.texte)}</p>
     <p>${lien(f.bouton, "/a-propos/")}</p>
   </div>
 </section>`;
@@ -201,9 +198,8 @@ ${photos.map((p, i) => { const info = images.photos[p.id]; return `      <a clas
   <div class="large">
     <h2 id="t-chiffres" class="sr-only">SJ Conseil en chiffres</h2>
     <ul>
-${stats.chiffres.map((x) => `      <li class="chiffre chiffre--${x.taille}"><p class="chiffre__valeur">${x.avant ? `<span>${x.avant}</span> ` : ""}<strong>${x.valeur}</strong></p><p class="chiffre__libelle">${typo(x.libelle)}</p></li>`).join("\n")}
+${stats.chiffres.map((x) => `      <li class="chiffre"><p class="chiffre__valeur">${x.valeur}</p><p class="chiffre__libelle">${typo(x.libelle)}</p></li>`).join("\n")}
     </ul>
-    <p class="frise-chiffres__note">${typo(stats.note)}</p>
   </div>
 </section>`;
 
@@ -232,10 +228,8 @@ ${refs.logos.filter((l) => images.logos[l.source]).map((l) => `        <li><img 
   const final = images.decors.final;
   const suite = `<section class="suite" aria-labelledby="t-suite">
   <div class="suite__contenu">
-    <p class="suite__question">${typo(c.question)}</p>
     <h2 id="t-suite">${typo(c.titre)}</h2>
-    <p class="suite__texte">${typo(c.texte)}</p>
-    <p>${bouton(c.bouton, "/contact/")}</p>
+    <p>${lien(c.bouton, "/contact/")}</p>
   </div>
 </section>`;
 
