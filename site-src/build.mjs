@@ -67,7 +67,7 @@ function entete(theme, courant) {
   return `<a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="entete">
   <div class="entete__in">
-    <a class="logo" href="/"><img src="/assets/${logo}" alt="SJ Conseil, accueil" width="261" height="135"></a>
+    <a class="logo" href="/"><img src="/assets/${logo}" alt="SJ Conseil, accueil" width="261" height="135">${courant === "accueil" && theme !== "noir" ? `<img class="logo__clair" src="/assets/logo-sjconseil-blanc.png" alt="" width="261" height="135">` : ""}</a>
     <nav class="nav-principale" id="menu" data-nav aria-label="Navigation principale">
       <ul>
 ${NAV.map((x) => li(x)).join("\n")}
@@ -124,7 +124,7 @@ ${site.apercuNonIndexe ? '<meta name="robots" content="noindex, nofollow">\n' : 
 <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 ${prioritaire ? `<link rel="preload" ${prioritaire} as="image" fetchpriority="high">\n` : ""}${feuilles(chemin, ["/css/style.css", "/css/systeme.css", ...styles])}<script>${arrivee}</script>
 ${donnees ? `<script type="application/ld+json">${JSON.stringify(donnees).replace(/</g, "\\u003c")}</script>\n` : ""}</head>
-<body class="theme-${theme}${chemin === "/" ? " accueil" : ""}">
+<body class="theme-${theme}${chemin === "/" ? " accueil" : ""}"${chemin === "/" ? ' data-theme="rh"' : ""}>
 ${entete(theme, courant)}
 <main id="contenu" class="contenu">
 ${corps}

@@ -23,18 +23,74 @@
   const polygone = (p) => `polygon(${p.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(", ")})`;
 
 
-  // Halo réactif : le survol ou le focus d'une porte change la lumière de toute la bannière.
+  // Thème global : l'univers regardé donne son atmosphère à toute la page, et la garde quand le curseur s'en va.
+  const corps = document.body;
+  const portes = [...document.querySelectorAll("[data-passage]")];
   const regler = (u) => {
-    if (u) hero.dataset.halo = u; else delete hero.dataset.halo;
-    document.body.classList.toggle("halo-lab", u === "lab");
+    if (u) { hero.dataset.halo = u; corps.dataset.theme = u; }
+    else { delete hero.dataset.halo; corps.dataset.theme = "rh"; }
   };
-  document.querySelectorAll("[data-passage]").forEach((p) => {
-    const u = p.dataset.passage;
-    p.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") regler(u); });
-    p.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") regler(null); });
-    p.addEventListener("focus", () => regler(u));
-    p.addEventListener("blur", () => regler(null));
+
+  // Toute la surface de chaque arc réagit, pas seulement le texte : on reconnaît l'arc sous le curseur.
+  const dedans = (x, y, p) => {
+    let in_ = false;
+    for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+      const [xi, yi] = p[i], [xj, yj] = p[j];
+      if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) in_ = !in_;
+    }
+    return in_;
+  };
+  const centre = (p) => [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length];
+  const zone = (x, y) => {
+    const lab = placer(ARCS.lab), rh = placer(ARCS.rh);
+    if (dedans(x, y, lab)) return { u: "lab", sur: true };
+    if (dedans(x, y, rh)) return { u: "rh", sur: true };
+    const [lx, ly] = centre(lab), [rx, ry] = centre(rh);
+    return { u: Math.hypot(x - lx, y - ly) <= Math.hypot(x - rx, y - ry) ? "lab" : "rh", sur: false };
+  };
+  let attente = false;
+  hero.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch" || attente) return;
+    const { clientX: x, clientY: y } = e;
+    attente = true;
+    requestAnimationFrame(() => {
+      attente = false;
+      const z = zone(x, y);
+      if (corps.dataset.theme !== z.u || hero.dataset.halo !== z.u) regler(z.u);
+      if (z.sur) hero.dataset.zone = z.u; else delete hero.dataset.zone;
+    });
   });
+  hero.addEventListener("pointerleave", () => { delete hero.dataset.zone; });
+  // Un clic sur la surface d'un arc ouvre l'univers correspondant.
+  hero.addEventListener("click", (e) => {
+    if (e.target.closest("a, button") || e.button !== 0) return;
+    const z = zone(e.clientX, e.clientY);
+    if (z.sur) hero.querySelector(`[data-passage="${z.u}"]`)?.click();
+  });
+
+  portes.forEach((p) => {
+    const u = p.dataset.passage;
+    p.addEventListener("focus", () => regler(u));
+    p.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") regler(u); });
+  });
+  // Au toucher, la porte la plus proche du centre de l'écran donne son thème pendant le défilement.
+  if (matchMedia("(hover: none)").matches) {
+    let image = false;
+    addEventListener("scroll", () => {
+      if (image) return;
+      image = true;
+      requestAnimationFrame(() => {
+        image = false;
+        const r = hero.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const c = innerHeight * 0.38;
+        const ecart = (p) => { const q = p.getBoundingClientRect(); return c < q.top ? q.top - c : c > q.bottom ? c - q.bottom : 0; };
+        const proche = portes.reduce((m, p) => (ecart(p) < ecart(m) ? p : m));
+        if (corps.dataset.theme !== proche.dataset.passage) regler(proche.dataset.passage);
+      });
+    }, { passive: true });
+  }
+  window.addEventListener("pageshow", () => regler(null));
 
   let enCours;
   const nettoyer = () => {

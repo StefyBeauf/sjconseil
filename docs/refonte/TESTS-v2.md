@@ -53,3 +53,15 @@ Référence : planche d'accueil fournie par Stéphanie. Changements : manifeste 
 Écarts assumés avec la planche : la ligne des secteurs reste sous « Quelques références » (exigée par la fiche) ; le bouton « Pause » de la frise reste visible ; le texte « Un projet de formation, une conférence… » est retiré de la fin de page (planche) mais conservé dans les données ; l'en-tête (bouton noir « Me contacter ») n'est pas modifié pour rester identique sur tout le site.
 
 Contrôles : aucun débordement à 1024, 1440 et 375 px ; captures `screenshots/accueil-planche-*.png`.
+
+## Thème global de l'accueil, deux mondes (21/12/2026)
+
+Audit de l'existant : la bascule ne réagissait qu'au texte des deux portes, se réinitialisait à la sortie du curseur, ne touchait que le haut de page, et le reste de l'accueil utilisait des couleurs écrites en dur.
+
+Mise en œuvre : neuf variables de thème `--th-*` (fond, texte, texte doux, filets, bandeau de logos, filet du pied) déclarées sur le `body` de l'accueil et enregistrées avec `@property`, ce qui les fait s'animer d'elles-mêmes en 1 s (courbe douce) sur tous les éléments qui les utilisent. Le thème se pilote par `data-theme="rh|lab"` sur le `body`. Halo : même image, copie assombrie par filtre en fondu d'opacité (les lignes dorées restent visibles). Logo d'en-tête : les deux versions fournies, noire et blanche, se fondent l'une dans l'autre, sans inversion. Photographies de la galerie : inchangées. Logos de références (fond blanc, opaques) : défilent sur un bandeau ivoire en thème sombre, sans inversion.
+
+Comportement : tout l'arc réagit (reconnaissance du contour sous le curseur), le thème est conservé quand le curseur quitte le halo, le clic sur la surface d'un arc ouvre l'univers, le focus clavier d'une porte donne son thème, au toucher la porte la plus proche de 38 % de la hauteur d'écran donne son thème pendant le défilement et un seul toucher ouvre la page. Animations réduites : bascule quasi instantanée.
+
+Contrôles : aucun déplacement d'élément entre les deux thèmes (positions comparées) ; contrastes en thème sombre de 10 à 17 (minimum visé 4,5) ; 0 débordement à 375, 768 et 1440 px ; recette précédente rejouée sans régression (19 familles, arches, branches).
+
+Limites : les pages internes ne sont pas concernées (elles gardent leur thème propre) ; en tactile le thème sombre ne s'applique qu'après un premier défilement, pour garder l'accueil ivoire à l'ouverture ; rendu du halo sombre jugé sur captures, à valider par Stéphanie.
