@@ -38,7 +38,7 @@ await pg.keyboard.press('Escape');await pg.waitForTimeout(1500);ok(pg.url().ends
 await pg.evaluate(()=>{window.__marque=1});
 const idc=await cur();await pg.click('#'+idc);await pg.waitForTimeout(2000);
 await pg.locator('.commut button').nth(2).click();await pg.waitForTimeout(2200);
-ok(await pg.evaluate(()=>window.__marque===1)&&await pg.locator('.n--famille').count()===4&&pg.url().includes('formation-transformation'),'commutateur univers sans rechargement (4 familles)');
+ok(await pg.evaluate(()=>window.__marque===1)&&await pg.locator('.n--famille').count()===6&&pg.url().includes('formation-transformation'),'commutateur univers sans rechargement (6 familles)');
 await pg.screenshot({path:S+'n-formation.png'});
 // clavier
 await pg.goto('http://localhost:4176/formations/',{waitUntil:'networkidle'});await pg.waitForTimeout(500);
