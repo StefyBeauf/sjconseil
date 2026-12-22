@@ -15,7 +15,6 @@
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/systeme.css">
 <link rel="stylesheet" href="/css/editorial.css">
-<link rel="stylesheet" href="/css/reseau.css">
 <script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
   if(location.pathname==="/the-dark-lab/"&&document.referrer.indexOf("/the-dark-lab/")<0&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
 </head>
@@ -46,60 +45,74 @@
 
 <section class="rf-marques" aria-label="Établissements et organisations qui me font confiance">
   <ul>
-    <li><img src="/assets/accueil/logo-ppa.webp" width="165" height="97" style="width:137px" alt="PPA Business School" loading="lazy"></li>
-    <li><img src="/assets/accueil/logo-ppasport.webp" width="326" height="200" style="width:134px" alt="PPA Sport" loading="lazy"></li>
-    <li><img src="/assets/accueil/logo-inseec.webp" width="122" height="129" style="width:102px" alt="INSEEC" loading="lazy"></li>
-    <li><img src="/assets/accueil/logo-engde.webp" width="430" height="200" style="width:154px" alt="ENGDE" loading="lazy"></li>
-    <li><img src="/assets/accueil/logo-iscod.webp" width="219" height="200" style="width:110px" alt="ISCOD" loading="lazy"></li>
-    <li><img src="/assets/accueil/logo-efficom.webp" width="349" height="89" style="width:190px" alt="EFFICOM" loading="lazy"></li>
-    <li><img src="/assets/accueil/logo-epitechdigital.webp" width="295" height="90" style="width:190px" alt="Epitech Digital" loading="lazy"></li>
-    <li><img src="/assets/accueil/logo-efab.svg" width="72" height="72" style="width:105px" alt="EFAB" loading="lazy"></li>
-    <li><img src="/assets/accueil/logo-saintaspais.webp" width="192" height="132" style="width:126px" alt="Saint-Aspais Melun" loading="lazy"></li>
-    <li><img src="/assets/accueil/logo-w.webp" width="381" height="200" style="width:145px" alt="Paris Panthéon-Assas Université" loading="lazy"></li>
-    <li><img src="/assets/accueil/logo-edc.webp" width="296" height="66" style="width:190px" alt="EDC Paris Business School" loading="lazy"></li>
-    <li><img src="/assets/accueil/logo-cerfal.webp" width="308" height="200" style="width:130px" alt="Cerfal" loading="lazy"></li>
-    <li><img src="/assets/accueil/logo-supdeluxe.webp" width="200" height="200" style="width:105px" alt="Sup de Luxe Paris" loading="lazy"></li>
-    <li><img src="/assets/accueil/logo-escamiens.webp" width="287" height="85" style="width:190px" alt="ESC Amiens" loading="lazy"></li>
+    <li><img src="/assets/accueil/logo-ppa.webp" width="165" height="97" alt="PPA Business School" loading="lazy"></li>
+    <li><img src="/assets/accueil/logo-ppasport.webp" width="326" height="200" alt="PPA Sport" loading="lazy"></li>
+    <li><img src="/assets/accueil/logo-inseec.webp" width="122" height="129" alt="INSEEC" loading="lazy"></li>
+    <li><img src="/assets/accueil/logo-engde.webp" width="430" height="200" alt="ENGDE" loading="lazy"></li>
+    <li><img src="/assets/accueil/logo-iscod.webp" width="219" height="200" alt="ISCOD" loading="lazy"></li>
+    <li><img src="/assets/accueil/logo-efficom.webp" width="349" height="89" alt="EFFICOM" loading="lazy"></li>
+    <li><img src="/assets/accueil/logo-epitechdigital.webp" width="295" height="90" alt="Epitech Digital" loading="lazy"></li>
+    <li><img src="/assets/accueil/logo-efab.svg" width="72" height="72" alt="EFAB" loading="lazy"></li>
+    <li><img src="/assets/accueil/logo-saintaspais.webp" width="192" height="132" alt="Saint-Aspais Melun" loading="lazy"></li>
+    <li><img src="/assets/accueil/logo-w.webp" width="381" height="200" alt="Paris Panthéon-Assas Université" loading="lazy"></li>
+    <li><img src="/assets/accueil/logo-edc.webp" width="296" height="66" alt="EDC Paris Business School" loading="lazy"></li>
+    <li><img src="/assets/accueil/logo-cerfal.webp" width="308" height="200" alt="Cerfal" loading="lazy"></li>
+    <li><img src="/assets/accueil/logo-supdeluxe.webp" width="200" height="200" alt="Sup de Luxe Paris" loading="lazy"></li>
+    <li><img src="/assets/accueil/logo-escamiens.webp" width="287" height="85" alt="ESC Amiens" loading="lazy"></li>
   </ul>
 </section>
 
-<section class="rf-interventions" aria-labelledby="t-interventions">
+<section class="rf-publics" aria-labelledby="t-interventions">
   <h2 id="t-interventions">Mes interventions et collaborations</h2>
-  <div>
-    <div><h3>Établissements d'enseignement supérieur</h3><ul><li>INSEEC</li><li>PPA Business School</li><li>Ascencia Business School</li><li>EDC Paris Business School</li><li>Efrei</li><li>ENGDE</li><li>Sup de Luxe</li><li>ESC Amiens</li><li>École W</li><li>Campus Montsouris</li></ul></div>
-    <div><h3>Entreprises et organisations</h3><ul><li>Secteur bancaire</li><li>Cabinets de recrutement</li></ul></div>
-    <div><h3>Organismes de formation</h3><p>Des collaborations pédagogiques autour de la conception et de l'animation de parcours de formation.</p></div>
-  </div>
+  <article class="rf-pub rf-pub--entreprises">
+    <div class="rf-pub__images"><picture class="ph ph--entreprise-formation"><source type="image/avif" srcset="/assets/photos/entreprise-formation-480.avif 480w, /assets/photos/entreprise-formation-800.avif 800w, /assets/photos/entreprise-formation-1400.avif 1400w" sizes="(max-width: 900px) 92vw, 640px"><img src="/assets/photos/entreprise-formation-480.webp" srcset="/assets/photos/entreprise-formation-480.webp 480w, /assets/photos/entreprise-formation-800.webp 800w, /assets/photos/entreprise-formation-1400.webp 1400w" sizes="(max-width: 900px) 92vw, 640px" width="1400" height="1050" alt="Une intervenante présente une diapositive sur l'intelligence artificielle devant un groupe assis." loading="lazy" decoding="async"></picture><picture class="ph ph--entreprise-equipe"><source type="image/avif" srcset="/assets/photos/entreprise-equipe-480.avif 480w, /assets/photos/entreprise-equipe-800.avif 800w, /assets/photos/entreprise-equipe-1200.avif 1200w" sizes="(max-width: 900px) 50vw, 280px"><img src="/assets/photos/entreprise-equipe-480.webp" srcset="/assets/photos/entreprise-equipe-480.webp 480w, /assets/photos/entreprise-equipe-800.webp 800w, /assets/photos/entreprise-equipe-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 280px" width="1200" height="1600" alt="Trois participants travaillent ensemble sur leurs ordinateurs." loading="lazy" decoding="async"></picture></div>
+    <div class="rf-pub__texte">
+      <h3>Entreprises et organisations</h3>
+      <p>Des formations et des ateliers construits à partir de vos situations de travail.</p>
+      <ul><li>Secteur bancaire</li><li>Cabinets de recrutement</li></ul>
+      <p><a class="lien" href="/contact/?sujet=Formation%20en%20entreprise"><span>Parler de votre projet</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+    </div>
+  </article>
+  <article class="rf-pub rf-pub--superieur">
+    <div class="rf-pub__images"><picture class="ph ph--enseignement"><source type="image/avif" srcset="/assets/photos/enseignement-480.avif 480w, /assets/photos/enseignement-800.avif 800w, /assets/photos/enseignement-1400.avif 1400w" sizes="(max-width: 900px) 92vw, 520px"><img src="/assets/photos/enseignement-480.webp" srcset="/assets/photos/enseignement-480.webp 480w, /assets/photos/enseignement-800.webp 800w, /assets/photos/enseignement-1400.webp 1400w" sizes="(max-width: 900px) 92vw, 520px" width="1400" height="1050" alt="Une intervenante debout anime une séance face à des étudiants attablés." loading="lazy" decoding="async"></picture></div>
+    <div class="rf-pub__texte">
+      <h3>Établissements d'enseignement supérieur</h3>
+      <p>Cours, séminaires et conférences auprès des étudiants, des écoles de commerce aux écoles spécialisées.</p>
+      <p class="rf-pub__aussi">Également : Ascencia Business School · Efrei · École W · Campus Montsouris</p>
+    </div>
+  </article>
+  <article class="rf-pub rf-pub--organismes">
+    <div class="rf-pub__images"><picture class="ph ph--organisme"><source type="image/avif" srcset="/assets/photos/organisme-480.avif 480w, /assets/photos/organisme-800.avif 800w, /assets/photos/organisme-1400.avif 1400w" sizes="(max-width: 900px) 92vw, 420px"><img src="/assets/photos/organisme-480.webp" srcset="/assets/photos/organisme-480.webp 480w, /assets/photos/organisme-800.webp 800w, /assets/photos/organisme-1400.webp 1400w" sizes="(max-width: 900px) 92vw, 420px" width="1400" height="1050" alt="Des participants réunis autour de tables disposées en U." loading="lazy" decoding="async"></picture></div>
+    <div class="rf-pub__texte">
+      <h3>Organismes de formation</h3>
+      <p>Des collaborations pédagogiques autour de la conception et de l'animation de parcours de formation.</p>
+    </div>
+  </article>
 </section>
 
-<section class="reseau" aria-labelledby="t-reseau" data-n="1">
-  <h2 id="t-reseau">Des expertises complémentaires. Une ambition commune.</h2>
-  <p class="reseau__intro">SJ Conseil s'entoure de professionnels aux expertises complémentaires pour concevoir des formations adaptées aux enjeux des entreprises et des établissements d'enseignement.</p>
-  <div class="reseau__scene">
-    <svg class="reseau__traits" aria-hidden="true" focusable="false"></svg>
-    <div class="reseau__centre"><img src="/assets/logo-sjconseil-noir.png" width="261" height="135" alt="SJ Conseil"></div>
-    <button type="button" class="expert" id="expert-0" data-i="0" aria-expanded="false" aria-controls="fiche-0">
-      <span class="expert__arche"><picture><source type="image/avif" srcset="/assets/accueil/malik-issad-480.avif 480w, /assets/accueil/malik-issad-800.avif 800w" sizes="(max-width: 700px) 40vw, 200px"><img src="/assets/accueil/malik-issad-800.webp" srcset="/assets/accueil/malik-issad-480.webp 480w, /assets/accueil/malik-issad-800.webp 800w" sizes="(max-width: 700px) 40vw, 200px" width="800" height="800" alt="Portrait de Malik Issad" decoding="async" loading="lazy"></picture></span>
-      <span class="expert__nom">Malik Issad</span>
-    </button>
-  </div>
-  <p class="reseau__geste">Survolez ou touchez un portrait pour découvrir l'expert.</p>
-  <div class="reseau__fiches">
-    <article class="fiche-expert" id="fiche-0" data-i="0" aria-labelledby="fe-0">
-      <div class="fiche-expert__in">
-        <h3 id="fe-0">Malik Issad</h3>
-        <p class="fiche-expert__fonction">Directeur pédagogique, formateur et consultant en contrôle de gestion, comptabilité et audit.</p>
+<section class="exp-page exp-page--refs" aria-labelledby="t-reseau">
+  <header>
+    <h2 id="t-reseau">Des expertises complémentaires. Une ambition commune.</h2>
+    <p>Je reste votre interlocutrice tout au long du projet.</p>
+  </header>
+  <ul class="exp" data-n="1">
+    <li class="exp__un">
+      <div class="exp__portrait"><picture><source type="image/avif" srcset="/assets/accueil/malik-issad-480.avif 480w, /assets/accueil/malik-issad-800.avif 800w" sizes="(max-width: 700px) 70vw, 340px"><img src="/assets/accueil/malik-issad-800.webp" srcset="/assets/accueil/malik-issad-480.webp 480w, /assets/accueil/malik-issad-800.webp 800w" sizes="(max-width: 700px) 70vw, 340px" width="800" height="800" alt="Portrait de Malik Issad" decoding="async" loading="lazy"></picture></div>
+      <div class="exp__corps">
+        <h3>Malik Issad</h3>
+        <p class="exp__domaines"><b>RH</b><b>Finance</b></p>
         <p class="rf-signature">Le Sherlock Holmes des chiffres.</p>
-        <p>Depuis plus de vingt ans, Malik Issad explore les chiffres, les processus et les décisions qui façonnent la performance des organisations.</p>
-        <p>Son expertise et son regard pédagogique permettent de rendre accessibles des problématiques financières complexes et de développer la capacité à analyser, comprendre et décider.</p>
-        <p class="fiche-expert__domaines"><span>Domaines d'expertise</span><b>RH</b><b>Finance</b></p>
-        <div class="rf-croise fiche-expert__croise"><p class="rf-croise__titre">Des regards croisés</p><p class="rf-croise__question">Que se passe-t-il lorsque les ressources humaines rencontrent la finance ?</p><p>Ensemble, nous croisons nos expertises pour aborder les enjeux de management, de performance, de développement des compétences et de transformation des organisations sous leurs dimensions humaines et financières.</p></div>
-        
-        <button type="button" class="fiche-expert__fermer">Fermer</button>
+        <details class="exp__plus"><summary>Découvrir sa présentation</summary>
+          <div>
+            <p class="exp__fonction">Directeur pédagogique, formateur et consultant en contrôle de gestion, comptabilité et audit.</p>
+            <p>Depuis plus de vingt ans, Malik Issad explore les chiffres, les processus et les décisions qui façonnent la performance des organisations.</p><p>Son expertise et son regard pédagogique permettent de rendre accessibles des problématiques financières complexes et de développer la capacité à analyser, comprendre et décider.</p>
+            <p class="exp__croise">Des regards croisés</p><p class="exp__question">Que se passe-t-il lorsque les ressources humaines rencontrent la finance ?</p><p>Ensemble, nous croisons nos expertises pour aborder les enjeux de management, de performance, de développement des compétences et de transformation des organisations sous leurs dimensions humaines et financières.</p>
+            
+          </div>
+        </details>
       </div>
-    </article>
-  </div>
-  <p class="reseau__note">Je reste votre interlocutrice tout au long du projet.</p>
+    </li>
+  </ul>
 </section>
 
 <section class="rf-fin" aria-labelledby="t-fin">
@@ -124,6 +137,5 @@
   </div>
 </footer>
 <script src="/js/main.js" defer></script>
-<script src="/js/reseau.js" defer></script>
 </body>
 </html>

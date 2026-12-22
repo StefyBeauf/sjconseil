@@ -31,3 +31,14 @@
 .ct-note, .ct__direct { font: 400 0.9375rem/1.5 var(--sans); color: #5c564c; }
 .ct__direct { margin-top: 2rem; }
 .ct-note a, .ct__direct a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Composition en deux parties */
+.ct { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px clamp(32px, 6vw, 96px); max-width: 1240px; margin-inline: auto; padding-inline: var(--gouttiere); align-items: start; }
+.ct__in { max-width: 640px; margin: 0; padding: 0; width: 100%; }
+.ct__image .ph, .ct__image .ph img { display: block; width: 100%; }
+.ct__image .ph img { height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 58% 50%; background: #3b2a1c; }
+.ct__nom { margin-top: 1.4rem; font: 500 1.7rem/1.2 var(--serif); }
+.ct__image .ct__direct { margin-top: 0.6rem; }
+.ct__image .ct__lien { margin-top: 0.6rem; }
+.ct h1 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
+@media (max-width: 900px) { .ct { grid-template-columns: minmax(0, 1fr); } .ct__in { order: -1; max-width: none; } .ct__image .ph img { aspect-ratio: 16 / 9; } }

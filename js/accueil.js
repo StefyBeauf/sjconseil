@@ -236,3 +236,27 @@
   fenetre.addEventListener("touchend", () => { reprise = setTimeout(() => { retenu = false; }, 4000); }, { passive: true });
   requestAnimationFrame(avancer);
 })();
+
+// Chiffres clés : apparition décalée, les volumes annuels se comptent.
+(() => {
+  const bloc = document.querySelector(".frise-chiffres");
+  if (!bloc || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  bloc.classList.add("a-venir");
+  new IntersectionObserver(([e], obs) => {
+    if (!e.isIntersecting) return;
+    obs.disconnect();
+    bloc.classList.remove("a-venir");
+    bloc.querySelectorAll(".chiffre__valeur").forEach((v) => {
+      const texte = v.textContent;
+      const m = texte.match(/^(≈ )(\d+)(.*)$/);
+      if (!m) return;
+      const depart = performance.now();
+      const pas = (t) => {
+        const k = Math.min((t - depart) / 1400, 1);
+        v.textContent = k < 1 ? m[1] + Math.round(m[2] * (1 - (1 - k) ** 3)) + m[3] : texte;
+        if (k < 1) requestAnimationFrame(pas);
+      };
+      requestAnimationFrame(pas);
+    });
+  }, { threshold: 0.4 }).observe(bloc);
+})();

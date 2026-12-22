@@ -780,6 +780,14 @@ body.accueil.theme-ivoire { background: var(--th-fond); color: var(--th-texte); 
 .passerelle { padding-block: clamp(40px, 6vw, 72px) 0; text-align: center; }
 .passerelle h2 { font: 500 clamp(1.5rem, 2.6vw, 2.2rem)/1.2 var(--serif); text-wrap: balance; }
 .passerelle p { max-width: 40em; margin: 0.8rem auto 0; }
+
+.chiffre { transition: opacity 0.8s ease, transform 0.8s var(--courbe); }
+.chiffre:nth-child(2) { transition-delay: 0.12s; }
+.chiffre:nth-child(3) { transition-delay: 0.24s; }
+.chiffre:nth-child(4) { transition-delay: 0.36s; }
+.frise-chiffres.a-venir .chiffre { opacity: 0; transform: translateY(14px); }
+.chiffre__valeur { font-variant-numeric: lining-nums tabular-nums; }
+.defile__piste li { width: 180px; height: 72px; }
 </style>
 <script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
   if(location.pathname==="/the-dark-lab/"&&document.referrer.indexOf("/the-dark-lab/")<0&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
@@ -896,20 +904,20 @@ body.accueil.theme-ivoire { background: var(--th-fond); color: var(--th-texte); 
   <div class="defile" data-defile>
     <div class="defile__fenetre" tabindex="0" role="group" aria-label="Logos de références, liste défilante">
       <ul class="defile__piste">
-        <li><img src="/assets/accueil/logo-ppa.webp" width="88" height="52" alt="PPA Business School" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-ppa-clair.webp" width="88" height="52" alt="" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-ppasport.webp" width="87" height="53" alt="PPA Sport" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-ppasport-clair.webp" width="87" height="53" alt="" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-inseec.webp" width="58" height="61" alt="INSEEC" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-inseec-clair.webp" width="58" height="61" alt="" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-engde.webp" width="99" height="46" alt="ENGDE" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-engde-clair.webp" width="99" height="46" alt="" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-iscod.webp" width="63" height="58" alt="ISCOD" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-iscod-clair.webp" width="63" height="58" alt="" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-efficom.webp" width="134" height="34" alt="EFFICOM" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-efficom-clair.webp" width="134" height="34" alt="" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-epitechdigital.webp" width="123" height="38" alt="Epitech Digital" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-epitechdigital-clair.webp" width="123" height="38" alt="" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-efab.svg" width="60" height="60" alt="EFAB" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-saintaspais.webp" width="82" height="56" alt="Saint-Aspais Melun" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-saintaspais-clair.webp" width="82" height="56" alt="" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-w.webp" width="94" height="49" alt="Paris Panthéon-Assas Université" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-w-clair.webp" width="94" height="49" alt="" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-edc.webp" width="144" height="32" alt="EDC Paris Business School" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-edc-clair.webp" width="144" height="32" alt="" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-cerfal.webp" width="84" height="55" alt="Cerfal" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-cerfal-clair.webp" width="84" height="55" alt="" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-supdeluxe.webp" width="60" height="60" alt="Sup de Luxe Paris" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-supdeluxe-clair.webp" width="60" height="60" alt="" loading="lazy"></li>
-        <li><img src="/assets/accueil/logo-escamiens.webp" width="125" height="37" alt="ESC Amiens" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-escamiens-clair.webp" width="125" height="37" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-ppa.webp" width="87" height="51" alt="PPA Business School" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-ppa-clair.webp" width="87" height="51" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-ppasport.webp" width="85" height="52" alt="PPA Sport" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-ppasport-clair.webp" width="85" height="52" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-inseec.webp" width="53" height="56" alt="INSEEC" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-inseec-clair.webp" width="53" height="56" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-engde.webp" width="97" height="45" alt="ENGDE" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-engde-clair.webp" width="97" height="45" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-iscod.webp" width="61" height="56" alt="ISCOD" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-iscod-clair.webp" width="61" height="56" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-efficom.webp" width="131" height="33" alt="EFFICOM" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-efficom-clair.webp" width="131" height="33" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-epitechdigital.webp" width="120" height="37" alt="Epitech Digital" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-epitechdigital-clair.webp" width="120" height="37" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-efab.svg" width="56" height="56" alt="EFAB" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-saintaspais.webp" width="80" height="55" alt="Saint-Aspais Melun" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-saintaspais-clair.webp" width="80" height="55" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-w.webp" width="92" height="48" alt="Paris Panthéon-Assas Université" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-w-clair.webp" width="92" height="48" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-edc.webp" width="132" height="29" alt="EDC Paris Business School" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-edc-clair.webp" width="132" height="29" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-cerfal.webp" width="82" height="53" alt="Cerfal" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-cerfal-clair.webp" width="82" height="53" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-supdeluxe.webp" width="56" height="56" alt="Sup de Luxe Paris" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-supdeluxe-clair.webp" width="56" height="56" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-escamiens.webp" width="122" height="36" alt="ESC Amiens" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-escamiens-clair.webp" width="122" height="36" alt="" loading="lazy"></li>
       </ul>
     </div>
     <p><button type="button" class="defile__pause" data-pause hidden>Pause</button></p>
