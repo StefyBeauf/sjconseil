@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | SJ Conseil</title>
+<meta name="description" content="Parlons de votre projet : une idée, un besoin, une envie de collaborer ?">
+<link rel="canonical" href="https://www.sjconseil.fr/contact/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icone-32.png">
+<link rel="apple-touch-icon" href="/assets/icone-apple.png">
+<meta name="theme-color" content="#f7f3ec">
+<link rel="preload" href="/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/systeme.css">
+<link rel="stylesheet" href="/css/contact.css">
+<script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
+  if(location.pathname==="/the-dark-lab/"&&document.referrer.indexOf("/the-dark-lab/")<0&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
+</head>
+<body class="theme-ivoire">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="entete__in">
+    <a class="logo" href="/"><img src="/assets/logo-sjconseil-noir.png" alt="SJ Conseil, accueil" width="261" height="135"></a>
+    <nav class="nav-principale" id="menu" data-nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/the-dark-lab/">The Dark Lab</a></li>
+        <li><a href="/formations/">Recrutement, carrières &amp; formation</a></li>
+        <li><a href="/references/">Références</a></li>
+        <li><a href="/a-propos/">À propos</a></li>
+        <li class="nav-contact"><a href="/contact/" aria-current="page">Me contacter</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--noir" href="/contact/">Me contacter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <button class="nav-bouton" type="button" data-nav-bouton aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<main id="contenu" class="contenu">
+<section class="ct">
+  <div class="ct__in">
+    <h1>Parlons de votre projet.</h1>
+    <p class="ct__sous">Une idée, un besoin, une envie de collaborer ?</p>
+    <form class="ct-form" id="contact-form" novalidate data-mail="stephanie@sjconseil.fr" data-envoi="">
+      <div class="ct-duo"><div class="ct-champ"><label for="nom">Nom</label><input id="nom" name="nom" type="text" autocomplete="family-name" required><span class="ct-ligne" aria-hidden="true"></span><span class="ct-erreur" id="nom-err" role="alert"></span></div><div class="ct-champ"><label for="prenom">Prénom</label><input id="prenom" name="prenom" type="text" autocomplete="given-name" required><span class="ct-ligne" aria-hidden="true"></span><span class="ct-erreur" id="prenom-err" role="alert"></span></div></div>
+      <div class="ct-champ"><label for="entreprise">Entreprise ou établissement</label><input id="entreprise" name="entreprise" type="text" autocomplete="organization"><span class="ct-ligne" aria-hidden="true"></span><span class="ct-erreur" id="entreprise-err" role="alert"></span></div>
+      <div class="ct-champ"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="email" required><span class="ct-ligne" aria-hidden="true"></span><span class="ct-erreur" id="email-err" role="alert"></span></div>
+      <div class="ct-champ"><label for="projet">Parlez-moi de votre projet</label><textarea id="projet" name="projet" rows="3" required></textarea><span class="ct-ligne" aria-hidden="true"></span><span class="ct-erreur" id="projet-err" role="alert"></span></div>
+      <input type="hidden" name="sujet" value="Contact depuis le site SJ Conseil">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button class="ct-envoi" type="submit"><span>Envoyer ma demande</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <p class="ct-merci" id="contact-merci" role="status" hidden>Merci. Votre messagerie s'ouvre avec votre message prêt à partir. S'il ne s'ouvre pas, écrivez-moi à <a href="mailto:stephanie@sjconseil.fr">stephanie@sjconseil.fr</a>.</p>
+    </form>
+    <p class="ct__lien"><a class="lien" href="https://www.linkedin.com/in/stephaniebeaufume/" rel="noopener noreferrer" target="_blank"><span>Me retrouver sur LinkedIn</span></a></p>
+  </div>
+</section>
+</main>
+<footer class="colophon">
+  <div class="large colophon__grille">
+    <div class="colophon__marque">
+      <img src="/assets/logo-sjconseil-blanc.png" alt="SJ Conseil" width="261" height="135" loading="lazy">
+      <p>Organisme de formation · Recrutement, carrières & formation · The Dark Lab</p>
+    </div>
+    <nav aria-labelledby="p-plan">
+      <h2 id="p-plan">Parcourir</h2>
+      <ul class="colophon__plan"><li><a href="/">Accueil</a></li><li><a href="/the-dark-lab/">The Dark Lab</a></li><li><a href="/formations/">Recrutement, carrières &amp; formation</a></li><li><a href="/references/">Références</a></li><li><a href="/a-propos/">À propos</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://www.linkedin.com/in/stephaniebeaufume/" target="_blank" rel="noopener">LinkedIn</a></li></ul>
+    </nav>
+    <nav aria-labelledby="p-legal">
+      <h2 id="p-legal">Informations légales</h2>
+      <ul><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Politique de confidentialité</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<script src="/js/main.js" defer></script>
+<script src="/js/contact.js" defer></script>
+</body>
+</html>

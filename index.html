@@ -1,346 +1,942 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SJ Conseil - Formation RH et évolution des métiers à l’ère de l’IA</title>
-    <meta name="description" content="SJ Conseil accompagne les organisations en formation RH, développement des compétences, consulting et formation en évolution des métiers à l’ère de l’IA.">
-    <link rel="canonical" href="https://www.sjconseil.fr/">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="SJ Conseil - Formation RH et évolution des métiers à l’ère de l’IA">
-    <meta property="og:description" content="Conseil et formation pour accompagner les talents, les équipes et les métiers dans un monde du travail en transformation.">
-    <meta property="og:url" content="https://www.sjconseil.fr/">
-    <meta property="og:image" content="https://www.sjconseil.fr/assets/hero-v3.png">
-    <meta name="theme-color" content="#080706">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "SJ Conseil",
-        "url": "https://www.sjconseil.fr/",
-        "email": "stephanie@sjconseil.fr",
-        "telephone": "+33659684558",
-        "founder": {
-          "@type": "Person",
-          "name": "Stéphanie Beaufumé",
-          "jobTitle": "Consultante RH, formatrice et consultante en évolution des métiers à l’ère de l’IA"
-        },
-        "areaServed": "France",
-        "serviceType": [
-          "Formation professionnelle",
-          "Conseil RH",
-          "Évolution des métiers à l’ère de l’IA",
-          "Formation IA RH"
-        ]
-      }
-    </script>
-  </head>
-  <body>
-    <header class="site-header" data-header>
-      <div class="nav-shell">
-        <a class="brand" href="#accueil" aria-label="Accueil SJ Conseil">
-          <img src="assets/logo-SJConseil.png" alt="SJ Conseil" class="brand-logo" width="220" height="95" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-          <span class="brand-fallback" hidden>SJ Conseil</span>
-        </a>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SJ Conseil : formation, RH et transformation des métiers</title>
+<meta name="description" content="SJ Conseil, organisme de formation : formation RH, recrutement, employabilité et expériences immersives sur l'intelligence artificielle avec The Dark Lab.">
+<link rel="canonical" href="https://www.sjconseil.fr/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icone-32.png">
+<link rel="apple-touch-icon" href="/assets/icone-apple.png">
+<meta name="theme-color" content="#f7f3ec">
+<link rel="preload" href="/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fond-accueil.avif" type="image/avif" as="image" fetchpriority="high">
+<style>
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500; font-display: swap; src: url('/fonts/cormorant-garamond-500-italic.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 600; font-display: swap; src: url('/fonts/cormorant-garamond-600-italic.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/cormorant-garamond-500.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/cormorant-garamond-600.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/cormorant-garamond-700.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/dm-sans-400.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/dm-sans-500.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/dm-sans-600.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-        <nav class="desktop-nav" aria-label="Navigation principale">
-          <a href="#accueil">Accueil</a>
-          <a href="#formation-rh">Formation & RH</a>
-          <a href="#cooperation-ia">Métiers & IA</a>
-          <a href="#references">Références</a>
-          <a href="#apropos">À propos</a>
-          <a class="nav-cta" href="#contact">Contact</a>
-        </nav>
+/* SJ Conseil - refonte (prévisualisation). Voir docs/refonte/02-design-system.md */
 
-        <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" data-menu-toggle>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </header>
+:root {
+  --noir: #0a0a0a;
+  --graphite: #181818;
+  --ivoire: #f7f3ec;
+  --blanc: #fffcf7;
+  --or: #b99558;
+  --or-texte: #7a5c27;
+  --gris-clair: #5c564c;
+  --gris-sombre: #b5aea2;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --max: 1180px;
+  --gouttiere: clamp(24px, 4vw, 56px);
+  --h-entete: 84px;
+}
 
-    <nav class="mobile-menu" aria-label="Navigation mobile" data-mobile-menu>
-      <a href="#accueil">Accueil</a>
-      <a href="#formation-rh">Formation & RH</a>
-      <a href="#cooperation-ia">Métiers & IA</a>
-      <a href="#references">Références</a>
-      <a href="#apropos">À propos</a>
-      <a href="#contact">Contact</a>
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font: 400 1.125rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.theme-ivoire { background: var(--ivoire); color: var(--noir); --accent: var(--or-texte); --discret: var(--gris-clair); --filet: rgba(92, 86, 76, 0.28); }
+.theme-noir { background: var(--noir); color: var(--ivoire); --accent: var(--or); --discret: var(--gris-sombre); --filet: rgba(185, 149, 88, 0.4); }
+
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 16px; top: -80px; z-index: 100;
+  background: var(--noir); color: var(--ivoire); padding: 12px 18px; border-radius: 4px;
+}
+.skip-link:focus { top: 12px; }
+
+.contenu { scroll-margin-top: var(--h-entete); }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gouttiere); }
+.section { padding-block: clamp(72px, 9vw, 120px); }
+
+/* ---------- Typographie ---------- */
+
+h1 { font: 700 clamp(2.5rem, 5.2vw, 4rem)/1.05 var(--serif); letter-spacing: -0.01em; }
+.theme-noir h1 { font-weight: 500; }
+h2 { font: 600 clamp(1.875rem, 3.4vw, 2.75rem)/1.12 var(--serif); }
+h3 { font: 600 clamp(1.375rem, 2vw, 1.75rem)/1.2 var(--serif); }
+
+.sous-titre { font: italic 500 clamp(1.375rem, 2.4vw, 1.75rem)/1.3 var(--serif); }
+.discret { color: var(--discret); }
+.petit { font-size: 0.9375rem; }
+
+.eyebrow {
+  display: flex; align-items: center; gap: 1rem;
+  font: 500 0.8125rem/1.4 var(--sans); letter-spacing: 0.3em; text-transform: uppercase;
+}
+.eyebrow::before { content: ""; width: 48px; height: 1px; background: var(--or); flex: none; }
+
+/* ---------- Boutons ---------- */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem;
+  min-height: 48px; padding: 0 1.5rem; border-radius: 4px; border: 1px solid transparent;
+  font: 500 1rem/1 var(--sans); text-decoration: none; cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn--or { background: var(--or); color: var(--noir); font: 600 1.25rem/1 var(--serif); }
+.btn--or:hover { background: #c6a468; }
+.btn--noir { background: var(--noir); color: var(--ivoire); }
+.btn--noir:hover { background: var(--graphite); }
+.btn--noir svg { color: var(--or); }
+.btn--contour { border-color: var(--accent); color: inherit; background: transparent; }
+.btn--contour:hover { background: rgba(185, 149, 88, 0.14); }
+.theme-noir .btn--contour { font: 500 1.125rem/1 var(--serif); }
+
+.lien-souligne {
+  display: inline-block; padding-block: 0.4rem; text-decoration: none;
+  border-bottom: 2px solid var(--or); font-size: 1rem;
+}
+.lien-souligne:hover { border-bottom-color: currentColor; }
+
+/* ---------- En-tête ---------- */
+
+.entete { position: sticky; top: 0; z-index: 50; height: var(--h-entete); }
+.theme-ivoire .entete { background: rgba(247, 243, 236, 0.96); }
+.theme-noir .entete { background: rgba(10, 10, 10, 0.96); }
+.entete__in {
+  height: 100%; max-width: 1400px; margin-inline: auto; padding-inline: var(--gouttiere);
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.logo { display: block; flex: none; }
+.logo img { height: 56px; width: auto; }
+.marque-lab { font: 500 1.125rem/1 var(--sans); letter-spacing: 0.4em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
+
+.nav-principale { margin-inline: auto; }
+.nav-principale ul { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem); align-items: center; }
+.nav-principale a {
+  display: inline-block; padding: 0.6rem 0; text-decoration: none;
+  font: 500 0.9375rem/1.2 var(--sans); border-bottom: 3px solid transparent;
+}
+.nav-principale a:hover { border-bottom-color: rgba(185, 149, 88, 0.6); }
+.nav-principale a[aria-current="page"] { border-bottom-color: var(--or); font-weight: 600; }
+
+.entete .btn { min-height: 44px; padding-inline: 1.25rem; font-size: 0.9375rem; }
+
+.nav-bouton {
+  display: none; margin-left: auto; min-height: 44px; padding: 0 1rem;
+  background: transparent; color: inherit; border: 1px solid var(--filet); border-radius: 4px;
+  font: 500 0.9375rem var(--sans); cursor: pointer;
+}
+
+/* ---------- Accueil ---------- */
+
+.hero-accueil {
+  position: relative; overflow: hidden;
+  min-height: min(calc(100svh - var(--h-entete)), 820px);
+  display: flex; flex-direction: column;
+  background: #f3e0d2 url("/assets/fond-accueil.webp") center / cover no-repeat;
+  background-image: image-set(url("/assets/fond-accueil.avif") type("image/avif"), url("/assets/fond-accueil.webp") type("image/webp"));
+}
+.hero-accueil__in {
+  position: relative; flex: 1; width: 100%; max-width: 1400px; margin-inline: auto;
+  padding: clamp(24px, 4vw, 48px) var(--gouttiere) clamp(48px, 6vw, 80px);
+  display: flex; flex-direction: column; gap: clamp(24px, 4vw, 56px);
+}
+.mention { font: 500 0.875rem/1.4 var(--sans); letter-spacing: 0.34em; text-transform: uppercase; }
+.portes { flex: 1; display: grid; grid-template-columns: minmax(0, 26%) minmax(0, 1fr) minmax(0, 36%); align-items: center; }
+.porte { display: block; text-decoration: none; padding: 1rem 0; }
+.porte--lab { grid-column: 1; margin-left: clamp(0px, 4vw, 64px); }
+.porte--rh { grid-column: 3; }
+.porte h2 { font: 700 clamp(2.5rem, 5.4vw, 4.75rem)/0.98 var(--serif); letter-spacing: -0.01em; }
+.porte__trait { display: block; width: 72px; height: 4px; background: var(--or); margin: 1.5rem 0 1.25rem; }
+.porte p { font: italic 500 clamp(1.25rem, 2vw, 1.75rem)/1.25 var(--serif); max-width: 15em; }
+.porte__fleche {
+  display: grid; place-items: center; width: 56px; height: 56px; margin-top: 1.5rem;
+  border: 2px solid var(--or-texte); border-radius: 50%; color: var(--or-texte);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.porte__fleche svg { width: 24px; height: 24px; }
+.porte:hover .porte__fleche, .porte:focus-visible .porte__fleche { background: var(--or-texte); color: var(--blanc); }
+
+.entrees { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+.entree { border-top: 1px solid var(--filet); padding-top: 2rem; }
+.entree p { margin-top: 1rem; }
+.entree .mots { margin-top: 1rem; }
+.entree .lien-souligne { margin-top: 1.25rem; }
+
+.deux-colonnes { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+.formats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem; }
+.format { border-top: 1px solid var(--filet); padding-top: 1rem; }
+.format strong { display: block; font: 600 1.25rem/1.25 var(--serif); }
+.format span { color: var(--accent); font: italic 500 1.25rem/1.4 var(--serif); }
+
+.portrait-reserve {
+  aspect-ratio: 4 / 3; max-width: 320px; display: flex; align-items: flex-end; padding: 1rem;
+  background: linear-gradient(160deg, #efe6d6, #e3d3b8); border-radius: 4px;
+}
+.note-reserve { font: 500 0.75rem/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--discret); }
+
+.references-reserve { border: 1px dashed var(--filet); padding: 2rem; color: var(--discret); }
+
+.contact-bloc { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end; }
+.contact-bloc .actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+
+/* ---------- Fiche (formation / expérience) ---------- */
+
+.fiche { display: grid; grid-template-columns: 45fr 55fr; min-height: calc(100svh - var(--h-entete)); }
+.fiche__visuel { position: relative; min-height: 360px; overflow: hidden; }
+.theme-ivoire .fiche__visuel {
+  background:
+    radial-gradient(ellipse at 30% 35%, rgba(255, 252, 247, 0.75), transparent 55%),
+    linear-gradient(145deg, #efe3d0, #dcc59e 62%, #c9a96b);
+  border-radius: 0 58% 58% 0 / 0 50% 50% 0; border-right: 2px solid var(--or);
+}
+.theme-noir .fiche__visuel { background: var(--fond-visuel); }
+.fiche__visuel .note-reserve { position: absolute; left: 1.5rem; bottom: 1.5rem; right: 1.5rem; }
+.fiche__contenu { padding: clamp(24px, 3vw, 40px) var(--gouttiere) clamp(32px, 4vw, 56px) clamp(32px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; gap: 1.1rem; }
+.fiche__contenu .sous-titre { max-width: 28em; }
+.fiche__contenu > p { max-width: 38em; }
+
+.fil { font-size: 0.9375rem; color: var(--discret); }
+.fil ol { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; }
+.fil li + li::before { content: "›"; margin-right: 0.6rem; }
+.fil a { color: inherit; }
+.fil [aria-current="page"] { color: var(--noir); font-weight: 600; }
+
+.retour { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; color: var(--ivoire); text-decoration: none; }
+.retour svg { width: 26px; height: 26px; }
+
+.reperes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; }
+.repere { padding: 0.25rem 0.75rem; text-align: center; display: grid; justify-items: center; align-content: start; gap: 0.15rem; font-size: 0.9375rem; line-height: 1.3; color: var(--accent); }
+.repere + .repere { border-left: 1px solid var(--filet); }
+.repere svg { width: 32px; height: 32px; margin-bottom: 0.35rem; }
+.repere span { color: inherit; }
+.repere .l1 { color: var(--noir); }
+.theme-noir .repere .l1 { color: var(--ivoire); }
+.repere .l2 { color: var(--discret); }
+.theme-ivoire .repere .l1, .theme-ivoire .repere .l2 { color: var(--noir); }
+
+.deux-listes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(24px, 4vw, 56px); }
+.deux-listes h2 { font: 600 1.125rem/1.2 var(--sans); display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+.deux-listes h2::before { content: ""; width: 32px; height: 2px; background: var(--or); flex: none; }
+.liste-coches li { display: flex; gap: 0.75rem; padding-block: 0.15rem; font-size: 0.9375rem; line-height: 1.4; }
+.liste-coches svg { width: 18px; height: 18px; margin-top: 0.2rem; flex: none; color: var(--or-texte); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+
+/* ---------- Texte courant sur fond noir ---------- */
+
+.bloc-texte { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+.bloc-texte h2 { margin-bottom: 1.25rem; }
+.bloc-texte p + p { margin-top: 1rem; }
+.theme-noir .liste-coches svg { color: var(--or); }
+.signature { font: italic 500 clamp(1.5rem, 2.6vw, 2rem)/1.3 var(--serif); color: var(--accent); }
+.section--filet { border-top: 1px solid var(--filet); }
+
+/* ---------- Galerie The Dark Lab ---------- */
+
+.hero-lab { position: relative; overflow: hidden; background: #0a0a0a url('/assets/fond-lab.webp') center / cover no-repeat; }
+.hero-lab__in {
+  position: relative; max-width: 1400px; margin-inline: auto; padding: clamp(32px, 5vw, 64px) var(--gouttiere) clamp(32px, 5vw, 64px);
+  display: grid; grid-template-columns: 5fr 7fr; gap: 2rem; align-items: center; min-height: 440px;
+}
+.hero-lab h1 { font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 600; line-height: 0.98; margin-top: 1.5rem; }
+.hero-lab .trait { display: block; width: 56px; height: 4px; background: var(--or); margin-top: 1.5rem; }
+.cercle { color: var(--noir); padding-left: clamp(0px, 6vw, 96px); }
+.cercle .eyebrow::before { display: none; }
+.cercle .eyebrow { letter-spacing: 0.34em; }
+.cercle .accroche { font: italic 700 clamp(2rem, 4.2vw, 3.5rem)/1.05 var(--serif); margin-top: 1.25rem; max-width: 11em; }
+
+.tuiles { display: grid; grid-template-columns: repeat(6, 1fr); max-width: 1400px; margin-inline: auto; padding-inline: var(--gouttiere); }
+.tuile {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: clamp(300px, 30vw, 400px); padding: 1.25rem; overflow: hidden;
+  border: 1px solid rgba(185, 149, 88, 0.35); text-decoration: none; color: var(--ivoire);
+  background: var(--fond);
+}
+.tuile::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(5, 5, 5, 0.85)); }
+.tuile > * { position: relative; }
+.tuile h3 { font: 500 clamp(1.5rem, 2.2vw, 1.875rem)/1.1 var(--serif); }
+.tuile__barre { display: block; width: 32px; height: 4px; background: var(--or); margin-top: 0.9rem; transition: width 0.25s ease; }
+a.tuile:hover .tuile__barre, a.tuile:focus-visible .tuile__barre { width: 64px; }
+a.tuile:hover { border-color: var(--or); }
+.tuile--a-venir { cursor: default; }
+
+.fond-monde { --fond: radial-gradient(ellipse 90% 40% at 50% 92%, #e0872c 0, #6a3a10 25%, transparent 60%), linear-gradient(#10100f, #050505); }
+.fond-destination { --fond: linear-gradient(180deg, #d9a566 0%, #8a6a45 28%, #2a2018 62%, #0d0c0a); }
+.fond-code { --fond: radial-gradient(ellipse at 30% 25%, #77736b, #1e1d1b 58%, #0a0a0a); }
+.fond-zone { --fond: radial-gradient(circle at 50% 58%, #d31c08 0, #5a0d06 26%, #140a09 66%); }
+.fond-alliance { --fond: radial-gradient(circle at 72% 30%, #8d8274, #1e1b18 62%, #0a0a0a); }
+.fond-protocole { --fond: linear-gradient(90deg, #0a0a0a 55%, #3c2b15 82%, #dba867 100%); }
+
+/* ---------- Page familles RH ---------- */
+
+.intro-rh { padding-block: clamp(56px, 8vw, 104px) clamp(32px, 5vw, 56px); }
+.intro-rh h1 { max-width: 14em; margin-top: 1.5rem; }
+.intro-rh .corps { margin-top: 2rem; max-width: 40em; display: grid; gap: 1rem; }
+
+.familles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.famille { border-top: 4px solid var(--or); padding: 1.5rem 0 0; }
+.famille--1 { background: linear-gradient(180deg, rgba(185, 149, 88, 0.16), transparent 40%); }
+.famille--2 { background: linear-gradient(180deg, rgba(10, 10, 10, 0.07), transparent 40%); }
+.famille--3 { background: linear-gradient(180deg, rgba(255, 252, 247, 0.9), transparent 40%); }
+.famille > * { margin-inline: 1.25rem; }
+.famille h2 { font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
+.famille__nom { font: 500 0.8125rem/1.4 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; color: var(--or-texte); margin-bottom: 0.75rem; }
+.famille p { margin-top: 1rem; font-size: 1rem; }
+.famille .btn { margin-top: 1.5rem; }
+.famille .liste-thematiques { margin-block: 1.5rem 1.5rem; }
+.js .liste-thematiques[hidden] { display: none; }
+.liste-thematiques li { border-top: 1px solid var(--filet); padding-block: 0.9rem; }
+.liste-thematiques a { text-decoration: none; display: block; }
+.liste-thematiques a:hover strong { text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
+.liste-thematiques strong { display: block; font: 600 1.25rem/1.25 var(--serif); }
+.liste-thematiques span { display: block; font-size: 0.9375rem; color: var(--gris-clair); margin-top: 0.2rem; }
+.liste-thematiques .a-venir { color: var(--gris-clair); font-size: 0.8125rem; }
+
+/* ---------- Pied de page ---------- */
+
+.pied { border-top: 1px solid var(--filet); padding-block: 2.5rem; font-size: 0.9375rem; }
+.pied__in { max-width: 1400px; margin-inline: auto; padding-inline: var(--gouttiere); display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; justify-content: space-between; align-items: center; }
+.pied nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.pied a { display: inline-block; padding-block: 0.5rem; }
+
+/* ---------- Tablette et mobile ---------- */
+
+@media (max-width: 1100px) {
+  .tuiles { grid-template-columns: repeat(3, 1fr); }
+  .entete .btn { display: none; }
+  .nav-bouton { display: inline-flex; align-items: center; }
+  .nav-principale {
+    position: absolute; left: 0; right: 0; top: var(--h-entete); margin: 0; display: none;
+    padding: 1rem var(--gouttiere) 1.5rem; border-bottom: 1px solid var(--filet);
+  }
+  .theme-ivoire .nav-principale { background: var(--ivoire); }
+  .theme-noir .nav-principale { background: var(--noir); }
+  .nav-principale.est-ouvert { display: block; }
+  .nav-principale ul { flex-direction: column; align-items: flex-start; gap: 0; }
+  .nav-principale a { padding: 0.9rem 0; font-size: 1.0625rem; }
+}
+
+@media (max-width: 860px) {
+  :root { --h-entete: 72px; }
+  .logo img { height: 48px; }
+  .hero-accueil { min-height: 0; background-color: #f4e6d6; background-size: 100% auto; background-position: top center; }
+  .hero-accueil__in { padding-top: clamp(150px, 38vw, 330px); }
+  .mention { position: absolute; top: 1.25rem; left: var(--gouttiere); right: var(--gouttiere); background: rgba(247, 243, 236, 0.88); padding: 0.5rem 0.75rem; letter-spacing: 0.2em; font-size: 0.75rem; }
+  .portes { grid-template-columns: 1fr; gap: 1rem; align-items: stretch; }
+  .porte--lab, .porte--rh { grid-column: 1; margin: 0; padding: 2rem 1.5rem; border-radius: 4px; }
+  .porte--lab { background: rgba(10, 10, 10, 0.9); color: var(--ivoire); }
+  .porte--lab .porte__fleche { border-color: var(--or); color: var(--or); }
+  .porte--lab:hover .porte__fleche { background: var(--or); color: var(--noir); }
+  .porte--rh { background: rgba(255, 252, 247, 0.86); border: 1px solid var(--or); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .porte h2 { font-size: clamp(2.25rem, 9vw, 3rem); }
+  .entrees, .deux-colonnes, .bloc-texte, .contact-bloc, .deux-listes, .familles, .hero-lab__in { grid-template-columns: 1fr; }
+  .formats { grid-template-columns: 1fr 1fr; }
+  .fiche { grid-template-columns: 1fr; min-height: 0; }
+  .fiche__visuel { min-height: 260px; }
+  .theme-ivoire .fiche__visuel { border-radius: 0 0 40% 40% / 0 0 30% 30%; border-right: 0; border-bottom: 2px solid var(--or); }
+  .fiche__contenu { padding-inline: var(--gouttiere); }
+  .reperes { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 1rem 0; }
+  .repere:nth-child(odd) { border-left: 0; }
+  .cercle { background: linear-gradient(160deg, #fbede0, #f7f3ec); border-radius: 24px; padding: 2rem 1.5rem; }
+  .hero-lab { background-position: 18% 50%; }
+  .contact-bloc .actions { align-items: flex-start; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 1.0625rem; }
+  .tuiles { grid-template-columns: 1fr 1fr; padding-inline: 12px; }
+  .tuile { min-height: 220px; }
+  .formats { grid-template-columns: 1fr; }
+  .marque-lab { font-size: 0.9375rem; letter-spacing: 0.28em; }
+}
+
+/* ---------- Réduction des animations ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Fiche : contenu resserré pour tenir sur un écran d'ordinateur */
+.fiche__contenu { gap: 0.9rem; }
+.fiche__contenu h1 { font-size: clamp(2.25rem, 4.4vw, 3.5rem); }
+.fiche__contenu .sous-titre { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+.fiche__contenu .actions { margin-top: 0.5rem; }
+.porte--lab h2 { font-size: clamp(2.25rem, 4.4vw, 4rem); }
+
+.fiche__visuel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.bande-lab { padding-block: clamp(56px, 6vw, 88px); }
+.bande-lab__tete { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: clamp(28px, 3vw, 44px); }
+.bande-lab__tete h2 { max-width: 20em; }
+@media (max-width: 860px) { .bande-lab__tete { flex-direction: column; align-items: flex-start; } }
+.bande-lab__tete .btn { white-space: nowrap; flex: none; }
+
+.accueil .entete { position: absolute; top: 0; left: 0; right: 0; background: transparent; }
+.accueil .hero-accueil { min-height: min(100svh, 900px); }
+.accueil .hero-accueil__in { padding-top: calc(var(--h-entete) + 1rem); }
+@media (max-width: 860px) {
+  .accueil .hero-accueil { min-height: 0; }
+  .accueil .hero-accueil__in { padding-top: clamp(190px, 44vw, 380px); }
+  .accueil .mention { top: calc(var(--h-entete) + 0.5rem); }
+}
+
+.accueil .porte h2 { font-size: clamp(2.5rem, 5.4vw, 5.5rem); line-height: 0.95; font-weight: 700; }
+.accueil .porte--lab h2 { font-size: clamp(2.75rem, 6vw, 6rem); max-width: 2.3em; }
+.accueil .porte p { font-size: clamp(1.25rem, 1.9vw, 2rem); max-width: 12em; line-height: 1.15; }
+@media (max-width: 860px) {
+  .accueil .hero-accueil { min-height: 100svh; background-size: cover; background-position: 88% center; }
+  .accueil .hero-accueil__in { padding-top: calc(var(--h-entete) + 4.5rem); padding-bottom: 3rem; }
+  .accueil .mention { left: var(--gouttiere); right: var(--gouttiere); background: none; padding: 0; font-size: 0.75rem; letter-spacing: 0.2em; }
+  .accueil .portes { gap: 3rem; }
+  .accueil .porte--lab, .accueil .porte--rh { background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--noir); padding: 0; border-radius: 0; }
+  .accueil .porte--lab .porte__fleche { border-color: var(--or-texte); color: var(--or-texte); }
+  .accueil .porte h2, .accueil .porte--lab h2 { font-size: clamp(2.5rem, 12vw, 3.5rem); max-width: none; }
+  .accueil .porte p { font-size: 1.375rem; }
+}
+
+/* Étape 5 : pages communes */
+.deux-listes--seule { grid-template-columns: 1fr; }
+.grille-thematiques { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(24px, 5vw, 80px); }
+.grille-thematiques li { border-top: 1px solid var(--filet); }
+.grille-thematiques a { display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; padding-block: 1.5rem; text-decoration: none; }
+.grille-thematiques a:hover strong { text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
+.grille-thematiques .num { grid-row: span 2; font: 500 1rem/1.6 var(--sans); color: var(--or-texte); }
+.grille-thematiques strong { font: 600 1.5rem/1.2 var(--serif); }
+.grille-thematiques .acc { color: var(--gris-clair); margin-top: 0.3rem; }
+.formats--detail { list-style: none; padding: 0; }
+.formats--detail .format { display: block; }
+.formats--detail .num { display: block; font: 500 0.875rem/1 var(--sans); letter-spacing: 0.2em; color: var(--or-texte); margin-bottom: 0.5rem; }
+.formats--detail .format p { margin-top: 0.75rem; }
+.puces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem 2rem; margin-top: 1.5rem; }
+.puces li { border-top: 1px solid var(--filet); padding-top: 0.75rem; font: 500 1.375rem/1.3 var(--serif); }
+.experts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.expert .portrait-reserve { max-width: none; aspect-ratio: 4 / 5; }
+.expert h2 { font: 600 1.5rem/1.2 var(--serif); margin-top: 1rem; }
+.faq details { border-top: 1px solid var(--filet); padding-block: 1.25rem; }
+.faq details:last-child { border-bottom: 1px solid var(--filet); }
+.faq summary { cursor: pointer; font: 600 1.375rem/1.3 var(--serif); }
+.faq details p { margin-top: 0.75rem; max-width: 44em; }
+.champs { display: grid; gap: 0; max-width: 48em; }
+.champs div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.5rem; border-top: 1px solid var(--filet); padding-block: 1rem; }
+.champs dt { font-weight: 600; }
+.pied nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.fiche__visuel img { object-fit: cover; }
+@media (max-width: 860px) {
+  .grille-thematiques, .puces { grid-template-columns: 1fr; }
+  .experts { grid-template-columns: 1fr 1fr; }
+  .champs div { grid-template-columns: 1fr; gap: 0.25rem; }
+}
+
+@media (max-width: 860px) {
+  .accueil .hero-accueil { min-height: 0; }
+  .accueil .portes { flex: none; }
+  .accueil .porte { text-shadow: 0 0 14px rgba(247, 243, 236, 0.9), 0 0 4px rgba(247, 243, 236, 0.9); }
+  .accueil .hero-accueil__in { padding-bottom: clamp(48px, 10vw, 96px); }
+}
+@media (min-width: 601px) and (max-width: 860px) {
+  .accueil .hero-accueil { background-size: auto 150%; background-position: 100% 40%; }
+}
+
+.theme-noir .fiche {
+  background: linear-gradient(90deg, rgba(10, 10, 10, 0.35), rgba(10, 10, 10, 0.78) 55%), #0a0a0a url('/assets/fond-lab.webp') center / cover no-repeat;
+}
+
+/* Système de design commun : boutons, liens, navigation, pied de page, mouvement. */
+:root { --courbe: cubic-bezier(0.2, 0.7, 0.15, 1); --duree: 0.25s; --trait: rgba(138, 106, 48, 0.32); }
+.large { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gouttiere); }
+.surtitre { font: 500 0.75rem/1.4 var(--sans); letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); }
+
+/* Bouton principal : contour fin, sans pilule. Un seul par section. */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.9rem; min-height: 52px; padding: 0.7rem 1.6rem;
+  border: 1px solid currentColor; border-radius: 2px; text-decoration: none; text-align: center;
+  font: 500 0.8125rem/1.4 var(--sans); letter-spacing: 0.18em; text-transform: uppercase;
+  transition: background-color var(--duree) ease, color var(--duree) ease, border-color var(--duree) ease;
+}
+.theme-ivoire .bouton:hover { background: var(--noir); border-color: var(--noir); color: var(--ivoire); }
+.theme-noir .bouton:hover { background: var(--ivoire); border-color: var(--ivoire); color: var(--noir); }
+/* Lien éditorial : soulignement qui se redessine au survol. */
+.lien { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 44px; text-decoration: none; font: 500 0.9375rem/1.4 var(--sans); }
+.lien > span:first-child { padding-bottom: 3px; background: linear-gradient(var(--or), var(--or)) left bottom / 100% 1px no-repeat; transition: background-size var(--duree) var(--courbe); }
+.lien:hover > span:first-child, .lien:focus-visible > span:first-child { animation: trace 0.5s var(--courbe); }
+@keyframes trace { from { background-size: 0 1px; } to { background-size: 100% 1px; } }
+.fleche { display: inline-flex; flex: none; transition: transform var(--duree) var(--courbe); }
+.fleche svg { width: 18px; height: 18px; }
+a:hover > .fleche, a:focus-visible > .fleche { transform: translateX(4px); }
+.retour-lien { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; text-decoration: none; color: var(--discret); }
+.retour-lien:hover { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Les anciens boutons des pages secondaires reprennent le même dessin. */
+.contenu .btn--or { background: transparent; border: 1px solid currentColor; border-radius: 2px; color: inherit; font: 500 0.8125rem/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; }
+.contenu .btn--or:hover { background: var(--noir); color: var(--ivoire); }
+.contenu .btn--contour { border-radius: 2px; }
+
+/* Navigation : les six mêmes entrées sur les deux univers. */
+.nav-contact { display: none; }
+.theme-noir .entete .logo img { height: 56px; }
+.theme-noir .entete .btn--noir { background: transparent; border: 1px solid var(--or); color: var(--ivoire); }
+.theme-noir .entete .btn--noir:hover { background: var(--ivoire); border-color: var(--ivoire); color: var(--noir); }
+@media (max-width: 1100px) { .nav-contact { display: list-item; } }
+@media (max-width: 860px) { .theme-noir .entete .logo img { height: 48px; } }
+@media (min-width: 1101px) and (max-width: 1320px) {
+  .entete__in { gap: 1rem; }
+  .nav-principale ul { gap: 1.1rem; }
+  .nav-principale a { font-size: 0.875rem; }
+  .entete .btn { padding-inline: 0.9rem; font-size: 0.875rem; }
+}
+
+/* Pied de page commun */
+.colophon { background: var(--noir); color: var(--ivoire); --accent: var(--or); padding-block: 40px 36px; }
+.theme-noir .colophon { border-top: 1px solid var(--filet); }
+.accueil .colophon { padding-top: 8px; }
+.colophon__grille { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); gap: 1.5rem 2rem; align-items: start; }
+.colophon__marque img { width: 96px; height: auto; }
+.colophon__marque p { margin-top: 0.5rem; max-width: 22em; font-size: 0.75rem; color: var(--gris-sombre); }
+.colophon h2 { font: 500 0.7rem/1.4 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--or); margin-bottom: 0.25rem; }
+.colophon a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-size: 0.875rem; text-decoration: none; overflow-wrap: anywhere; }
+.colophon a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 700px) { .colophon__grille { grid-template-columns: minmax(0, 1fr); } }
+
+/* Transition entre univers : le voile de départ et son lever à l'arrivée. */
+.passage { position: fixed; inset: 0; z-index: 40; pointer-events: none; will-change: clip-path, opacity; }
+.passage--lab { background: var(--noir); }
+.passage--rh { background: var(--ivoire); }
+.accueil .entete { transition: background-color 0.4s ease, color 0.4s ease; }
+.accueil.passe-lab .entete { background: transparent; color: var(--ivoire); z-index: 60; }
+.accueil.passe-lab .entete .logo img { filter: brightness(0) invert(1); }
+.accueil.passe-lab .entete .btn--noir { background: var(--ivoire); color: var(--noir); }
+.accueil.passe-rh .entete { z-index: 60; }
+html.arrivee body::after { content: ""; position: fixed; inset: var(--h-entete) 0 0; z-index: 45; pointer-events: none; animation: lever 0.4s var(--courbe) forwards; }
+html.arrivee--lab body::after { background: var(--noir); }
+html.arrivee--rh body::after { background: var(--ivoire); }
+@keyframes lever { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) { .passage, html.arrivee body::after { display: none; } }
+/* La navigation bascule quand le noir l'atteint, pas avant. */
+.accueil .entete .logo img { transition: filter 0.3s ease 0.15s; }
+.accueil.passe-lab .entete { transition-delay: 0.15s; }
+.faq summary { min-height: 44px; }
+.colophon__plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
+
+/* Langage de boutons v2 : liens typographiques, flèche fine, trait qui se prolonge au survol et au focus. */
+.bouton, .entete .btn, .lien > span:first-child { --trait-c: currentColor; }
+.bouton {
+  min-height: 44px; min-width: 44px; padding: 0.55rem 0 0.4rem; gap: 0.9rem; border: 0; border-radius: 0; background: linear-gradient(var(--trait-c), var(--trait-c)) left bottom / 0 1px no-repeat, linear-gradient(rgba(138, 106, 48, 0.38), rgba(138, 106, 48, 0.38)) left bottom / 100% 1px no-repeat;
+  font: 500 clamp(1.125rem, 1.5vw, 1.375rem)/1.3 var(--serif); letter-spacing: 0; text-transform: none; opacity: 0.82; transition: background-size 0.3s var(--courbe), opacity 0.3s ease;
+}
+.theme-noir .bouton { background: linear-gradient(var(--trait-c), var(--trait-c)) left bottom / 0 1px no-repeat, linear-gradient(rgba(234, 232, 227, 0.3), rgba(234, 232, 227, 0.3)) left bottom / 100% 1px no-repeat; }
+.theme-ivoire .bouton:hover, .theme-noir .bouton:hover { background-color: transparent; color: inherit; border-color: transparent; }
+.bouton:hover, .bouton:focus-visible { opacity: 1; background-size: 100% 1px, 100% 1px; }
+.bouton:focus-visible, .lien:focus-visible, .entete .btn:focus-visible, .colophon a:focus-visible { outline: 1px solid currentColor; outline-offset: 6px; }
+.bouton .fleche svg { width: 22px; stroke-width: 1.2; }
+.bouton:hover .fleche, .bouton:focus-visible .fleche { transform: translateX(4px); }
+.lien .fleche svg { stroke-width: 1.2; }
+/* CTA de l'en-tête : même langage, sans aplat. */
+.entete .btn, .theme-noir .entete .btn--noir { background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat, linear-gradient(rgba(138, 106, 48, 0.4), rgba(138, 106, 48, 0.4)) left bottom / 100% 1px no-repeat; border: 0; border-radius: 0; color: inherit; padding: 0.5rem 0 0.35rem; min-height: 44px; font: 500 1.0625rem/1.3 var(--serif); letter-spacing: 0; text-transform: none; transition: background-size 0.3s var(--courbe); }
+.entete .btn:hover, .theme-noir .entete .btn--noir:hover { background-color: transparent; color: inherit; border: 0; background-size: 100% 1px, 100% 1px; }
+@media (prefers-reduced-motion: reduce) { .bouton, .entete .btn { transition: none; } .bouton:hover .fleche, .bouton:focus-visible .fleche { transform: none; } }
+.colophon__plan { grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); }
+@media (max-width: 700px) { .colophon__plan { grid-auto-flow: row; grid-template-rows: none; } }
+@media (min-width: 1101px) { .nav-principale a { display: inline-flex; align-items: center; min-height: 44px; } }
+
+@media (min-width: 701px) { .colophon__grille > * + * { padding-left: clamp(16px, 2vw, 32px); border-left: 1px solid rgba(185, 149, 88, 0.4); } }
+@media (min-width: 701px) {
+  .colophon__grille { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 3fr); }
+  .colophon__plan { grid-template-columns: repeat(3, auto); grid-template-rows: repeat(3, auto); justify-content: start; }
+  .colophon a { min-height: 36px; }
+}
+
+@property --th-fond { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --th-texte { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --th-doux { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --th-filet { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --th-filet-doux { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --th-bandeau { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --th-btn-fond { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --th-btn-texte { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --th-filet-pied { syntax: "<color>"; inherits: true; initial-value: #000; }
+/* Accueil sous la bannière : une seule composition éditoriale. La bannière reste pilotée par style.css. */
+.accueil .contenu { --or-mat: #8a6a30; --trait: rgba(138, 106, 48, 0.32); --courbe: cubic-bezier(0.2, 0.7, 0.15, 1); }
+.large { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gouttiere); }
+
+.galerie__suite .lien { color: var(--th-texte); }
+
+/* La formation en action : une galerie d'exposition dans la continuité du halo. */
+.galerie { --carte: min(45vw, 900px); --haut: calc(var(--carte) * 0.55); position: relative; z-index: 1; overflow: hidden; margin-top: calc(-1 * var(--fondu, 0px)); padding-top: calc(var(--fondu, 0px) + clamp(12px, 2.5vw, 48px)); background: linear-gradient(transparent var(--fondu, 0px), var(--th-fond) 0); }
+.galerie > picture { display: contents; }
+.galerie__intro, .carrousel, .galerie__suite, .galerie__accroche { position: relative; z-index: 1; }
+/* Un voile de lumière sans bord, posé sur la rencontre des deux images. */
+.galerie__accroche { padding-inline: var(--gouttiere); text-align: center; font: 600 clamp(1.6rem, 3.6vw, 3.4rem)/1.28 var(--serif); letter-spacing: -0.005em; color: var(--th-texte); text-wrap: balance; }
+.galerie__accroche span { display: block; }
+@media (max-width: 600px) { .galerie__accroche { font-size: clamp(1.1rem, 5.2vw, 1.6rem); padding-inline: 12px; } }
+.galerie__accroche + .galerie__intro { margin-top: clamp(20px, 2.4vw, 36px); }
+.galerie__intro { padding-inline: var(--gouttiere); text-align: center; color: var(--th-texte); }
+.galerie__surtitre { display: flex; align-items: center; justify-content: center; gap: 1.25rem; font: 500 0.75rem/1.4 var(--sans); letter-spacing: 0.28em; text-transform: uppercase; }
+.galerie__surtitre::before, .galerie__surtitre::after { content: ""; width: clamp(20px, 5vw, 62px); height: 1px; background: var(--th-filet); }
+.galerie__intro h2 { margin-top: 0; font: italic 500 clamp(1.9rem, 3.6vw, 3.1rem)/1.1 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
+.galerie__intro h2::before { content: ""; display: block; width: 44px; height: 2px; margin: 0 auto clamp(18px, 2vw, 28px); background: var(--or); }
+.galerie__sous { margin-top: 0.7rem; font: italic 500 clamp(1.15rem, 1.6vw, 1.55rem)/1.35 var(--serif); color: var(--th-doux); text-wrap: balance; }
+
+.carrousel { margin-top: clamp(28px, 3vw, 52px); }
+.carrousel__piste { position: relative; height: calc(var(--haut) + 34px); perspective: 1600px; touch-action: pan-y; user-select: none; }
+.carte { position: absolute; top: 0; left: 50%; width: var(--carte); height: var(--haut); overflow: hidden; border-radius: 10px; background: #2a1f16; box-shadow: 0 34px 50px -30px rgba(66, 40, 12, 0.6), 0 8px 22px -14px rgba(66, 40, 12, 0.35); transform: translateX(-50%); transition: transform 0.95s var(--courbe), opacity 0.7s ease, filter 0.95s ease; -webkit-box-reflect: below 3px linear-gradient(transparent 84%, rgba(255, 255, 255, 0.14)); }
+.carte::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(255, 232, 190, 0.75); border-radius: inherit; background: linear-gradient(115deg, rgba(255, 214, 140, 0.2), transparent 24%, transparent 80%, rgba(255, 214, 140, 0.14)); pointer-events: none; }
+.carte picture, .carte .sans-script, .carte img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.carte img { object-fit: cover; object-position: var(--cadrage, 50% 50%); }
+.carte[data-pos="0"] { z-index: 5; cursor: zoom-in; transform: translateX(-50%); }
+.carte[data-pos="-1"] { z-index: 4; transform: translateX(calc(-50% - var(--carte) * 0.63)) rotateY(17deg) scale(0.76); filter: brightness(0.92); }
+.carte[data-pos="1"] { z-index: 4; transform: translateX(calc(-50% + var(--carte) * 0.63)) rotateY(-17deg) scale(0.76); filter: brightness(0.92); }
+.carte[data-pos="-2"] { z-index: 3; transform: translateX(calc(-50% - var(--carte) * 0.96)) rotateY(23deg) scale(0.6); filter: brightness(0.82); }
+.carte[data-pos="2"] { z-index: 3; transform: translateX(calc(-50% + var(--carte) * 0.96)) rotateY(-23deg) scale(0.6); filter: brightness(0.82); }
+.carte[data-pos="avant"] { z-index: 1; opacity: 0; visibility: hidden; transform: translateX(calc(-50% - var(--carte) * 1.15)) scale(0.5); }
+.carte[data-pos="apres"] { z-index: 1; opacity: 0; visibility: hidden; transform: translateX(calc(-50% + var(--carte) * 1.15)) scale(0.5); }
+.carte:focus-visible { outline: 3px solid var(--th-texte); outline-offset: 4px; }
+
+.carrousel__commandes { display: flex; justify-content: center; align-items: center; gap: 0.25rem; margin-top: 0.25rem; color: var(--th-doux); }
+.carrousel__commandes[hidden] { display: none; }
+.carrousel__commandes button { min-width: 44px; min-height: 44px; background: none; border: 0; color: inherit; font: 400 1.7rem/1 var(--serif); cursor: pointer; }
+.carrousel__commandes button:hover { color: var(--th-texte); }
+.carrousel__commandes .carrousel__pause { margin-left: 0.5rem; font: 500 0.7rem/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; }
+.carrousel__compte { min-width: 4em; text-align: center; font: 500 1.05rem/1 var(--serif); }
+
+.galerie__suite { margin-top: 1.1rem; padding-bottom: clamp(24px, 3vw, 48px); text-align: center; }
+@media (max-width: 900px) {
+  .galerie { --carte: min(78vw, 640px); --haut: calc(var(--carte) * 0.72); }
+  .carte[data-pos="-1"] { transform: translateX(calc(-50% - var(--carte) * 0.8)) rotateY(14deg) scale(0.74); }
+  .carte[data-pos="1"] { transform: translateX(calc(-50% + var(--carte) * 0.8)) rotateY(-14deg) scale(0.74); }
+}
+
+.visionneuse { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; padding: clamp(12px, 3vw, 40px); background: var(--noir); color: var(--ivoire); }
+.visionneuse[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 1rem; }
+.visionneuse img { width: 100%; height: 100%; object-fit: contain; }
+.visionneuse__legende { text-align: center; }
+.visionneuse__barre { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.75rem 1.5rem; }
+.visionneuse button { min-height: 44px; min-width: 44px; padding: 0 1.1rem; background: none; border: 1px solid var(--or); color: inherit; font: 500 1rem var(--sans); cursor: pointer; }
+.visionneuse button:hover { background: var(--or); color: var(--noir); }
+.visionneuse :focus-visible { outline-color: var(--or); }
+html:has(.visionneuse[open]) { overflow: hidden; }
+
+/* Présentation : un bandeau de magazine */
+.fondatrice { display: grid; grid-template-columns: auto auto minmax(0, auto); justify-content: center; align-items: center; gap: 0 clamp(24px, 4vw, 56px); max-width: 1180px; margin-inline: auto; padding: clamp(40px, 5vw, 72px) var(--gouttiere) clamp(24px, 3vw, 40px); }
+.fondatrice h2 { position: relative; padding-right: clamp(24px, 4vw, 56px); font: 500 clamp(1.7rem, 2.9vw, 2.7rem)/1.12 var(--serif); letter-spacing: -0.01em; }
+.fondatrice h2 span { display: block; }
+.fondatrice h2::after { content: ""; display: block; width: 44px; height: 2px; margin-top: 1.1rem; background: var(--or); }
+.fondatrice h2::before { content: ""; position: absolute; right: 0; top: 50%; height: 84px; margin-top: -42px; border-right: 1px solid var(--th-filet-doux); }
+.fondatrice__portrait { width: clamp(96px, 10vw, 128px); aspect-ratio: 1; overflow: hidden; background: #000; border-radius: 50%; }
+.fondatrice__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.fondatrice__nom { font: 600 1.45rem/1.3 var(--serif); }
+.fondatrice__role { max-width: 22em; font: italic 500 1.05rem/1.4 var(--serif); color: var(--th-doux); }
+.fondatrice__texte .lien { margin-top: 0.2rem; color: var(--th-texte); font-family: var(--serif); font-size: 1.05rem; }
+.accueil .contenu { background: var(--th-fond); }
+@media (max-width: 860px) {
+  .fondatrice { grid-template-columns: minmax(0, 1fr) auto; row-gap: 20px; }
+  .fondatrice h2 { grid-column: 1 / -1; padding-right: 0; text-align: center; }
+  .fondatrice h2::before { display: none; }
+  .fondatrice h2::after { margin-inline: auto; }
+  .fondatrice__portrait { justify-self: end; }
+  .fondatrice__texte { grid-column: 1; grid-row: 2; }
+  .fondatrice__portrait { grid-column: 2; grid-row: 2; }
+}
+
+/* Chiffres : une seule ligne typographique, séparée par des filets fins */
+.frise-chiffres { background: var(--th-fond); padding-block: clamp(24px, 3vw, 40px); color: var(--th-texte); }
+.frise-chiffres ul { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; align-items: start; }
+.chiffre { padding-inline: clamp(16px, 3.4vw, 56px); text-align: center; }
+.chiffre + .chiffre { border-left: 1px solid var(--th-filet-doux); }
+.chiffre__valeur { font: 500 clamp(1.7rem, 3.1vw, 2.9rem)/1.1 var(--serif); font-variant-numeric: lining-nums; white-space: nowrap; letter-spacing: -0.01em; }
+.chiffre__libelle { margin-top: 0.35rem; font: italic 500 clamp(0.95rem, 1.2vw, 1.1rem)/1.35 var(--serif); color: var(--th-doux); }
+.frise-chiffres__note { display: none; }
+@media (max-width: 700px) {
+  .frise-chiffres ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .chiffre:nth-child(3) { border-left: 0; }
+  .chiffre__valeur { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+}
+
+/* Références : une frise lente, interruptible */
+.alliances { background: var(--th-fond); padding-block: clamp(32px, 4vw, 56px) 0; text-align: center; color: var(--th-texte); }
+.alliances h2 { display: flex; align-items: center; justify-content: center; gap: 1.25rem; font: 500 0.8rem/1.4 var(--sans); letter-spacing: 0.34em; text-transform: uppercase; }
+.alliances h2::before, .alliances h2::after { content: ""; width: clamp(24px, 6vw, 72px); height: 1px; background: var(--th-filet); }
+.defile__piste li + li::before { content: ""; position: absolute; left: 0; width: 3px; height: 3px; border-radius: 50%; background: var(--th-doux); }
+.defile__piste li { position: relative; }
+.alliances__secteurs { margin-top: 0.6rem; font: italic 500 1rem/1.4 var(--serif); color: var(--th-doux); text-wrap: balance; }
+.defile { max-width: 1100px; margin: 2.5rem auto 0; padding-inline: var(--gouttiere); }
+.defile__fenetre { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.defile__piste { display: flex; width: max-content; align-items: center; min-height: 90px; }
+.defile__piste li { flex: none; width: 190px; display: grid; place-items: center; }
+.defile__piste img { max-width: 150px; height: auto; mix-blend-mode: multiply; filter: grayscale(1); opacity: 0.8; transition: filter var(--duree) ease, opacity var(--duree) ease; }
+.defile__piste li:hover img:not(.logo-clair) { filter: none; opacity: 1; }
+.defile__pause { min-height: 44px; min-width: 44px; margin-top: 0.5rem; background: none; border: 0; color: var(--th-doux); font: 500 0.7rem var(--sans); letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+
+/* Halo final : les courbes descendent vers le noir */
+.suite { position: relative; display: flex; justify-content: center; align-items: flex-start; padding-bottom: clamp(48px, 5vw, 72px); background: var(--th-fond); overflow: hidden; }
+.suite > picture { display: contents; }
+.suite__contenu { position: relative; z-index: 1; padding: clamp(24px, 3vw, 40px) var(--gouttiere) 0; text-align: center; color: var(--th-texte); }
+.suite__contenu .lien { margin-top: 0.4rem; color: var(--th-texte); font-family: var(--serif); font-size: clamp(1.1rem, 1.5vw, 1.35rem); }
+.suite h2 { font: 500 clamp(2rem, 3.6vw, 3.1rem)/1.1 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
+
+/* Mouvement : une révélation brève par section, jamais en boucle */
+@media (prefers-reduced-motion: reduce) {
+  .carte { transition: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .pret .galerie__intro { opacity: 0; transform: translateY(18px); transition: opacity 0.9s ease, transform 0.9s var(--courbe); }
+  .pret .galerie__intro.est-vu { opacity: 1; transform: none; }
+  .pret .carrousel:not(.est-vu) .carte { opacity: 0; transform: translateX(-50%) translateY(40px) scale(0.86); }
+  .carrousel.est-vu .carte[data-pos="-1"], .carrousel.est-vu .carte[data-pos="1"] { transition-delay: 0.12s; }
+  .carrousel.est-vu .carte[data-pos="-2"], .carrousel.est-vu .carte[data-pos="2"] { transition-delay: 0.22s; }
+}
+
+html:not(.js) .differe { display: none !important; }
+.sans-script img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+
+/* Thème global : toute la page change d'atmosphère selon l'univers regardé. Les couleurs vivent dans ces variables ; elles s'animent seules. */
+body.accueil {
+  --th-fond: #f7f3ec; --th-texte: #0a0a0a; --th-doux: #6b5126; --th-filet: #9a7535; --th-filet-doux: rgba(154, 117, 53, 0.5);
+  --th-bandeau: #f7f3ec; --th-btn-fond: #0a0a0a; --th-btn-texte: #f7f3ec; --th-filet-pied: rgba(185, 149, 88, 0);
+  transition: --th-fond 1s var(--bascule), --th-texte 1s var(--bascule), --th-doux 1s var(--bascule), --th-filet 1s var(--bascule), --th-filet-doux 1s var(--bascule), --th-bandeau 1s var(--bascule), --th-btn-fond 1s var(--bascule), --th-btn-texte 1s var(--bascule), --th-filet-pied 1s var(--bascule);
+  --bascule: cubic-bezier(0.45, 0, 0.2, 1);
+}
+body.accueil[data-theme="lab"] {
+  --th-fond: #0f0d0b; --th-texte: #f4efe6; --th-doux: #cdb98f; --th-filet: #b99558; --th-filet-doux: rgba(185, 149, 88, 0.55);
+  --th-bandeau: #f7f3ec; --th-btn-fond: #f4efe6; --th-btn-texte: #0a0a0a; --th-filet-pied: rgba(185, 149, 88, 0.45);
+}
+body.accueil.theme-ivoire { background: var(--th-fond); color: var(--th-texte); --filet: var(--th-filet-doux); --accent: var(--th-doux); }
+.accueil .contenu { background: var(--th-fond); }
+.accueil .entete { color: var(--th-texte); }
+.accueil .entete .btn--noir { color: var(--th-texte); }
+.accueil .entete .nav-bouton { border-color: var(--th-filet-doux); }
+.accueil .colophon { border-top: 1px solid var(--th-filet-pied); }
+@media (max-width: 1100px) { .accueil .nav-principale { background: var(--th-fond); } }
+
+/* Logo : les deux versions fournies se fondent l'une dans l'autre, sans inversion de couleurs. */
+.accueil .logo { position: relative; }
+.accueil .logo .logo__clair { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 1s var(--bascule); }
+.accueil .logo img:not(.logo__clair) { transition: opacity 1s var(--bascule); }
+.accueil[data-theme="lab"] .logo .logo__clair { opacity: 1; }
+.accueil[data-theme="lab"] .logo img:not(.logo__clair) { opacity: 0; }
+
+/* Halo : même image, assombrie en fondu. Les lignes dorées, saturées, restent lisibles. */
+.hero-accueil::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: inherit; filter: brightness(0.58) saturate(1.45) contrast(1.08); opacity: 0; transition: opacity 1s var(--bascule); }
+.accueil[data-theme="lab"] .hero-accueil::before { opacity: 1; }
+.hero-accueil__in { z-index: 1; }
+.porte, .mention { transition: opacity 0.7s var(--bascule); }
+.porte__trait { transition: width 0.7s var(--bascule); }
+.hero-accueil[data-halo="rh"] .porte--lab { opacity: 0.62; }
+.hero-accueil[data-halo="lab"] .porte--rh { opacity: 0.88; }
+.hero-accueil[data-halo="lab"] .porte--lab .porte__trait, .hero-accueil[data-halo="rh"] .porte--rh .porte__trait { width: 120px; }
+.accueil[data-theme="lab"] .porte__fleche { border-color: var(--or); color: var(--or); }
+.hero-accueil[data-zone="lab"], .hero-accueil[data-zone="rh"] { cursor: pointer; }
+
+/* Les logos de références gardent leur fond blanc : en thème sombre, ils défilent sur un bandeau ivoire. */
+.defile__piste img { transition: opacity 1s var(--bascule), filter 0.4s ease; }
+.defile__piste .logo-clair { position: absolute; left: 50%; top: 50%; translate: -50% -50%; opacity: 0; mix-blend-mode: normal; filter: none; }
+.accueil[data-theme="lab"] .defile__piste img:not(.logo-clair):not([src$=".svg"]) { opacity: 0; }
+.accueil[data-theme="lab"] .defile__piste .logo-clair { opacity: 0.9; }
+.accueil[data-theme="lab"] .defile__piste li:hover .logo-clair { opacity: 1; }
+
+@media (max-width: 860px) {
+  .accueil .porte--lab, .accueil .porte--rh { color: var(--th-texte); }
+  .accueil .porte { text-shadow: 0 0 14px var(--th-fond), 0 0 4px var(--th-fond); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.accueil { transition-duration: 0.01s; }
+  .accueil .logo .logo__clair, .accueil .logo img:not(.logo__clair), .hero-accueil::before, .porte, .mention, .porte__trait { transition-duration: 0.01s; }
+}
+
+/* Bascule douce : le bas de l'ouverture se fond dans l'ivoire uni. */
+.hero-accueil__in::after { content: ""; position: absolute; z-index: -1; left: 50%; bottom: 0; width: 100vw; height: clamp(120px, 16vw, 230px); transform: translateX(-50%); background: linear-gradient(transparent, color-mix(in srgb, var(--th-fond) 14%, transparent) 22%, color-mix(in srgb, var(--th-fond) 45%, transparent) 50%, color-mix(in srgb, var(--th-fond) 80%, transparent) 78%, var(--th-fond)); pointer-events: none; }
+
+.alliances__tout { margin-top: 0.5rem; padding-bottom: 0.5rem; }
+.alliances__tout .lien { color: var(--th-texte); }
+@media (max-width: 480px) { .mention { font-size: 0.72rem; letter-spacing: 0.18em; } }
+</style>
+<script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
+  if(location.pathname==="/the-dark-lab/"&&document.referrer.indexOf("/the-dark-lab/")<0&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SJ Conseil","url":"https://www.sjconseil.fr/","email":"stephanie@sjconseil.fr","foundingDate":"2019","founder":{"@type":"Person","name":"Stéphanie Beaufumé"},"sameAs":["https://www.linkedin.com/in/stephaniebeaufume/"]}</script>
+</head>
+<body class="theme-ivoire accueil" data-theme="rh">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="entete__in">
+    <a class="logo" href="/"><img src="/assets/logo-sjconseil-noir.png" alt="SJ Conseil, accueil" width="261" height="135"><img class="logo__clair" src="/assets/logo-sjconseil-blanc.png" alt="" width="261" height="135"></a>
+    <nav class="nav-principale" id="menu" data-nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="/" aria-current="page">Accueil</a></li>
+        <li><a href="/the-dark-lab/">The Dark Lab</a></li>
+        <li><a href="/formations/">Recrutement, carrières &amp; formation</a></li>
+        <li><a href="/references/">Références</a></li>
+        <li><a href="/a-propos/">À propos</a></li>
+        <li class="nav-contact"><a href="/contact/">Me contacter</a></li>
+      </ul>
     </nav>
+    <a class="btn btn--noir" href="/contact/">Me contacter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <button class="nav-bouton" type="button" data-nav-bouton aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<main id="contenu" class="contenu">
+<h1 class="sr-only">SJ Conseil : formation, RH et transformation des métiers</h1>
+<section class="hero-accueil" aria-label="Choisir un univers">
+  <div class="hero-accueil__in">
+    <p class="mention">Formation · RH · Transformation des métiers</p>
+    <div class="portes">
+      <a class="porte porte--lab" data-passage="lab" href="/the-dark-lab/">
+        <h2>The Dark Lab</h2>
+        <span class="porte__trait" aria-hidden="true"></span>
+        <p>Des expériences immersives pour repenser le travail.</p>
+        <span class="porte__fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="porte porte--rh" data-passage="rh" href="/formations/">
+        <h2>Recrutement, carrières &amp; formation</h2>
+        <span class="porte__trait" aria-hidden="true"></span>
+        <p>Développer les talents et les compétences.</p>
+        <span class="porte__fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
 
-    <main>
-      <section class="hero" id="accueil">
-        <div class="hero-frame" data-reveal>
-          <div class="hero-art" aria-hidden="true">
-            <img src="assets/hero-v3.png" alt="" width="1672" height="941">
-          </div>
-          <div class="container hero-overlay">
-            <div class="hero-copy">
-              <h1>Faire grandir les talents. <span>Révéler l’humain.</span></h1>
-              <p class="hero-tags">Conseil · Formation · IA & RH</p>
-              <p class="signature"><strong>Du concret. Dès demain.</strong></p>
-              <a class="button hero-cta" href="#contact">Échanger sur votre projet</a>
-            </div>
-            <div class="hero-pillar-strip" aria-label="Domaines d’intervention">
-              <a href="#formation-rh"><span>RH</span></a>
-              <a href="#formation-rh"><span>Compétences</span></a>
-              <a href="#formation-rh"><span>Management</span></a>
-              <a href="#cooperation-ia"><span>Humain-IA</span></a>
-            </div>
-          </div>
-        </div>
-      </section>
+<section class="galerie" aria-labelledby="t-galerie">
+  <p class="galerie__accroche"><span>Je ne forme pas simplement aux métiers.</span> <span>Je prépare à leur évolution.</span></p>
+  <header class="galerie__intro" data-anime>
+    <h2 id="t-galerie">Imaginer. Concevoir. Transmettre.</h2>
+  </header>
+  <div class="carrousel" data-anime role="region" aria-roledescription="carrousel" aria-label="Photographies de réalisations">
+    <div class="carrousel__piste">
+      <a class="carte" href="/assets/accueil/table-ronde-828.webp" data-pos="0" data-legende="" style="--cadrage: 50% 42%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/table-ronde-480.avif 480w, /assets/accueil/table-ronde-800.avif 800w, /assets/accueil/table-ronde-828.avif 828w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/table-ronde-480.webp" data-srcset="/assets/accueil/table-ronde-480.webp 480w, /assets/accueil/table-ronde-800.webp 800w, /assets/accueil/table-ronde-828.webp 828w" sizes="(max-width: 900px) 80vw, 45vw" width="828" height="1361" alt="Table ronde « L'IA et l'éthique dans les RH » : des intervenants assis face à une salle d'étudiants." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/table-ronde-480.webp" srcset="/assets/accueil/table-ronde-480.webp 480w, /assets/accueil/table-ronde-800.webp 800w, /assets/accueil/table-ronde-828.webp 828w" sizes="(max-width: 900px) 80vw, 45vw" width="828" height="1361" alt="Table ronde « L'IA et l'éthique dans les RH » : des intervenants assis face à une salle d'étudiants." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/atelier-controle-social-1400.webp" data-pos="1" data-legende="" style="--cadrage: 50% 48%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/atelier-controle-social-480.avif 480w, /assets/accueil/atelier-controle-social-800.avif 800w, /assets/accueil/atelier-controle-social-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/atelier-controle-social-480.webp" data-srcset="/assets/accueil/atelier-controle-social-480.webp 480w, /assets/accueil/atelier-controle-social-800.webp 800w, /assets/accueil/atelier-controle-social-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1867" alt="Table d'atelier couverte de notes adhésives, avec une feuille « Contrôle social »." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/atelier-controle-social-480.webp" srcset="/assets/accueil/atelier-controle-social-480.webp 480w, /assets/accueil/atelier-controle-social-800.webp 800w, /assets/accueil/atelier-controle-social-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1867" alt="Table d'atelier couverte de notes adhésives, avec une feuille « Contrôle social »." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/amphi-conference-1200.webp" data-pos="2" data-legende="" style="--cadrage: 50% 52%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/amphi-conference-480.avif 480w, /assets/accueil/amphi-conference-800.avif 800w, /assets/accueil/amphi-conference-1200.avif 1200w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/amphi-conference-480.webp" data-srcset="/assets/accueil/amphi-conference-480.webp 480w, /assets/accueil/amphi-conference-800.webp 800w, /assets/accueil/amphi-conference-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 45vw" width="1200" height="1600" alt="Stéphanie Beaufumé intervient debout devant un amphithéâtre, face à un écran « BESTCoach »." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/amphi-conference-480.webp" srcset="/assets/accueil/amphi-conference-480.webp 480w, /assets/accueil/amphi-conference-800.webp 800w, /assets/accueil/amphi-conference-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 45vw" width="1200" height="1600" alt="Stéphanie Beaufumé intervient debout devant un amphithéâtre, face à un écran « BESTCoach »." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/matinale-equipe-1400.webp" data-pos="apres" data-legende="" style="--cadrage: 40% 45%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/matinale-equipe-480.avif 480w, /assets/accueil/matinale-equipe-800.avif 800w, /assets/accueil/matinale-equipe-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/matinale-equipe-480.webp" data-srcset="/assets/accueil/matinale-equipe-480.webp 480w, /assets/accueil/matinale-equipe-800.webp 800w, /assets/accueil/matinale-equipe-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Un groupe de quatre personnes pose dans une salle pendant une matinée sur l'IA." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/matinale-equipe-480.webp" srcset="/assets/accueil/matinale-equipe-480.webp 480w, /assets/accueil/matinale-equipe-800.webp 800w, /assets/accueil/matinale-equipe-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Un groupe de quatre personnes pose dans une salle pendant une matinée sur l'IA." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/cartes-metiers-1170.webp" data-pos="apres" data-legende="" style="--cadrage: 50% 12%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/cartes-metiers-480.avif 480w, /assets/accueil/cartes-metiers-800.avif 800w, /assets/accueil/cartes-metiers-1170.avif 1170w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/cartes-metiers-480.webp" data-srcset="/assets/accueil/cartes-metiers-480.webp 480w, /assets/accueil/cartes-metiers-800.webp 800w, /assets/accueil/cartes-metiers-1170.webp 1170w" sizes="(max-width: 900px) 80vw, 45vw" width="1170" height="2080" alt="Cartes d'atelier « Développement RH », « Paie », « Juridique » et « RH opérationnel »." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/cartes-metiers-480.webp" srcset="/assets/accueil/cartes-metiers-480.webp 480w, /assets/accueil/cartes-metiers-800.webp 800w, /assets/accueil/cartes-metiers-1170.webp 1170w" sizes="(max-width: 900px) 80vw, 45vw" width="1170" height="2080" alt="Cartes d'atelier « Développement RH », « Paie », « Juridique » et « RH opérationnel »." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/intervention-ia-1400.webp" data-pos="apres" data-legende="" style="--cadrage: 40% 45%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/intervention-ia-480.avif 480w, /assets/accueil/intervention-ia-800.avif 800w, /assets/accueil/intervention-ia-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/intervention-ia-480.webp" data-srcset="/assets/accueil/intervention-ia-480.webp 480w, /assets/accueil/intervention-ia-800.webp 800w, /assets/accueil/intervention-ia-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Une intervenante présente une diapositive sur l'intelligence artificielle devant un groupe assis." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/intervention-ia-480.webp" srcset="/assets/accueil/intervention-ia-480.webp 480w, /assets/accueil/intervention-ia-800.webp 800w, /assets/accueil/intervention-ia-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Une intervenante présente une diapositive sur l'intelligence artificielle devant un groupe assis." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/webinaire-afec-1400.webp" data-pos="apres" data-legende="" style="--cadrage: 50% 50%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/webinaire-afec-480.avif 480w, /assets/accueil/webinaire-afec-800.avif 800w, /assets/accueil/webinaire-afec-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/webinaire-afec-480.webp" data-srcset="/assets/accueil/webinaire-afec-480.webp 480w, /assets/accueil/webinaire-afec-800.webp 800w, /assets/accueil/webinaire-afec-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="788" alt="Visuel du webinaire Groupe AFEC avec Stéphanie Beaufumé, « Dark Vador du recrutement »." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/webinaire-afec-480.webp" srcset="/assets/accueil/webinaire-afec-480.webp 480w, /assets/accueil/webinaire-afec-800.webp 800w, /assets/accueil/webinaire-afec-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="788" alt="Visuel du webinaire Groupe AFEC avec Stéphanie Beaufumé, « Dark Vador du recrutement »." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/atelier-cartes-1200.webp" data-pos="avant" data-legende="" style="--cadrage: 50% 36%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/atelier-cartes-480.avif 480w, /assets/accueil/atelier-cartes-800.avif 800w, /assets/accueil/atelier-cartes-1200.avif 1200w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/atelier-cartes-480.webp" data-srcset="/assets/accueil/atelier-cartes-480.webp 480w, /assets/accueil/atelier-cartes-800.webp 800w, /assets/accueil/atelier-cartes-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 45vw" width="1200" height="1600" alt="Jeu de cartes pédagogiques disposé sur une table pendant un atelier." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/atelier-cartes-480.webp" srcset="/assets/accueil/atelier-cartes-480.webp 480w, /assets/accueil/atelier-cartes-800.webp 800w, /assets/accueil/atelier-cartes-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 45vw" width="1200" height="1600" alt="Jeu de cartes pédagogiques disposé sur une table pendant un atelier." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/salle-en-u-1400.webp" data-pos="avant" data-legende="" style="--cadrage: 50% 55%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/salle-en-u-480.avif 480w, /assets/accueil/salle-en-u-800.avif 800w, /assets/accueil/salle-en-u-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/salle-en-u-480.webp" data-srcset="/assets/accueil/salle-en-u-480.webp 480w, /assets/accueil/salle-en-u-800.webp 800w, /assets/accueil/salle-en-u-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Des participants réunis autour de tables disposées en U." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/salle-en-u-480.webp" srcset="/assets/accueil/salle-en-u-480.webp 480w, /assets/accueil/salle-en-u-800.webp 800w, /assets/accueil/salle-en-u-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Des participants réunis autour de tables disposées en U." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/session-equipe-1200.webp" data-pos="avant" data-legende="" style="--cadrage: 50% 52%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/session-equipe-480.avif 480w, /assets/accueil/session-equipe-800.avif 800w, /assets/accueil/session-equipe-1200.avif 1200w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/session-equipe-480.webp" data-srcset="/assets/accueil/session-equipe-480.webp 480w, /assets/accueil/session-equipe-800.webp 800w, /assets/accueil/session-equipe-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 45vw" width="1200" height="1600" alt="Trois participants travaillent ensemble sur leurs ordinateurs." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/session-equipe-480.webp" srcset="/assets/accueil/session-equipe-480.webp 480w, /assets/accueil/session-equipe-800.webp 800w, /assets/accueil/session-equipe-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 45vw" width="1200" height="1600" alt="Trois participants travaillent ensemble sur leurs ordinateurs." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/conference-rh-1280.webp" data-pos="-2" data-legende="" style="--cadrage: 50% 55%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/conference-rh-480.avif 480w, /assets/accueil/conference-rh-800.avif 800w, /assets/accueil/conference-rh-1280.avif 1280w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/conference-rh-480.webp" data-srcset="/assets/accueil/conference-rh-480.webp 480w, /assets/accueil/conference-rh-800.webp 800w, /assets/accueil/conference-rh-1280.webp 1280w" sizes="(max-width: 900px) 80vw, 45vw" width="1280" height="1707" alt="Des intervenants et des participants écoutent une présentation projetée." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/conference-rh-480.webp" srcset="/assets/accueil/conference-rh-480.webp 480w, /assets/accueil/conference-rh-800.webp 800w, /assets/accueil/conference-rh-1280.webp 1280w" sizes="(max-width: 900px) 80vw, 45vw" width="1280" height="1707" alt="Des intervenants et des participants écoutent une présentation projetée." decoding="async"></span></noscript></a>
+      <a class="carte" href="/assets/accueil/animation-amphi-1400.webp" data-pos="-1" data-legende="" style="--cadrage: 40% 50%"><picture class="differe"><source type="image/avif" data-srcset="/assets/accueil/animation-amphi-480.avif 480w, /assets/accueil/animation-amphi-800.avif 800w, /assets/accueil/animation-amphi-1400.avif 1400w" sizes="(max-width: 900px) 80vw, 45vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/accueil/animation-amphi-480.webp" data-srcset="/assets/accueil/animation-amphi-480.webp 480w, /assets/accueil/animation-amphi-800.webp 800w, /assets/accueil/animation-amphi-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Une intervenante debout anime une séance face à des étudiants attablés." decoding="async"></picture><noscript><span class="sans-script"><img src="/assets/accueil/animation-amphi-480.webp" srcset="/assets/accueil/animation-amphi-480.webp 480w, /assets/accueil/animation-amphi-800.webp 800w, /assets/accueil/animation-amphi-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 45vw" width="1400" height="1050" alt="Une intervenante debout anime une séance face à des étudiants attablés." decoding="async"></span></noscript></a>
+    </div>
+    <div class="carrousel__commandes" hidden>
+      <button type="button" data-recul aria-label="Photographie précédente">‹</button>
+      <p class="carrousel__compte"></p>
+      <button type="button" data-avance aria-label="Photographie suivante">›</button>
+      <button type="button" class="carrousel__pause" data-pause>Pause</button>
+    </div>
+  </div>
+  <p class="galerie__suite"><a class="lien" href="/references/"><span>Découvrir mes réalisations</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+  <dialog class="visionneuse" aria-modal="true" aria-label="Photographie agrandie">
+    <img alt="">
+    <p class="visionneuse__legende"></p>
+    <div class="visionneuse__barre">
+      <button type="button" data-precedent>Précédente</button>
+      <p class="visionneuse__compte" aria-live="polite"></p>
+      <button type="button" data-suivant>Suivante</button>
+      <button type="button" data-fermer>Fermer</button>
+    </div>
+  </dialog>
+</section>
 
-      <section class="choice-section" aria-label="Deux entrées SJ Conseil">
-        <div class="container hero-universes" data-reveal>
-          <a class="universe-panel" href="#formation-rh">
-            <img class="pole-icon" src="assets/picto-pole-formation-rh.png" alt="" width="1254" height="1254" loading="lazy">
-            <div>
-              <h3>Formations & RH</h3>
-              <p>Développer les talents et les équipes.</p>
-              <em>Explorer les expertises</em>
-            </div>
-          </a>
+<section class="fondatrice" aria-labelledby="t-fondatrice">
+  <h2 id="t-fondatrice"><span>Sérieuse sur le fond.</span> <span>Audacieuse sur la forme.</span></h2>
+  <div class="fondatrice__portrait"><picture><source type="image/avif" srcset="/assets/accueil/portrait-480.avif 480w, /assets/accueil/portrait-800.avif 800w, /assets/accueil/portrait-1024.avif 1024w" sizes="160px"><img src="/assets/accueil/portrait-1024.webp" srcset="/assets/accueil/portrait-480.webp 480w, /assets/accueil/portrait-800.webp 800w, /assets/accueil/portrait-1024.webp 1024w" sizes="160px" width="1024" height="1024" alt="Portrait de Stéphanie Beaufumé" decoding="async" loading="lazy"></picture></div>
+  <div class="fondatrice__texte">
+    <p class="fondatrice__nom">Stéphanie Beaufumé</p>
+    <p class="fondatrice__role">Formatrice RH, IA &amp; transformation des métiers. Conférencière.</p>
+    <p><a class="lien" href="/a-propos/"><span>Découvrir mon parcours</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+  </div>
+</section>
 
-          <a class="universe-panel" href="#cooperation-ia">
-            <img class="pole-icon" src="assets/picto-pole-ia-metiers.png" alt="" width="1254" height="1254" loading="lazy">
-            <div>
-              <h3>Évolution des métiers à l’ère de l’IA</h3>
-              <p>Mieux travailler avec l’IA.</p>
-              <em>Découvrir l’approche IA</em>
-            </div>
-          </a>
-        </div>
-      </section>
+<section class="frise-chiffres" aria-labelledby="t-chiffres">
+  <div class="large">
+    <h2 id="t-chiffres" class="sr-only">SJ Conseil en chiffres</h2>
+    <ul>
+      <li class="chiffre"><p class="chiffre__valeur">2019</p><p class="chiffre__libelle">Création de SJ Conseil</p></li>
+      <li class="chiffre"><p class="chiffre__valeur">Depuis 2011</p><p class="chiffre__libelle">Formatrice et intervenante</p></li>
+      <li class="chiffre"><p class="chiffre__valeur">≈ 350/an</p><p class="chiffre__libelle">Personnes formées</p></li>
+      <li class="chiffre"><p class="chiffre__valeur">≈ 800 h/an</p><p class="chiffre__libelle">D'animation et de formation</p></li>
+    </ul>
+  </div>
+</section>
 
-      <section class="section formation-section" id="formation-rh">
-        <div class="container">
-          <div class="section-title" data-reveal>
-            <p class="eyebrow">Formations</p>
-            <h2>Des compétences pour le monde de demain.</h2>
-          </div>
-        </div>
+<section class="alliances" aria-labelledby="t-alliances">
+  <div class="large">
+    <h2 id="t-alliances">Quelques références</h2>
+    <p class="alliances__secteurs">Banque · Formation professionnelle · Enseignement supérieur</p>
+  </div>
+  <div class="defile" data-defile>
+    <div class="defile__fenetre" tabindex="0" role="group" aria-label="Logos de références, liste défilante">
+      <ul class="defile__piste">
+        <li><img src="/assets/accueil/logo-ppa.webp" width="88" height="52" alt="PPA Business School" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-ppa-clair.webp" width="88" height="52" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-ppasport.webp" width="87" height="53" alt="PPA Sport" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-ppasport-clair.webp" width="87" height="53" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-inseec.webp" width="58" height="61" alt="INSEEC" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-inseec-clair.webp" width="58" height="61" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-engde.webp" width="99" height="46" alt="ENGDE" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-engde-clair.webp" width="99" height="46" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-iscod.webp" width="63" height="58" alt="ISCOD" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-iscod-clair.webp" width="63" height="58" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-efficom.webp" width="134" height="34" alt="EFFICOM" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-efficom-clair.webp" width="134" height="34" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-epitechdigital.webp" width="123" height="38" alt="Epitech Digital" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-epitechdigital-clair.webp" width="123" height="38" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-efab.svg" width="60" height="60" alt="EFAB" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-saintaspais.webp" width="82" height="56" alt="Saint-Aspais Melun" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-saintaspais-clair.webp" width="82" height="56" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-w.webp" width="94" height="49" alt="Paris Panthéon-Assas Université" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-w-clair.webp" width="94" height="49" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-edc.webp" width="144" height="32" alt="EDC Paris Business School" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-edc-clair.webp" width="144" height="32" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-cerfal.webp" width="84" height="55" alt="Cerfal" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-cerfal-clair.webp" width="84" height="55" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-supdeluxe.webp" width="60" height="60" alt="Sup de Luxe Paris" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-supdeluxe-clair.webp" width="60" height="60" alt="" loading="lazy"></li>
+        <li><img src="/assets/accueil/logo-escamiens.webp" width="125" height="37" alt="ESC Amiens" loading="lazy"><img class="logo-clair" src="/assets/accueil/logo-escamiens-clair.webp" width="125" height="37" alt="" loading="lazy"></li>
+      </ul>
+    </div>
+    <p><button type="button" class="defile__pause" data-pause hidden>Pause</button></p>
+    <p class="alliances__tout"><a class="lien" href="/references/"><span>Toutes les références</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+  </div>
+</section>
 
-        <div class="container expertise-grid" aria-label="Les cinq pôles Formation et RH" data-reveal>
-          <article class="expertise-card">
-            <img src="assets/picto-expertise-recrutement.png" alt="" width="1254" height="1254" loading="lazy">
-            <h3>Talents & recrutement</h3>
-            <p>Recrutement, sourcing, marque employeur, expérience candidat, sélection et évolution des pratiques RH.</p>
-          </article>
-          <article class="expertise-card">
-            <img src="assets/picto-expertise-carriere.png" alt="" width="1254" height="1254" loading="lazy">
-            <h3>Insertion & carrière</h3>
-            <p>Projet professionnel, employabilité, CV, LinkedIn, pitch, entretiens et accompagnement des parcours.</p>
-          </article>
-          <article class="expertise-card">
-            <img src="assets/picto-expertise-formation.png" alt="" width="1254" height="1254" loading="lazy">
-            <h3>Formation & transmission</h3>
-            <p>Ingénierie pédagogique, pédagogies actives, animation d’ateliers et formation de formateurs.</p>
-          </article>
-          <article class="expertise-card">
-            <img src="assets/picto-expertise-management.png" alt="" width="1254" height="1254" loading="lazy">
-            <h3>Management & dynamiques d’équipe</h3>
-            <p>Leadership, communication, collaboration, intelligence collective et accompagnement du changement.</p>
-          </article>
-          <article class="expertise-card">
-            <img src="assets/picto-expertise-ia.png" alt="" width="1254" height="1254" loading="lazy">
-            <h3>IA appliquée aux métiers</h3>
-            <p>Prompting, usages professionnels de l’IA, IA appliquée aux RH, risques, limites et bonnes pratiques.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="transition-hero" aria-label="L’humain au cœur de la transformation">
-        <img src="assets/transition-humain-ia.png" alt="Accompagner les métiers sans perdre la valeur de l’humain" width="1672" height="941" loading="lazy">
-      </section>
-
-      <section class="section ai-section" id="cooperation-ia">
-        <div class="container ai-hero">
-          <div data-reveal>
-            <p class="eyebrow">Formation professionnelle IA</p>
-            <h2>L’IA transforme le travail. <span>L’humain fait la différence.</span></h2>
-          </div>
-          <div class="ai-hero-action" data-reveal>
-            <p>Formez vos équipes à travailler avec l’IA sur des situations de leur métier.</p>
-            <a class="button" href="#the-dark-lab">Explorer les formations IA</a>
-          </div>
-        </div>
-
-        <section class="dark-lab" id="the-dark-lab" aria-labelledby="dark-lab-title">
-          <img class="dark-lab-banner" src="assets/dark-lab-hero.webp" alt="The Dark Lab by SJ Conseil" width="2000" height="667" loading="lazy" decoding="async">
-          <div class="container dark-lab-content">
-            <p class="eyebrow">Formation professionnelle IA</p>
-            <h3 class="ai-subtitle" id="dark-lab-title">THE DARK LAB. — L'expérience IA autrement.</h3>
-            <p>Le monde du travail change. Vos compétences aussi doivent évoluer.</p>
-            <p>Découvrez 7 expériences immersives de 2 heures pour expérimenter, relever des défis et transformer concrètement votre façon de travailler avec l'intelligence artificielle.</p>
-            <p>Pas de théorie interminable. Pas de formation passive. Des situations professionnelles, des décisions et des compétences immédiatement mobilisables.</p>
-            <p><strong>Ne subissez pas la transformation. Prenez-en les commandes.</strong></p>
-            <p class="ai-signature"><em>L'IA exécute. L'humain décide.</em></p>
-
-            <ul class="dark-lab-stats">
-              <li><span>À partir de</span><strong>2 heures</strong></li>
-              <li><strong>7</strong><span>Expériences immersives</span></li>
-              <li><strong>100&nbsp;%</strong><span>Accompagnées par une consultante</span></li>
-            </ul>
-
-            <ul class="dark-lab-benefits">
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                <h4>Un format court</h4>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
-                <h4>Un objectif ciblé</h4>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4"/><path d="m10 8 6 4-6 4z"/></svg>
-                <h4>Une pédagogie immersive</h4>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M8 6V3h8v3m-8 8 3 3 5-6"/></svg>
-                <h4>Des acquis applicables</h4>
-              </li>
-            </ul>
-
-            <p class="ai-signature"><strong>Lancement en 2027</strong></p>
-          </div>
-        </section>
-      </section>
-
-      <section class="section field-section" id="terrain">
-        <div class="container field-layout" data-reveal>
-          <div>
-            <p class="eyebrow">Sur le terrain</p>
-            <h2>Des formats qui mettent en mouvement.</h2>
-          </div>
-          <div class="field-carousel" aria-label="Photos d’interventions SJ Conseil" data-field-carousel>
-            <button class="field-nav field-nav-prev" type="button" aria-label="Photo précédente" data-carousel-prev>‹</button>
-            <div class="field-track" tabindex="0">
-              <figure class="field-slide"><img src="assets/photos-terrain/intervention-groupe-etudiants.JPG" alt="Intervention auprès d’un groupe d’étudiants" width="1600" height="1200" loading="lazy"></figure>
-              <figure class="field-slide"><img src="assets/photos-terrain/restitution-etudiants.jpeg" alt="Restitution d’étudiants devant un écran" width="2048" height="1536" loading="lazy"></figure>
-              <figure class="field-slide field-slide-portrait"><img src="assets/photos-terrain/session-travail-equipe.jpeg" alt="Session de travail en équipe autour des pratiques métier" width="1200" height="1600" loading="lazy"></figure>
-              <figure class="field-slide field-slide-portrait"><img src="assets/photos-terrain/conference-ia-rh.jpeg" alt="Conférence sur l’IA et les pratiques RH" width="1280" height="1707" loading="lazy"></figure>
-              <figure class="field-slide"><img src="assets/photos-terrain/formation-ia-appliquee.jpeg" alt="Animation d’une formation sur l’IA appliquée" width="1600" height="1200" loading="lazy"></figure>
-              <figure class="field-slide field-slide-portrait"><img src="assets/photos-terrain/atelier-developpement-rh.jpeg" alt="Supports et feuilles de travail en atelier RH" width="1170" height="2080" loading="lazy"></figure>
-              <figure class="field-slide field-slide-portrait"><img src="assets/photos-terrain/atelier-ia-controle-social.jpg" alt="Atelier de travail autour de l’IA et du contrôle social" width="3024" height="4032" loading="lazy"></figure>
-              <figure class="field-slide"><img src="assets/photos-terrain/groupe-formation-rh.jpg" alt="Groupe en formation RH autour d’une table" width="1600" height="1200" loading="lazy"></figure>
-              <figure class="field-slide"><img src="assets/photos-terrain/animation-amphi-etudiants.JPG" alt="Animation d’une session auprès d’étudiants" width="1600" height="1200" loading="lazy"></figure>
-              <figure class="field-slide"><img src="assets/photos-terrain/matinale-ia-equipe.jpg" alt="Matinale IA avec une équipe professionnelle" width="1600" height="1200" loading="lazy"></figure>
-            </div>
-            <button class="field-nav field-nav-next" type="button" aria-label="Photo suivante" data-carousel-next>›</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="section references-section" id="references">
-        <div class="container section-intro" data-reveal>
-          <h2>Ils me font confiance.</h2>
-        </div>
-        <div class="container logo-carousel" aria-label="Logos partenaires" data-logo-carousel data-reveal>
-          <button class="logo-nav logo-nav-prev" type="button" aria-label="Logo précédent" data-logo-prev>‹</button>
-          <div class="logo-track" tabindex="0">
-            <img src="assets/logo-ISCOD.png" alt="ISCOD" loading="lazy">
-            <img src="assets/logo-ENGDE.jpg" alt="ENGDE" loading="lazy">
-            <img src="assets/logo-EFFICOM.png" alt="EFFICOM" loading="lazy">
-            <img src="assets/logo-PPA.png" alt="PPA Business School" loading="lazy">
-            <img src="assets/logo-PPA-Sport.jpg" alt="PPA Sport" loading="lazy">
-            <img src="assets/logo-EFAB.svg" alt="EFAB" loading="lazy">
-            <img src="assets/logo-Saint-Aspais.png" alt="Saint-Aspais" loading="lazy">
-            <img src="assets/logo-inseec.png" alt="INSEEC" loading="lazy">
-            <img src="assets/logo-epitech-digital.jpeg" alt="Epitech Digital" loading="lazy">
-            <img src="assets/logo-EDC.webp" alt="EDC Paris Business School" loading="lazy">
-            <img src="assets/logo-CERFAL.jpg" alt="Cerfal" loading="lazy">
-          </div>
-          <button class="logo-nav logo-nav-next" type="button" aria-label="Logo suivant" data-logo-next>›</button>
-        </div>
-      </section>
-
-      <section class="section about-section" id="apropos">
-        <div class="container about-layout">
-          <figure class="portrait" data-reveal>
-            <img src="assets/Photo Stephanie.png" alt="Stéphanie Beaufumé, consultante RH et formatrice" width="1024" height="1024" loading="lazy">
-          </figure>
-          <div class="about-copy" data-reveal>
-            <p class="eyebrow">À propos</p>
-            <h2>Stéphanie Beaufumé</h2>
-            <p class="about-role">Consultante RH et formatrice en évolution des métiers à l’ère de l’IA.</p>
-            <p>Je pars de vos situations de travail pour faire évoluer les pratiques et développer les compétences de vos équipes.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="proof-section" aria-label="Chiffres clés SJ Conseil">
-        <div class="container proof-grid" data-reveal>
-          <p><strong>12+ ans</strong><span>d’expérience</span></p>
-          <p><strong>4 000+</strong><span>étudiants accompagnés</span></p>
-          <p><strong>100+</strong><span>professionnels accompagnés</span></p>
-          <p><strong>Depuis 2019</strong><span>activité indépendante</span></p>
-        </div>
-      </section>
-
-      <section class="section contact-section" id="contact">
-        <div class="container contact-layout">
-          <div data-reveal>
-            <p class="eyebrow">Contact</p>
-            <h2>Parlons de votre projet.</h2>
-            <address class="contact-line">
-              <a href="mailto:stephanie@sjconseil.fr">stephanie@sjconseil.fr</a>
-              <a href="tel:+33659684558">06 59 68 45 58</a>
-              <a href="https://www.linkedin.com/in/stephaniebeaufume/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </address>
-          </div>
-
-          <form class="contact-form" data-contact-form data-reveal>
-            <label class="honeypot">Site web
-              <input type="text" name="website" tabindex="-1" autocomplete="off">
-            </label>
-            <fieldset>
-              <legend>Votre besoin concerne :</legend>
-              <label><input type="radio" name="need" value="Formation & RH" checked> Formation & RH</label>
-              <label><input type="radio" name="need" value="Consulting évolution des métiers & IA"> Consulting évolution des métiers & IA</label>
-              <label><input type="radio" name="need" value="Autre projet"> Autre projet</label>
-            </fieldset>
-            <div class="form-grid">
-              <label>Nom et prénom
-                <input type="text" name="name" autocomplete="name" required>
-              </label>
-              <label>Adresse e-mail professionnelle
-                <input type="email" name="email" autocomplete="email" required>
-              </label>
-              <label>Organisation
-                <input type="text" name="organization" autocomplete="organization">
-              </label>
-            </div>
-            <label>Message
-              <textarea name="message" rows="5" required></textarea>
-            </label>
-            <button class="button" type="submit">Préparer mon e-mail</button>
-            <p class="form-status" data-form-status aria-live="polite">Votre messagerie s’ouvrira avec un e-mail prérempli.</p>
-            <p class="privacy-note">Les informations saisies servent uniquement à préparer votre demande de contact.</p>
-          </form>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-layout">
-        <div>
-          <a class="footer-brand" href="#accueil">SJ Conseil</a>
-          <p>Formation professionnelle · Consultante RH · Évolution des métiers à l’ère de l’IA</p>
-        </div>
-        <div class="footer-links">
-          <a href="mailto:stephanie@sjconseil.fr">stephanie@sjconseil.fr</a>
-          <a href="tel:+33659684558">06 59 68 45 58</a>
-          <a href="https://www.linkedin.com/in/stephaniebeaufume/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
-      </div>
-    </footer>
-
-    <a class="floating-contact" href="#contact" data-need="formation" aria-label="Aller au contact">Parlons de votre projet</a>
-    <script src="script.js"></script>
-  </body>
+<section class="suite" aria-labelledby="t-suite">
+  <div class="suite__contenu">
+    <h2 id="t-suite">La suite s'écrit ensemble.</h2>
+    <p><a class="lien" href="/contact/"><span>Échangeons sur votre projet</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+  </div>
+</section>
+</main>
+<footer class="colophon">
+  <div class="large colophon__grille">
+    <div class="colophon__marque">
+      <img src="/assets/logo-sjconseil-blanc.png" alt="SJ Conseil" width="261" height="135" loading="lazy">
+      <p>Organisme de formation · Recrutement, carrières & formation · The Dark Lab</p>
+    </div>
+    <nav aria-labelledby="p-plan">
+      <h2 id="p-plan">Parcourir</h2>
+      <ul class="colophon__plan"><li><a href="/">Accueil</a></li><li><a href="/the-dark-lab/">The Dark Lab</a></li><li><a href="/formations/">Recrutement, carrières &amp; formation</a></li><li><a href="/references/">Références</a></li><li><a href="/a-propos/">À propos</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://www.linkedin.com/in/stephaniebeaufume/" target="_blank" rel="noopener">LinkedIn</a></li></ul>
+    </nav>
+    <nav aria-labelledby="p-legal">
+      <h2 id="p-legal">Informations légales</h2>
+      <ul><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Politique de confidentialité</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<script src="/js/main.js" defer></script>
+<script src="/js/accueil.js" defer></script>
+<script src="/js/passage.js" defer></script>
+</body>
 </html>
