@@ -679,12 +679,13 @@ function contact_() {
   <div class="ct__in">
     <h1>Parlons de votre projet.</h1>
     <p class="ct__sous">Une idée, un besoin, une envie de collaborer ?</p>
-    <form class="ct-form" id="contact-form" novalidate data-mail="${esc(site.email)}">
+    <form class="ct-form" id="contact-form" novalidate data-mail="${esc(site.email)}" data-envoi="${esc(site.formulaire || "")}">
       <div class="ct-duo">${champ("nom", "Nom")}${champ("prenom", "Prénom")}</div>
       ${champ("entreprise", "Entreprise ou établissement")}
       ${champ("email", "Adresse e-mail")}
       <div class="ct-champ"><label for="projet">Parlez-moi de votre projet</label><textarea id="projet" name="projet" rows="3" required></textarea><span class="ct-ligne" aria-hidden="true"></span><span class="ct-erreur" id="projet-err" role="alert"></span></div>
       <input type="hidden" name="sujet" value="Contact depuis le site SJ Conseil">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="ct-envoi" type="submit"><span>Envoyer ma demande</span>${ICONES.fleche}</button>
       <p class="ct-merci" id="contact-merci" role="status" hidden>Merci. Votre messagerie s'ouvre avec votre message prêt à partir. S'il ne s'ouvre pas, écrivez-moi à <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>.</p>
     </form>

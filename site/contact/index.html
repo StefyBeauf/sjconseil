@@ -43,12 +43,13 @@
   <div class="ct__in">
     <h1>Parlons de votre projet.</h1>
     <p class="ct__sous">Une idée, un besoin, une envie de collaborer ?</p>
-    <form class="ct-form" id="contact-form" novalidate data-mail="stephanie@sjconseil.fr">
+    <form class="ct-form" id="contact-form" novalidate data-mail="stephanie@sjconseil.fr" data-envoi="">
       <div class="ct-duo"><div class="ct-champ"><label for="nom">Nom</label><input id="nom" name="nom" type="text" autocomplete="family-name" required><span class="ct-ligne" aria-hidden="true"></span><span class="ct-erreur" id="nom-err" role="alert"></span></div><div class="ct-champ"><label for="prenom">Prénom</label><input id="prenom" name="prenom" type="text" autocomplete="given-name" required><span class="ct-ligne" aria-hidden="true"></span><span class="ct-erreur" id="prenom-err" role="alert"></span></div></div>
       <div class="ct-champ"><label for="entreprise">Entreprise ou établissement</label><input id="entreprise" name="entreprise" type="text" autocomplete="organization"><span class="ct-ligne" aria-hidden="true"></span><span class="ct-erreur" id="entreprise-err" role="alert"></span></div>
       <div class="ct-champ"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="email" required><span class="ct-ligne" aria-hidden="true"></span><span class="ct-erreur" id="email-err" role="alert"></span></div>
       <div class="ct-champ"><label for="projet">Parlez-moi de votre projet</label><textarea id="projet" name="projet" rows="3" required></textarea><span class="ct-ligne" aria-hidden="true"></span><span class="ct-erreur" id="projet-err" role="alert"></span></div>
       <input type="hidden" name="sujet" value="Contact depuis le site SJ Conseil">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="ct-envoi" type="submit"><span>Envoyer ma demande</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
       <p class="ct-merci" id="contact-merci" role="status" hidden>Merci. Votre messagerie s'ouvre avec votre message prêt à partir. S'il ne s'ouvre pas, écrivez-moi à <a href="mailto:stephanie@sjconseil.fr">stephanie@sjconseil.fr</a>.</p>
     </form>

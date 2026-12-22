@@ -2,10 +2,11 @@
   const f = document.getElementById("contact-form");
   if (!f) return;
   const merci = document.getElementById("contact-merci");
+  const merciOrigine = merci.innerHTML;
   const sujetUrl = new URLSearchParams(location.search).get("sujet");
   const projet = f.elements.projet;
   if (sujetUrl && !projet.value) projet.value = `Sujet : ${sujetUrl.slice(0, 150)}\n\n`;
-  const champs = [...f.querySelectorAll("input:not([type=hidden]), textarea")];
+  const champs = [...f.querySelectorAll("input:not([type=hidden]):not([name=_gotcha]), textarea")];
   const msg = {
     nom: "Indiquez votre nom.", prenom: "Indiquez votre prénom.",
     email: "Indiquez une adresse e-mail valide.", projet: "Dites-moi quelques mots sur votre projet.",
@@ -39,9 +40,27 @@
     if (premier) { premier.focus(); return; }
     const v = (n) => f.elements[n].value.trim();
     const corps = `Nom : ${v("nom")}\nPrénom : ${v("prenom")}\nEntreprise ou établissement : ${v("entreprise") || "—"}\nE-mail : ${v("email")}\n\n${v("projet")}`;
-    const url = `mailto:${f.dataset.mail}?subject=${encodeURIComponent(f.elements.sujet.value)}&body=${encodeURIComponent(corps)}`;
-    merci.hidden = false;
-    merci.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    location.href = url;
+    const montrer = (texte) => {
+      if (texte) merci.textContent = texte; else merci.innerHTML = merciOrigine;
+      merci.hidden = false;
+      merci.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    };
+    const parMessagerie = () => {
+      montrer();
+      location.href = `mailto:${f.dataset.mail}?subject=${encodeURIComponent(f.elements.sujet.value)}&body=${encodeURIComponent(corps)}`;
+    };
+    const envoi = f.dataset.envoi;
+    if (!envoi) return parMessagerie();
+    if (v("_gotcha")) return montrer("Merci, votre message est bien parti.");
+    const bouton = f.querySelector(".ct-envoi");
+    bouton.disabled = true;
+    fetch(envoi, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ nom: v("nom"), prenom: v("prenom"), entreprise: v("entreprise"), email: v("email"), message: v("projet"), _subject: f.elements.sujet.value }),
+    })
+      .then((r) => { if (!r.ok) throw new Error(r.status); f.reset(); champs.forEach((c) => maj(c, false)); ajuster(); montrer("Merci, votre message est bien parti. Je vous réponds très vite."); })
+      .catch(() => { bouton.disabled = false; parMessagerie(); })
+      .finally(() => { bouton.disabled = false; });
   });
 })();
