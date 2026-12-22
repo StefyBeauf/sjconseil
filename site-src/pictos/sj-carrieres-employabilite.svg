@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="titre">
+  <title id="titre">SJ Conseil — Carrières et employabilité</title>
+  <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M126 246V145a107 107 0 0 1 214 0V340"/>
+    <path d="M60 340c0-59 50-92 103-114 54-22 119-43 133-111"/>
+    <path d="M60 340h67v-37h56v-38h56v-40h101"/>
+  </g>
+  <circle cx="296" cy="115" r="13" fill="currentColor"/>
+</svg>

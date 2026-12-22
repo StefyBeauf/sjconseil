@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="titre">
+  <title id="titre">SJ Conseil — Formation et transformation des organisations</title>
+  <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 150v-42a72 72 0 0 1 144 0v42"/>
+    <path d="M200 226a76 76 0 0 0-152 0v114h134"/>
+    <path d="M200 226a76 76 0 0 1 152 0v114H218"/>
+    <path d="M200 91V360"/>
+    <path d="M200 311c0-47-51-72-87-94"/>
+    <path d="M200 311c0-47 51-72 87-94"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="200" cy="91" r="12"/>
+    <circle cx="113" cy="217" r="12"/>
+    <circle cx="287" cy="217" r="12"/>
+  </g>
+</svg>

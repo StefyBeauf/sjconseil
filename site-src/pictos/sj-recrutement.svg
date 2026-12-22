@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="titre">
+  <title id="titre">SJ Conseil — Recrutement</title>
+  <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M66 340V174a134 134 0 0 1 268 0v166"/>
+    <path d="M200 40v232c0 33-39 61-96 68"/>
+    <path d="M200 272c0 33 39 61 96 68"/>
+    <path d="M66 190c36-27 79-19 104 13 13 17 20 34 22 46 1 5-1 7-6 7h-5v15c0 13-7 19-20 23-38 10-57 26-57 46"/>
+    <path d="M334 190c-36-27-79-19-104 13-13 17-20 34-22 46-1 5 1 7 6 7h5v15c0 13 7 19 20 23 38 10 57 26 57 46"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="112" cy="140" r="13"/>
+    <circle cx="288" cy="140" r="13"/>
+  </g>
+</svg>

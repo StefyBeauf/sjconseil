@@ -419,7 +419,12 @@ const conclusionRh = (sujet) => `<section class="rh-fin" aria-labelledby="t-fin"
 </section>`;
 
 // Visuels des arches : entretien de recrutement, professionnelle dans un escalier, atelier collectif.
-const ARCHES = [{ photo: "arche-recrutement" }, { photo: "arche-carrieres" }, { photo: "arche-formation" }];
+const PICTOS = ["sj-recrutement", "sj-carrieres-employabilite", "sj-formation-transformation"].map((n) => {
+  const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "pictos", `${n}.svg`), "utf8");
+  const interieur = src.replace(/<title[\s\S]*?<\/title>/, "").replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>[\s\S]*$/, "");
+  const trace = interieur.replace(/<path /g, '<path pathLength="1" ').replace(/<circle /g, '<circle class="picto__pt" ').replace(/\s*\n\s*/g, "");
+  return `<svg class="picto" viewBox="0 0 400 400" aria-hidden="true" focusable="false">${trace}</svg>`;
+});
 const PUBLICS = { entreprises: /manager|RH|recrut|salari|dirigeant|entreprise|professionnels|responsables/i, etablissements: /étudiant|apprenant|formateur|enseignant|établissement|pédagog|alternan|jeunes/i };
 
 // Cartographie interactive : les arches, la carte et la fiche sont construites par js/cartographie.js à partir du catalogue embarqué.
@@ -451,7 +456,7 @@ function cartographie(choisi, chemin) {
   </nav>
   <div class="explore__scene">
     <div class="arches" role="group" aria-label="Les trois univers">
-${rh.univers.map((u, i) => `      <a class="volet" id="onglet-${u.slug}" href="/formations/${u.slug}/" data-rang="${i}"><span class="volet__photo">${visuel(ARCHES[i].photo, images.photos[ARCHES[i].photo], "", "(max-width: 900px) 60vw, 34vw")}</span><span class="volet__nom">${typo(u.nom)}</span></a>`).join("\n")}
+${rh.univers.map((u, i) => `      <a class="volet" id="onglet-${u.slug}" href="/formations/${u.slug}/" data-rang="${i}"><span class="volet__photo">${PICTOS[i]}</span><span class="volet__nom">${typo(u.nom)}</span></a>`).join("\n")}
     </div>
     <svg class="carte__traits" aria-hidden="true" focusable="false"></svg>
     <div class="carte__noeuds"><button type="button" class="noyau" tabindex="-1" aria-hidden="true"></button></div>
