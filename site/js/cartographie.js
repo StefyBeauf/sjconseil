@@ -90,7 +90,10 @@
     retour.onclick = () => aller(r[1]);
     commut.hidden = etat.vue === "fiche";
     commut.replaceChildren(...U.map((x, i) => {
-      const b = bouton(x.nom, { vue: "carte", u: i });
+      const b = bouton("", { vue: "carte", u: i });
+      const pic = volets[i] && $(".picto", volets[i]);
+      if (pic) { const c = pic.cloneNode(true); c.setAttribute("class", "picto commut__pic"); b.append(c); }
+      const t = document.createElement("span"); t.textContent = x.nom; b.append(t);
       b.setAttribute("aria-pressed", String(i === etat.u));
       return b;
     }));
