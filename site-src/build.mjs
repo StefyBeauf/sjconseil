@@ -632,22 +632,28 @@ function references() {
   const p = pg.references, r = lire("references.json"), cp = p.complement;
   const taille = (i) => `width="${i.l}" height="${i.h}" style="width:${Math.round(Math.min(190, Math.max(84, Math.sqrt(11000 * i.l / i.h))))}px"`;
   const logos = r.logos.filter((l) => images.logos[l.source]);
-  const partenaire = (m, i) => {
-    const [titre, question] = m.croise.question.split(" — ");
-    return `<article class="rf-partenaire${i % 2 ? " rf-partenaire--inverse" : ""}" aria-labelledby="pt-${i}">
-    <div class="rf-partenaire__portrait">${m.portrait ? visuel(m.portrait, images.photos[m.portrait], `Portrait de ${m.nom}`, "(max-width: 900px) 80vw, 40vw") : `<p class="rf-croix" aria-hidden="true">${m.mots.map((x) => `<span>${typo(x)}</span>`).join('<i>×</i>')}</p>`}</div>
-    <div class="rf-partenaire__texte">
-      <h3 id="pt-${i}">${typo(m.nom)}</h3>
-      <p class="rf-signature">${typo(m.signature)}</p>
-      <p class="rf-fonction">${typo(m.fonction)}</p>
-      ${m.textes.map((t) => `<p>${typo(t)}</p>`).join("\n      ")}
-    </div>
-    <div class="rf-croise">
-      <p class="rf-croise__titre">${typo(titre)}</p>
-      <p class="rf-croise__question">${typo(question)}</p>
-      <p>${typo(m.croise.texte)}</p>
-    </div>
-  </article>`;
+  const rs = p.reseau;
+  const expert = (m, i) => {
+    const [titreCroise, question] = m.croise.question.split(" — ");
+    return `<button type="button" class="expert" id="expert-${i}" data-i="${i}" aria-expanded="false" aria-controls="fiche-${i}">
+      <span class="expert__arche">${visuel(m.portrait, images.photos[m.portrait], `Portrait de ${m.nom}`, "(max-width: 700px) 40vw, 200px")}</span>
+      <span class="expert__nom">${typo(m.nom)}</span>
+    </button>`;
+  };
+  const fiche = (m, i) => {
+    const [titreCroise, question] = m.croise.question.split(" — ");
+    return `<article class="fiche-expert" id="fiche-${i}" data-i="${i}" aria-labelledby="fe-${i}">
+      <div class="fiche-expert__in">
+        <h3 id="fe-${i}">${typo(m.nom)}</h3>
+        <p class="fiche-expert__fonction">${typo(m.fonction)}</p>
+        <p class="rf-signature">${typo(m.signature)}</p>
+        ${m.textes.map((t) => `<p>${typo(t)}</p>`).join("\n        ")}
+        <p class="fiche-expert__domaines"><span>${typo(rs.domaines)}</span>${m.mots.map((x) => `<b>${typo(x)}</b>`).join("")}</p>
+        <div class="rf-croise fiche-expert__croise"><p class="rf-croise__titre">${typo(titreCroise)}</p><p class="rf-croise__question">${typo(question)}</p><p>${typo(m.croise.texte)}</p></div>
+        ${m.linkedin ? `<p class="fiche-expert__lien"><a class="lien" href="${esc(m.linkedin)}" rel="noopener noreferrer" target="_blank"><span>${typo(rs.lien)}</span></a></p>` : ""}
+        <button type="button" class="fiche-expert__fermer">${typo(rs.fermer)}</button>
+      </div>
+    </article>`;
   };
   const corps = `<section class="rf-ouverture" aria-labelledby="t-refs">
   <h1 id="t-refs">${typo(p.titre)}</h1>
@@ -661,21 +667,26 @@ ${logos.map((l) => `    <li><img src="/assets/accueil/${images.logos[l.source].f
   <p class="rf-secteurs">${r.secteurs.split(" · ").map((x) => `<span>${typo(x)}</span>`).join("")}</p>
 </section>
 
-<section class="rf-complement" aria-labelledby="t-compl">
-  <h2 id="t-compl">${typo(cp.titre)}</h2>
-  <p class="rf-complement__accroche">${typo(cp.accroche)}</p>
-  <div class="rf-complement__texte">${cp.textes.map((t) => `<p>${typo(t)}</p>`).join("")}</div>
-</section>
-
-<section class="rf-partenaires" aria-label="Partenaires">
-  ${r.partenaires.map(partenaire).join("\n  ")}
+<section class="reseau" aria-labelledby="t-reseau" data-n="${r.partenaires.length}">
+  <h2 id="t-reseau">${typo(rs.titre)}</h2>
+  <p class="reseau__intro">${typo(rs.intro)}</p>
+  <div class="reseau__scene">
+    <svg class="reseau__traits" aria-hidden="true" focusable="false"></svg>
+    <div class="reseau__centre"><img src="/assets/logo-sjconseil-noir.png" width="261" height="135" alt="SJ Conseil"></div>
+    ${r.partenaires.map(expert).join("\n    ")}
+  </div>
+  <p class="reseau__geste">${typo(rs.geste)}</p>
+  <div class="reseau__fiches">
+    ${r.partenaires.map(fiche).join("\n    ")}
+  </div>
+  <p class="reseau__note">${typo(rs.note)}</p>
 </section>
 
 <section class="rf-fin" aria-labelledby="t-fin">
   <h2 id="t-fin">${typo(p.fin.titre)}</h2>
   <p>${bouton(p.fin.bouton, contact("Références"))}</p>
 </section>`;
-  page({ chemin: "/references/", titre: "Références | SJ Conseil", description: p.intro, theme: "ivoire", courant: "references", corps, styles: ["/css/editorial.css"] });
+  page({ chemin: "/references/", titre: "Références | SJ Conseil", description: p.intro, theme: "ivoire", courant: "references", corps, styles: ["/css/editorial.css", "/css/reseau.css"], scripts: ["/js/reseau.js"] });
 }
 
 function contact_() {

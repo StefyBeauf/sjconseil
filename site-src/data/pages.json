@@ -142,6 +142,15 @@
     "fin": {
       "titre": "Et si nous croisions nos expertises autour de votre projet ?",
       "bouton": "Parlons-en"
+    },
+    "reseau": {
+      "titre": "Des expertises complémentaires. Une ambition commune.",
+      "intro": "SJ Conseil s'entoure de professionnels aux expertises complémentaires pour concevoir des formations adaptées aux enjeux des entreprises et des établissements d'enseignement.",
+      "geste": "Survolez ou touchez un portrait pour découvrir l'expert.",
+      "note": "Je reste votre interlocutrice tout au long du projet.",
+      "domaines": "Domaines d'expertise",
+      "lien": "Découvrir son parcours sur LinkedIn",
+      "fermer": "Fermer"
     }
   },
   "contact": {

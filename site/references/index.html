@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/systeme.css">
 <link rel="stylesheet" href="/css/editorial.css">
+<link rel="stylesheet" href="/css/reseau.css">
 <script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
   if(location.pathname==="/the-dark-lab/"&&document.referrer.indexOf("/the-dark-lab/")<0&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
 </head>
@@ -64,28 +65,34 @@
   <p class="rf-secteurs"><span>Banque</span><span>Formation professionnelle</span><span>Enseignement supérieur</span></p>
 </section>
 
-<section class="rf-complement" aria-labelledby="t-compl">
-  <h2 id="t-compl">Des expertises complémentaires.</h2>
-  <p class="rf-complement__accroche">Certaines problématiques méritent de croiser les regards.</p>
-  <div class="rf-complement__texte"><p>Selon les enjeux de votre projet, je m'entoure de professionnels avec lesquels je partage une même exigence pédagogique et le goût du terrain.</p><p>Des expertises complémentaires pour enrichir les apprentissages, confronter les approches et donner davantage de sens aux situations professionnelles.</p><p>Je reste votre interlocutrice tout au long du projet.</p></div>
-</section>
-
-<section class="rf-partenaires" aria-label="Partenaires">
-  <article class="rf-partenaire" aria-labelledby="pt-0">
-    <div class="rf-partenaire__portrait"><picture><source type="image/avif" srcset="/assets/accueil/malik-issad-480.avif 480w, /assets/accueil/malik-issad-800.avif 800w" sizes="(max-width: 900px) 80vw, 40vw"><img src="/assets/accueil/malik-issad-800.webp" srcset="/assets/accueil/malik-issad-480.webp 480w, /assets/accueil/malik-issad-800.webp 800w" sizes="(max-width: 900px) 80vw, 40vw" width="800" height="800" alt="Portrait de Malik Issad" decoding="async" loading="lazy"></picture></div>
-    <div class="rf-partenaire__texte">
-      <h3 id="pt-0">Malik Issad</h3>
-      <p class="rf-signature">Le Sherlock Holmes des chiffres.</p>
-      <p class="rf-fonction">Directeur pédagogique, formateur et consultant en contrôle de gestion, comptabilité et audit.</p>
-      <p>Depuis plus de vingt ans, Malik Issad explore les chiffres, les processus et les décisions qui façonnent la performance des organisations.</p>
-      <p>Son expertise et son regard pédagogique permettent de rendre accessibles des problématiques financières complexes et de développer la capacité à analyser, comprendre et décider.</p>
-    </div>
-    <div class="rf-croise">
-      <p class="rf-croise__titre">Des regards croisés</p>
-      <p class="rf-croise__question">Que se passe-t-il lorsque les ressources humaines rencontrent la finance ?</p>
-      <p>Ensemble, nous croisons nos expertises pour aborder les enjeux de management, de performance, de développement des compétences et de transformation des organisations sous leurs dimensions humaines et financières.</p>
-    </div>
-  </article>
+<section class="reseau" aria-labelledby="t-reseau" data-n="1">
+  <h2 id="t-reseau">Des expertises complémentaires. Une ambition commune.</h2>
+  <p class="reseau__intro">SJ Conseil s'entoure de professionnels aux expertises complémentaires pour concevoir des formations adaptées aux enjeux des entreprises et des établissements d'enseignement.</p>
+  <div class="reseau__scene">
+    <svg class="reseau__traits" aria-hidden="true" focusable="false"></svg>
+    <div class="reseau__centre"><img src="/assets/logo-sjconseil-noir.png" width="261" height="135" alt="SJ Conseil"></div>
+    <button type="button" class="expert" id="expert-0" data-i="0" aria-expanded="false" aria-controls="fiche-0">
+      <span class="expert__arche"><picture><source type="image/avif" srcset="/assets/accueil/malik-issad-480.avif 480w, /assets/accueil/malik-issad-800.avif 800w" sizes="(max-width: 700px) 40vw, 200px"><img src="/assets/accueil/malik-issad-800.webp" srcset="/assets/accueil/malik-issad-480.webp 480w, /assets/accueil/malik-issad-800.webp 800w" sizes="(max-width: 700px) 40vw, 200px" width="800" height="800" alt="Portrait de Malik Issad" decoding="async" loading="lazy"></picture></span>
+      <span class="expert__nom">Malik Issad</span>
+    </button>
+  </div>
+  <p class="reseau__geste">Survolez ou touchez un portrait pour découvrir l'expert.</p>
+  <div class="reseau__fiches">
+    <article class="fiche-expert" id="fiche-0" data-i="0" aria-labelledby="fe-0">
+      <div class="fiche-expert__in">
+        <h3 id="fe-0">Malik Issad</h3>
+        <p class="fiche-expert__fonction">Directeur pédagogique, formateur et consultant en contrôle de gestion, comptabilité et audit.</p>
+        <p class="rf-signature">Le Sherlock Holmes des chiffres.</p>
+        <p>Depuis plus de vingt ans, Malik Issad explore les chiffres, les processus et les décisions qui façonnent la performance des organisations.</p>
+        <p>Son expertise et son regard pédagogique permettent de rendre accessibles des problématiques financières complexes et de développer la capacité à analyser, comprendre et décider.</p>
+        <p class="fiche-expert__domaines"><span>Domaines d'expertise</span><b>RH</b><b>Finance</b></p>
+        <div class="rf-croise fiche-expert__croise"><p class="rf-croise__titre">Des regards croisés</p><p class="rf-croise__question">Que se passe-t-il lorsque les ressources humaines rencontrent la finance ?</p><p>Ensemble, nous croisons nos expertises pour aborder les enjeux de management, de performance, de développement des compétences et de transformation des organisations sous leurs dimensions humaines et financières.</p></div>
+        
+        <button type="button" class="fiche-expert__fermer">Fermer</button>
+      </div>
+    </article>
+  </div>
+  <p class="reseau__note">Je reste votre interlocutrice tout au long du projet.</p>
 </section>
 
 <section class="rf-fin" aria-labelledby="t-fin">
@@ -110,5 +117,6 @@
   </div>
 </footer>
 <script src="/js/main.js" defer></script>
+<script src="/js/reseau.js" defer></script>
 </body>
 </html>
