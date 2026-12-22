@@ -775,6 +775,11 @@ body.accueil.theme-ivoire { background: var(--th-fond); color: var(--th-texte); 
 .alliances__tout { margin-top: 0.5rem; padding-bottom: 0.5rem; }
 .alliances__tout .lien { color: var(--th-texte); }
 @media (max-width: 480px) { .mention { font-size: 0.72rem; letter-spacing: 0.18em; } }
+
+/* Passerelle vers The Dark Lab : un simple paragraphe, sans fond ni cadre. */
+.passerelle { padding-block: clamp(40px, 6vw, 72px) 0; text-align: center; }
+.passerelle h2 { font: 500 clamp(1.5rem, 2.6vw, 2.2rem)/1.2 var(--serif); text-wrap: balance; }
+.passerelle p { max-width: 40em; margin: 0.8rem auto 0; }
 </style>
 <script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
   if(location.pathname==="/the-dark-lab/"&&document.referrer.indexOf("/the-dark-lab/")<0&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
@@ -803,12 +808,12 @@ body.accueil.theme-ivoire { background: var(--th-fond); color: var(--th-texte); 
 <h1 class="sr-only">SJ Conseil : formation, RH et transformation des métiers</h1>
 <section class="hero-accueil" aria-label="Choisir un univers">
   <div class="hero-accueil__in">
-    <p class="mention">Formation · RH · Transformation des métiers</p>
+    <p class="mention">Formation · RH · IA · Transformation des métiers</p>
     <div class="portes">
       <a class="porte porte--lab" data-passage="lab" href="/the-dark-lab/">
         <h2>The Dark Lab</h2>
         <span class="porte__trait" aria-hidden="true"></span>
-        <p>Des expériences immersives pour repenser le travail.</p>
+        <p>Des expériences immersives pour repenser le travail à l'ère de l'IA.</p>
         <span class="porte__fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="porte porte--rh" data-passage="rh" href="/formations/">
@@ -909,6 +914,14 @@ body.accueil.theme-ivoire { background: var(--th-fond); color: var(--th-texte); 
     </div>
     <p><button type="button" class="defile__pause" data-pause hidden>Pause</button></p>
     <p class="alliances__tout"><a class="lien" href="/references/"><span>Toutes les références</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
+  </div>
+</section>
+
+<section class="passerelle" aria-labelledby="t-passerelle">
+  <div class="large">
+    <h2 id="t-passerelle">Et si vous expérimentiez une autre manière d'apprendre ?</h2>
+    <p>Découvrez The Dark Lab, le laboratoire d'innovation pédagogique de SJ Conseil.</p>
+    <p><a class="lien" href="/the-dark-lab/"><span>Découvrir The Dark Lab</span> <span class="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
   </div>
 </section>
 

@@ -51,10 +51,10 @@ body.theme-noir { overflow-x: clip; background: #050505; --noir: #050505; --disc
 /* Intention choisie : ses expériences s'éclairent, ses trajectoires se dessinent, le reste reste visible en retrait. */
 [data-intention-active] .dm__noeud { opacity: 0.35; transition: opacity 0.5s ease; }
 [data-intention-active] .dm__trajet { stroke: rgba(234, 232, 227, 0.12); }
-[data-intention-active="comprendre"] .dm__noeud--comprendre, [data-intention-active="decider"] .dm__noeud--decider, [data-intention-active="pratiquer"] .dm__noeud--pratiquer { opacity: 1; }
-[data-intention-active="comprendre"] .dm__noeud--comprendre image, [data-intention-active="decider"] .dm__noeud--decider image, [data-intention-active="pratiquer"] .dm__noeud--pratiquer image { filter: brightness(1.05); }
-[data-intention-active="comprendre"] .dm__noeud--comprendre text, [data-intention-active="decider"] .dm__noeud--decider text, [data-intention-active="pratiquer"] .dm__noeud--pratiquer text { fill: #eae8e3; }
-[data-intention-active="comprendre"] .dm__trajet--comprendre, [data-intention-active="decider"] .dm__trajet--decider, [data-intention-active="pratiquer"] .dm__trajet--pratiquer { stroke: #eae8e3; stroke-width: 1.4; stroke-dasharray: 1; animation: trace-trajet 1s var(--courbe) both; }
+[data-intention-active="comprendre"] .dm__noeud--comprendre, [data-intention-active="maitriser"] .dm__noeud--maitriser, [data-intention-active="reinventer"] .dm__noeud--reinventer { opacity: 1; }
+[data-intention-active="comprendre"] .dm__noeud--comprendre image, [data-intention-active="maitriser"] .dm__noeud--maitriser image, [data-intention-active="reinventer"] .dm__noeud--reinventer image { filter: brightness(1.05); }
+[data-intention-active="comprendre"] .dm__noeud--comprendre text, [data-intention-active="maitriser"] .dm__noeud--maitriser text, [data-intention-active="reinventer"] .dm__noeud--reinventer text { fill: #eae8e3; }
+[data-intention-active="comprendre"] .dm__trajet--comprendre, [data-intention-active="maitriser"] .dm__trajet--maitriser, [data-intention-active="reinventer"] .dm__trajet--reinventer { stroke: #eae8e3; stroke-width: 1.4; stroke-dasharray: 1; animation: trace-trajet 1s var(--courbe) both; }
 @keyframes trace-trajet { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 /* Alternative accessible : liste structurée, visible seule sur mobile. */
 .dm__liste { display: none; text-align: left; margin-top: 40px; }
@@ -63,7 +63,7 @@ body.theme-noir { overflow-x: clip; background: #050505; --noir: #050505; --disc
 .dm__groupe li { padding-block: 0.8rem; }
 .dm__groupe a { display: inline-flex; align-items: center; min-height: 44px; font: 500 1.5rem/1.2 var(--serif); }
 .dm__groupe span { display: block; color: #b7b7b7; font-size: 0.9375rem; }
-[data-intention-active="comprendre"] .dm__groupe:not([data-groupe="comprendre"]), [data-intention-active="decider"] .dm__groupe:not([data-groupe="decider"]), [data-intention-active="pratiquer"] .dm__groupe:not([data-groupe="pratiquer"]) { opacity: 0.45; }
+[data-intention-active="comprendre"] .dm__groupe:not([data-groupe="comprendre"]), [data-intention-active="maitriser"] .dm__groupe:not([data-groupe="maitriser"]), [data-intention-active="reinventer"] .dm__groupe:not([data-groupe="reinventer"]) { opacity: 0.45; }
 
 .lab-fin { text-align: center; padding: clamp(56px, 8vw, 104px) var(--gouttiere) clamp(80px, 10vw, 140px); border-top: 1px solid var(--filet); max-width: 1240px; margin-inline: auto; }
 .lab-fin h2 { font: italic 500 clamp(2.25rem, 5.4vw, 4.75rem)/1.02 var(--serif); }

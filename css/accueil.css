@@ -205,3 +205,8 @@ body.accueil.theme-ivoire { background: var(--th-fond); color: var(--th-texte); 
 .alliances__tout { margin-top: 0.5rem; padding-bottom: 0.5rem; }
 .alliances__tout .lien { color: var(--th-texte); }
 @media (max-width: 480px) { .mention { font-size: 0.72rem; letter-spacing: 0.18em; } }
+
+/* Passerelle vers The Dark Lab : un simple paragraphe, sans fond ni cadre. */
+.passerelle { padding-block: clamp(40px, 6vw, 72px) 0; text-align: center; }
+.passerelle h2 { font: 500 clamp(1.5rem, 2.6vw, 2.2rem)/1.2 var(--serif); text-wrap: balance; }
+.passerelle p { max-width: 40em; margin: 0.8rem auto 0; }
