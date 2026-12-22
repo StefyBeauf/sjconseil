@@ -193,3 +193,4 @@
 .coeur.anime .picto__pt { animation: point 1.2s var(--bascule-rh) var(--delai, 0ms) backwards; }
 @media (max-width: 900px) { .coeur__nom { font-size: 1.5rem; } }
 @media (prefers-reduced-motion: reduce) { .coeur.anime, .coeur.anime .picto path, .coeur.anime .picto__pt { animation: none !important; } }
+@media (max-width: 900px) { .n--famille .n__lb { width: max-content; max-width: var(--lw); padding: 2px 8px 2px 0; background: var(--ivoire); } }

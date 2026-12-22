@@ -557,8 +557,8 @@
         },
         {
           "numero": "03",
-          "slug": "qvct-prevention-risques-professionnels",
-          "titre": "QVCT & prévention des risques professionnels",
+          "slug": "qvct-performance-sociale",
+          "titre": "QVCT & performance sociale",
           "presentation": [
             "La qualité de vie et des conditions de travail constitue un enjeu humain, organisationnel et stratégique.",
             "Au-delà des actions ponctuelles, elle nécessite de comprendre les réalités du travail, d'identifier les besoins des collaborateurs et de construire des démarches d'amélioration cohérentes.",
@@ -574,14 +574,12 @@
             "Construire et suivre une démarche QVCT adaptée à son organisation."
           ],
           "axes": [
-            "Enjeux et cadre de la QVCT.",
-            "Diagnostic des conditions de travail.",
-            "Écoute des collaborateurs et identification des besoins.",
-            "Amélioration des conditions de travail.",
-            "Approche générale de la prévention des risques professionnels.",
-            "Sensibilisation aux enjeux de diversité, de non-discrimination et d'inclusion.",
-            "Mobilisation des acteurs de l'organisation.",
-            "Construction et suivi d'un plan d'action."
+            "Fondamentaux et enjeux de la QVCT.",
+            "Engagement et fidélisation des collaborateurs.",
+            "Analyse de l'absentéisme et du turnover.",
+            "Prévention des risques professionnels.",
+            "Évaluation des impacts économiques des risques sociaux.",
+            "Construction d'un plan d'action QVCT."
           ]
         },
         {
@@ -604,14 +602,65 @@
           ],
           "axes": [
             "Fondamentaux et enjeux de la RSE.",
-            "Stratégie de responsabilité sociétale.",
+            "Stratégie RH responsable.",
+            "Management durable et transformation des organisations.",
+            "Leadership responsable et management inclusif.",
+            "Éthique des affaires et gouvernance.",
             "Compréhension des principes et du cadre de la CSRD.",
+            "Normes ESRS et enjeux sociaux.",
             "Double matérialité.",
             "Indicateurs ESG.",
-            "Reporting de durabilité.",
+            "Reporting de durabilité et performance sociale.",
             "Contribution des ressources humaines aux enjeux de durabilité.",
             "Dimensions économiques et financières de la RSE.",
             "Construction d'une feuille de route et d'un plan d'action."
+          ]
+        },
+        {
+          "numero": "05",
+          "slug": "audit-social-risques-rh",
+          "titre": "Audit social & maîtrise des risques RH",
+          "presentation": [
+            "Cette formation permet de développer sa capacité à diagnostiquer les pratiques RH, identifier les risques et formuler des recommandations contribuant à la performance de l'organisation."
+          ],
+          "publics": "Professionnels RH · Managers · Auditeurs · Consultants · Responsables d'organisation · Étudiants de l'enseignement supérieur.",
+          "objectifs": [
+            "Diagnostiquer les pratiques RH.",
+            "Identifier les risques.",
+            "Formuler des recommandations contribuant à la performance de l'organisation."
+          ],
+          "axes": [
+            "Fondamentaux et méthodologie de l'audit social.",
+            "Diagnostic des pratiques RH.",
+            "Audit de conformité sociale.",
+            "Audit organisationnel et climat social.",
+            "Cartographie et maîtrise des risques RH.",
+            "Contrôle interne et prévention des risques.",
+            "Audit de la performance sociale et durable.",
+            "Élaboration de recommandations et de plans d'action."
+          ]
+        },
+        {
+          "numero": "06",
+          "slug": "controle-gestion-sociale-pilotage-rh",
+          "titre": "Contrôle de gestion sociale & pilotage RH",
+          "presentation": [
+            "Cette formation permet de maîtriser les outils d'analyse et de pilotage de la performance RH afin d'éclairer les décisions stratégiques, économiques et organisationnelles."
+          ],
+          "publics": "Professionnels RH · Managers · Contrôleurs de gestion · Responsables financiers · Consultants · Étudiants de l'enseignement supérieur.",
+          "objectifs": [
+            "Maîtriser les outils d'analyse et de pilotage de la performance RH.",
+            "Éclairer les décisions stratégiques, économiques et organisationnelles."
+          ],
+          "axes": [
+            "Fondamentaux du contrôle de gestion sociale.",
+            "Analyse et pilotage de la masse salariale.",
+            "Budgétisation RH.",
+            "Indicateurs de performance RH.",
+            "Data RH et tableaux de bord décisionnels.",
+            "Mesure du retour sur investissement de la formation.",
+            "Contrôle de gestion sociale et RSE.",
+            "Social Analytics et intelligence artificielle appliquée aux RH."
           ]
         }
       ]

@@ -60,6 +60,11 @@
       "source": "/formations/formation-competences/",
       "destination": "/formations/formation-transformation/",
       "permanent": true
+    },
+    {
+      "source": "/formations/formation-transformation/qvct-prevention-risques-professionnels/",
+      "destination": "/formations/formation-transformation/qvct-performance-sociale/",
+      "permanent": true
     }
   ],
   "headers": [
