@@ -144,7 +144,7 @@
 .rf-complement { padding-block: clamp(32px, 4vw, 56px) 0; border-top: 0; }
 .rf-complement h2 { font-size: clamp(1.8rem, 3.4vw, 3rem); }
 .rf-complement__texte { font-size: 1.0625rem; line-height: 1.6; }
-.rf-partenaire__portrait img { aspect-ratio: 1; border-radius: 50%; max-width: 340px; margin-inline: auto; }
+.rf-partenaire__portrait img { aspect-ratio: 1; border-radius: 50%; max-width: 220px; margin-inline: auto; }
 .rf-partenaire__texte h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
 .rf-fin { max-width: none; margin-top: clamp(24px, 3vw, 48px); padding-block: clamp(40px, 5vw, 72px); background: #14110e; color: #f4efe6; border-top: 0; text-align: left; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px clamp(32px, 6vw, 96px); }
 .rf-fin h2 { margin: 0; max-width: 14em; font: italic 500 clamp(1.7rem, 3.2vw, 2.8rem)/1.12 var(--serif); }

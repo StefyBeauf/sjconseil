@@ -1,0 +1,28 @@
+/* Page Me contacter : formulaire éditorial à simples filets. */
+.ct { padding-block: clamp(48px, 8vw, 112px) clamp(56px, 8vw, 112px); }
+.ct__in { max-width: 720px; margin-inline: auto; padding-inline: var(--gouttiere); }
+.ct h1 { max-width: none; font: 500 clamp(2.4rem, 6vw, 4.6rem)/1.05 var(--serif); letter-spacing: -0.012em; text-wrap: balance; }
+.ct__sous { max-width: none; margin-top: 1rem; font: italic 500 clamp(1.15rem, 2vw, 1.5rem)/1.35 var(--serif); color: var(--or-texte); }
+.ct-form { margin-top: clamp(32px, 5vw, 56px); display: grid; gap: clamp(24px, 3.2vw, 36px); }
+.ct-duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3.2vw, 36px) clamp(24px, 4vw, 48px); }
+.ct-champ { position: relative; display: block; }
+.ct-champ label { display: block; font: 500 0.75rem/1.3 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: #5c564c; }
+.ct-champ input, .ct-champ textarea { display: block; width: 100%; box-sizing: border-box; margin: 0; padding: 0.55rem 0 0.6rem; background: none; border: 0; border-bottom: 1px solid rgba(185, 149, 88, 0.7); border-radius: 0; box-shadow: none; outline: none; color: var(--noir); font: 500 clamp(1.15rem, 1.8vw, 1.4rem)/1.35 var(--serif); resize: none; appearance: none; -webkit-appearance: none; overflow: hidden; }
+.ct-champ textarea { min-height: 3.4em; }
+.ct-ligne { position: absolute; left: 0; right: 0; bottom: 1.35rem; height: 1px; background: var(--noir); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--courbe); pointer-events: none; }
+.ct-champ:focus-within .ct-ligne, .ct-champ.est-rempli .ct-ligne { transform: scaleX(1); }
+.ct-champ.est-rempli:not(:focus-within) .ct-ligne { background: var(--or); }
+.ct-erreur { display: block; min-height: 1.3rem; padding-top: 0.3rem; font: 400 0.875rem/1.3 var(--sans); color: #8a3b1f; }
+.ct-champ.a-erreur input, .ct-champ.a-erreur textarea { border-bottom-color: #8a3b1f; }
+.ct-champ input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px var(--ivoire) inset; -webkit-text-fill-color: var(--noir); }
+.ct-envoi { justify-self: start; display: inline-flex; align-items: center; gap: 0.9rem; padding: 0.5rem 0 0.6rem; background: none; border: 0; border-bottom: 1px solid var(--or); border-radius: 0; color: var(--noir); font: 500 clamp(1.15rem, 1.7vw, 1.35rem)/1.2 var(--serif); cursor: pointer; }
+.ct-envoi svg { width: 26px; height: 26px; stroke-width: 1.2; color: var(--or); transition: transform 0.45s var(--courbe); }
+.ct-envoi:hover svg, .ct-envoi:focus-visible svg { transform: translateX(7px); }
+.ct-envoi:focus-visible { outline: 2px solid var(--noir); outline-offset: 6px; }
+.ct-champ input:focus-visible, .ct-champ textarea:focus-visible { outline: none; }
+.ct-merci { max-width: 34em; font: italic 500 1.15rem/1.45 var(--serif); color: var(--or-texte); }
+.ct-merci[hidden] { display: none; }
+.ct-merci a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.ct__lien { margin-top: clamp(32px, 5vw, 56px); }
+@media (max-width: 600px) { .ct-duo { grid-template-columns: 1fr; } .ct-envoi { width: 100%; justify-content: space-between; } }
+@media (prefers-reduced-motion: reduce) { .ct-ligne, .ct-envoi svg { transition: none; } }

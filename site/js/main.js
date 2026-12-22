@@ -23,7 +23,7 @@ if (bouton && menu) {
 
 // La page Contact reprend la demande venue d'une fiche dans l'objet du message.
 const sujet = new URLSearchParams(location.search).get("sujet");
-const courriel = document.querySelector("[data-mail]");
+const courriel = document.querySelector("a[data-mail]");
 if (sujet && courriel) courriel.href = `mailto:${courriel.dataset.mail}?subject=${encodeURIComponent(sujet.slice(0, 150))}`;
 
 const anciennesAncres = {

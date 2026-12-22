@@ -674,20 +674,24 @@ ${logos.map((l) => `    <li><img src="/assets/accueil/${images.logos[l.source].f
 }
 
 function contact_() {
-  const p = pg.contact;
-  const corps = `<section class="section" style="padding-top:clamp(56px,8vw,104px)">
-  <div class="wrap">
-    <p class="eyebrow">Contact</p>
-    <h1 style="margin-top:1.25rem;max-width:14em">${esc(p.titre)}</h1>
-    <div class="corps" style="margin-top:2rem;max-width:40em;display:grid;gap:1rem">${p.texte.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
-    <div class="actions" style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center">
-      <a class="btn btn--or" data-mail="${esc(site.email)}" href="${mail("Contact depuis le site SJ Conseil")}">Envoyer un e-mail ${ICONES.fleche}</a>
-      <a class="btn btn--contour" href="${esc(site.linkedin)}" rel="noopener noreferrer" target="_blank">LinkedIn</a>
-    </div>
-    <p class="discret petit" style="margin-top:2rem">${esc(site.email)} · ${esc(p.note)}</p>
+  const champ = (id, label, extra = "") => `<div class="ct-champ"${extra}><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${id === "email" ? "email" : "text"}" autocomplete="${{ nom: "family-name", prenom: "given-name", entreprise: "organization", email: "email" }[id]}"${id === "entreprise" ? "" : " required"}><span class="ct-ligne" aria-hidden="true"></span><span class="ct-erreur" id="${id}-err" role="alert"></span></div>`;
+  const corps = `<section class="ct">
+  <div class="ct__in">
+    <h1>Parlons de votre projet.</h1>
+    <p class="ct__sous">Une idée, un besoin, une envie de collaborer ?</p>
+    <form class="ct-form" id="contact-form" novalidate data-mail="${esc(site.email)}">
+      <div class="ct-duo">${champ("nom", "Nom")}${champ("prenom", "Prénom")}</div>
+      ${champ("entreprise", "Entreprise ou établissement")}
+      ${champ("email", "Adresse e-mail")}
+      <div class="ct-champ"><label for="projet">Parlez-moi de votre projet</label><textarea id="projet" name="projet" rows="3" required></textarea><span class="ct-ligne" aria-hidden="true"></span><span class="ct-erreur" id="projet-err" role="alert"></span></div>
+      <input type="hidden" name="sujet" value="Contact depuis le site SJ Conseil">
+      <button class="ct-envoi" type="submit"><span>Envoyer ma demande</span>${ICONES.fleche}</button>
+      <p class="ct-merci" id="contact-merci" role="status" hidden>Merci. Votre messagerie s'ouvre avec votre message prêt à partir. S'il ne s'ouvre pas, écrivez-moi à <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>.</p>
+    </form>
+    <p class="ct__lien"><a class="lien" href="${esc(site.linkedin)}" rel="noopener noreferrer" target="_blank"><span>Me retrouver sur LinkedIn</span></a></p>
   </div>
 </section>`;
-  page({ chemin: "/contact/", titre: "Contact | SJ Conseil", description: p.texte[0], theme: "ivoire", courant: "contact", corps });
+  page({ chemin: "/contact/", titre: "Contact | SJ Conseil", description: "Parlons de votre projet : une idée, un besoin, une envie de collaborer ?", theme: "ivoire", courant: "contact", corps, styles: ["/css/contact.css"], scripts: ["/js/contact.js"] });
 }
 
 function faq() {
