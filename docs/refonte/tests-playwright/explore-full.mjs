@@ -33,7 +33,7 @@ async function parcours(w,h,label,opts={}){
     const U=cat.univers[u];
     ok(pg.url().endsWith('/formations/'+U.slug+'/'),label+' carte url '+U.slug);
     ok(await pg.locator('.n--famille').count()===U.familles.length,label+' '+U.familles.length+' familles '+U.slug);
-    ok(await pg.locator('.carte__traits path').count()===U.familles.length,label+' branches dessinees');
+    ok(await pg.locator('.carte__traits path:not(.trait--descente)').count()===U.familles.length,label+' branches dessinees');
     let m=await mesure(pg);let bad=chevauche(m);ok(!bad.length&&!m.debord,label+' carte '+U.slug+' sans chevauchement '+bad.join(','));
     for(let f=0;f<U.familles.length;f++){
       const F=U.familles[f];total++;

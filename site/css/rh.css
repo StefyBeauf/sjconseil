@@ -38,12 +38,8 @@
 .explore[data-vue="choix"] .volet__nom::after { display: none; }
 .explore[data-vue="choix"] .volet[aria-current="true"] .volet__nom { color: var(--ivoire); font-weight: 600; }
 .explore:not([data-vue="choix"]) .volet__photo { border-radius: 50%; }
-.explore:not([data-vue="choix"]) .volet.est-choisi:not(.est-mini) .volet__photo { background: none; border-color: transparent; color: var(--noir); }
-.explore:not([data-vue="choix"]) .volet.est-choisi:not(.est-mini) .volet__photo { overflow: visible; }
-.explore:not([data-vue="choix"]) .volet.est-choisi:not(.est-mini) .picto { width: 118%; max-width: none; margin-top: 0; flex: none; }
 .volet.est-mini .picto { width: 72%; margin-top: 0; }
 .volet.est-mini .picto g { stroke-width: 11; }
-.explore:not([data-vue="choix"]) .volet.est-choisi:not(.est-mini) .picto g { stroke-width: 5; }
 @media (prefers-reduced-motion: reduce) { .picto path, .picto__pt { animation: none !important; } }
 .volet.est-cache { opacity: 0; pointer-events: none; }
 .explore:not([data-vue="choix"]) .volet.est-choisi:not(.est-mini) { cursor: default; }
@@ -179,3 +175,21 @@
 .explore .volet { position: absolute; left: 0; top: 0; display: block; height: auto; min-height: 0; padding: 0; gap: 0; background: none; border: 0; border-radius: 0; filter: none; box-shadow: none; }
 .explore .volet:hover { background: none; }
 .explore[data-vue="carte"] .volet__nom { padding: 0.15rem 0.6rem 1rem; background: var(--ivoire); }
+
+.explore:not([data-vue="choix"]) .volet.est-porte .volet__photo { border-radius: 999px 999px 0 0; background: var(--noir); border-color: var(--or); color: var(--or); }
+.volet.est-porte .picto { width: 64%; margin-top: 0; }
+.volet.est-porte .picto g { stroke-width: 9; }
+.volet.est-porte .volet__nom { opacity: 0; pointer-events: none; }
+.volet.est-porte { cursor: default; }
+.trait--descente { stroke: rgba(185, 149, 88, 0.95); }
+.coeur { position: absolute; left: 0; top: 0; aspect-ratio: 1; color: var(--noir); pointer-events: none; transition: transform var(--dm) var(--bascule-rh); }
+.coeur .picto { width: 100%; margin: 0; }
+.coeur .picto g { stroke-width: 4.6; }
+.coeur__nom { position: absolute; top: 100%; left: 50%; width: max-content; max-width: 12em; translate: -50% 0; margin-top: 0.3rem; padding: 0 0.4rem 1rem; background: var(--ivoire); text-align: center; font: 700 clamp(1.4rem, 2.4vw, 2.2rem)/1.12 var(--serif); text-wrap: balance; }
+.coeur__nom::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 64px; height: 2px; margin-left: -32px; background: var(--or); }
+@keyframes coeur-in { from { opacity: 0; } to { opacity: 1; } }
+.coeur.anime { animation: coeur-in 0.5s ease var(--delai, 0ms) backwards; }
+.coeur.anime .picto path { animation: trace 1.2s var(--bascule-rh) var(--delai, 0ms) backwards; }
+.coeur.anime .picto__pt { animation: point 1.2s var(--bascule-rh) var(--delai, 0ms) backwards; }
+@media (max-width: 900px) { .coeur__nom { font-size: 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { .coeur.anime, .coeur.anime .picto path, .coeur.anime .picto__pt { animation: none !important; } }

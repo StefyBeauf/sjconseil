@@ -194,7 +194,7 @@
       const N = fam.length;
       if (!e) {
         const H = Math.round(Math.min(720, Math.max(640, w * 0.54))), cx = w / 2, cy = H / 2, R = 88;
-        L.H = H; L.med = { x: cx, y: cy, s: 176, mode: "centre" };
+        L.H = H; L.med = { x: cx, y: 56, w: 76, h: 100, mode: "porte" }; L.coeur = { x: cx, y: cy, s: 150 }; L.descente = { de: [cx, 108], a: [cx, cy - 78] };
         const nd = Math.ceil(N / 2), ng = N - nd, rx = Math.min(w * 0.31, 400), ry = H * 0.4;
         fam.forEach((f, i) => {
           const droite = i < nd, k = droite ? i : i - nd, m = droite ? nd : ng, sgn = droite ? 1 : -1;
@@ -205,12 +205,12 @@
           L.traits.push({ de: bord(cx, cy, R + 4, x, y), a: [x, y], delai: i * 70, mode: "h", i });
         });
       } else {
-        const cx = w / 2, pas = 82, y0 = 262;
-        L.H = y0 + (N - 1) * pas + 64; L.med = { x: cx, y: 78, s: 120, mode: "centre" };
+        const cx = w / 2, pas = 82, y0 = 278;
+        L.H = y0 + (N - 1) * pas + 64; L.med = { x: cx, y: 36, w: 46, h: 62, mode: "porte" }; L.coeur = { x: cx, y: 140, s: 100 }; L.descente = { de: [cx, 69], a: [cx, 96] };
         fam.forEach((f, i) => {
           const x = 30, y = y0 + i * pas;
           L.noeuds.push({ id: `f${i}`, kind: "famille", x, y, cote: "d", lw: w - x - 14 - 18, texte: f.titre, i, publics: f.publics, delai: i * 60 });
-          L.traits.push({ de: [cx, 218], a: [x, y], delai: i * 60, mode: "v", i });
+          L.traits.push({ de: [cx, 232], a: [x, y], delai: i * 60, mode: "v", i });
         });
       }
     } else {
@@ -270,7 +270,7 @@
       noeuds.delete(k);
       if (ms) setTimeout(() => el.remove(), ms + 500); else el.remove();
     });
-    const origine = L.noyau ? [L.noyau.x, L.noyau.y] : [L.med.x, L.med.y];
+    const origine = L.noyau ? [L.noyau.x, L.noyau.y] : L.coeur ? [L.coeur.x, L.coeur.y] : [L.med.x, L.med.y];
     L.noeuds.forEach((n) => {
       let el = noeuds.get(n.id), neuf = false;
       if (!el) {
@@ -290,7 +290,7 @@
       el.setAttribute("aria-hidden", cache ? "true" : "false");
       el.setAttribute("aria-label", n.kind === "axe" ? `Axe : ${n.texte}. Ouvrir la fiche.` : cache ? "" : `${n.texte}. Explorer cette famille.`);
       el.style.pointerEvents = "";
-      el.style.transitionDelay = `${ms ? n.delai + (neuf ? 300 : 0) : 0}ms`;
+      el.style.transitionDelay = `${ms ? n.delai + (neuf ? (L.decal ? L.decal + 120 : 300) : 0) : 0}ms`;
       el.style.transform = `translate(${n.x}px, ${n.y}px)`;
       el.style.opacity = "";
     });
@@ -313,9 +313,29 @@
       if (ms) {
         const len = p.getTotalLength();
         p.style.strokeDasharray = len;
-        p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: ms * 0.9, delay: 300 + (t.delai || 0), fill: "backwards", easing: COURBE });
+        p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: ms * 0.9, delay: (L.decal ? L.decal + 120 : 300) + (t.delai || 0), fill: "backwards", easing: COURBE });
       }
     });
+    if (L.descente) {
+      const d = L.descente, p = document.createElementNS(NS, "path");
+      p.setAttribute("d", `M${d.de[0]} ${d.de[1]} L${d.a[0]} ${d.a[1]}`); p.setAttribute("class", "trait trait--descente");
+      traits.append(p);
+      if (ms && L.decal) { const len = p.getTotalLength(); p.style.strokeDasharray = len; p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: ms * 0.55, delay: 120, fill: "backwards", easing: COURBE }); }
+    }
+    let c = couche.querySelector(".coeur");
+    if (!L.coeur) { if (c) c.remove(); } else {
+      if (!c || c.dataset.u !== String(etat.u) || (ms && L.decal)) {
+        if (c) c.remove();
+        c = document.createElement("div"); c.className = "coeur"; c.dataset.u = etat.u;
+        const src = volets[etat.u].querySelector(".picto");
+        c.append(src.cloneNode(true));
+        const nom = document.createElement("span"); nom.className = "coeur__nom"; nom.textContent = U[etat.u].nom; c.append(nom);
+        if (ms) { c.classList.add("anime"); c.style.setProperty("--delai", `${L.decal ? Math.round(L.decal * 0.78) : 0}ms`); }
+        couche.prepend(c);
+      }
+      c.style.width = `${L.coeur.s}px`;
+      c.style.transform = `translate(${L.coeur.x}px, ${L.coeur.y}px) translate(-50%, -50%)`;
+    }
   };
   const placerMedaillon = (L, ms) => {
     scene.style.height = `${L.H}px`;
@@ -324,10 +344,11 @@
       v.classList.toggle("est-cache", !choisi);
       v.classList.toggle("est-choisi", choisi);
       v.classList.toggle("est-mini", choisi && L.med.mode === "coin");
+      v.classList.toggle("est-porte", choisi && L.med.mode === "porte");
       v.tabIndex = choisi && L.med.mode === "coin" ? 0 : -1;
       if (!choisi) return;
-      v.style.width = `${L.med.s}px`;
-      $(".volet__photo", v).style.height = `${L.med.s}px`;
+      v.style.width = `${L.med.w || L.med.s}px`;
+      $(".volet__photo", v).style.height = `${L.med.h || L.med.s}px`;
       poser(v, { x: L.med.x, y: L.med.y, z: 0, yaw: 0 }, { ms });
       v.setAttribute("aria-current", "true");
     });
@@ -415,11 +436,13 @@
       noeuds.forEach((el) => { el.style.opacity = 0; el.style.pointerEvents = "none"; el.tabIndex = -1; if (ms) setTimeout(() => el.remove(), ms + 300); else el.remove(); });
       noeuds.clear();
       noyau.classList.remove("est-visible"); noyau.tabIndex = -1;
+      couche.querySelector(".coeur")?.remove();
       [...traits.children].forEach((p) => p.remove());
       if (clavier) volets[etat.centre].focus({ preventScroll: true });
     } else {
       if (avant.u !== etat.u && avant.vue !== "choix") { noeuds.forEach((el) => el.remove()); noeuds.clear(); }
       const L = disposition();
+      L.decal = avant.vue === "choix" && ms ? ms * 0.8 : 0;
       placerMedaillon(L, ms);
       rendre(L, ms);
       if (clavier) setTimeout(() => { const cible = etat.vue === "carte" ? $(".n--famille") : $(".noyau.est-visible") || $(".n--axe"); cible?.focus({ preventScroll: true }); }, ms + 400);
