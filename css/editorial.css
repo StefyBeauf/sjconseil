@@ -322,3 +322,13 @@
   .ap-ouverture__portrait { width: 100%; max-width: 320px; margin: 28px auto 0; }
   .rf-ouverture { background-size: cover, cover; }
 }
+
+/* Au-delà du métier : trois photos de même taille sous le texte */
+.ap-personnalite { display: block; }
+.ap-perso__texte { columns: 2; column-gap: clamp(24px, 5vw, 80px); }
+.ap-perso__texte h2 { column-span: all; }
+.ap-perso__texte p { break-inside: avoid; }
+.ap-perso__texte p + p { margin-top: 0.9em; }
+.ap-perso__images { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(24px, 3.5vw, 48px); }
+.ap-perso__images .ph--sport, .ap-perso__images .ph--voyage, .ap-perso__images .ph--formule1 { grid-column: auto; grid-row: auto; aspect-ratio: 4 / 5; margin: 0; }
+@media (max-width: 700px) { .ap-perso__texte { columns: 1; } .ap-perso__images { grid-template-columns: minmax(0, 1fr); } }
