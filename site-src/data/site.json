@@ -6,7 +6,7 @@
   "formulaire": "",
   "linkedin": "https://www.linkedin.com/in/stephaniebeaufume/",
   "accesParticipant": "https://thedarklab.vercel.app/acces",
-  "apercuNonIndexe": true,
+  "apercuNonIndexe": false,
   "accueil": {
     "titreCache": "SJ Conseil : formation, RH et transformation des métiers",
     "mention": "Formation · RH · Transformation des métiers",
