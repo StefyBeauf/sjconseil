@@ -13,12 +13,14 @@
   const placer = (points) => {
     const r = hero.getBoundingClientRect();
     const s = getComputedStyle(hero);
-    const [px, py] = s.backgroundPosition.split(",")[0].split(" ").map((v) => (v === "center" ? 0.5 : parseFloat(v) / 100));
-    const t = s.backgroundSize.split(",")[0].split(" ");
+    // Le visuel est la dernière couche du fond ; son décalage peut être donné en pixels.
+    const [px, py] = s.backgroundPosition.split(",").at(-1).trim().split(" ");
+    const t = s.backgroundSize.split(",").at(-1).trim().split(" ");
     const e = t[0] === "cover" ? Math.max(r.width / L, r.height / H)
       : t[0] === "auto" ? (r.height * parseFloat(t[1])) / 100 / H
       : (r.width * parseFloat(t[0])) / 100 / L;
-    return points.map(([x, y]) => [r.left + (r.width - L * e) * px + x * e, r.top + (r.height - H * e) * py + y * e]);
+    const caler = (v, libre) => (v.endsWith("px") ? parseFloat(v) : libre * (v === "center" ? 0.5 : parseFloat(v) / 100));
+    return points.map(([x, y]) => [r.left + caler(px, r.width - L * e) + x * e, r.top + caler(py, r.height - H * e) + y * e]);
   };
   const polygone = (p) => `polygon(${p.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(", ")})`;
 
