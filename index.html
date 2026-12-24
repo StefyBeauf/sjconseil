@@ -828,6 +828,20 @@ body.accueil.theme-ivoire { background: var(--th-fond); color: var(--th-texte); 
   .accueil .hero-accueil__in { padding-top: calc(var(--h-entete) + 1rem); }
   .accueil .ouverture { margin-bottom: clamp(48px, 16vw, 120px); }
 }
+
+/* Ouverture, version affinée : graisses légères, filets fins, davantage d'air. */
+.accueil .ouverture { max-width: 40rem; }
+.accueil .ouverture .mention { font: 500 clamp(1.25rem, 1.7vw, 1.6rem)/1.5 var(--serif); letter-spacing: 0.01em; }
+.ouverture__transition { margin-top: 0; font: 500 0.75rem/1.8 var(--sans); letter-spacing: 0.24em; text-transform: uppercase; }
+.ouverture__transition::before { content: ""; display: block; width: 40px; height: 1px; margin: 1.15rem auto; background: var(--or); }
+.accueil .porte h2, .accueil .porte--lab h2 { font-size: clamp(2.5rem, 4.1vw, 3.9rem); font-weight: 500; line-height: 1.04; letter-spacing: 0.005em; }
+.accueil .porte__trait { width: 44px; height: 1px; margin-block: 1.75rem 1.5rem; }
+.accueil .porte p { font-size: clamp(1.15rem, 1.45vw, 1.4rem); line-height: 1.5; max-width: 13.5em; }
+.accueil .porte__fleche { width: 46px; height: 46px; margin-top: 1.75rem; border-width: 1px; }
+.accueil .porte__fleche svg { width: 18px; height: 18px; }
+@media (max-width: 860px) {
+  .ouverture__transition { font-size: 0.68rem; letter-spacing: 0.18em; max-width: 24em; margin-inline: auto; }
+}
 </style>
 <script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
   if(location.pathname==="/the-dark-lab/"&&document.referrer.indexOf("/the-dark-lab/")<0&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
