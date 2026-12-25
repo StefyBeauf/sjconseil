@@ -842,6 +842,21 @@ body.accueil.theme-ivoire { background: var(--th-fond); color: var(--th-texte); 
 @media (max-width: 860px) {
   .ouverture__transition { font-size: 0.68rem; letter-spacing: 0.18em; max-width: 24em; margin-inline: auto; }
 }
+
+/* Ouverture : une signature courte, pour laisser voir le visuel. */
+.accueil .ouverture { max-width: 68rem; }
+.ouverture__surtitre { margin: 0; font: 600 0.95rem/1.6 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; }
+.ouverture__surtitre::after { content: ""; display: block; width: 40px; height: 1px; margin: 0.9rem auto 1rem; background: var(--or); }
+.accueil .ouverture .mention { font: 500 clamp(1.6rem, 2.4vw, 2.3rem)/1.3 var(--serif); letter-spacing: 0; }
+.ouverture__surtitre { animation: apparaitre 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) backwards; }
+.accueil .ouverture .mention { animation-delay: 0.2s; }
+.accueil .ouverture .mention span { display: inline-block; }
+@media (max-width: 860px) {
+  .ouverture__surtitre { font-size: 0.78rem; letter-spacing: 0.2em; }
+  .accueil .ouverture .mention span { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .ouverture__surtitre { animation: none; } }
+@media (max-width: 860px) { .accueil .ouverture { margin-bottom: clamp(96px, 30vw, 170px); } }
 </style>
 <script>document.documentElement.classList.add("js");try{var p=sessionStorage.getItem("passage");if(p){p=JSON.parse(p);if(p.vers===location.pathname){sessionStorage.removeItem("passage");if(Date.now()-p.t<6000&&p.univers!=="lab")document.documentElement.classList.add("arrivee","arrivee--"+p.univers)}}}catch(e){}
   if(location.pathname==="/the-dark-lab/"&&document.referrer.indexOf("/the-dark-lab/")<0&&typeof CSSPropertyRule!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ouverture");</script>
@@ -871,8 +886,8 @@ body.accueil.theme-ivoire { background: var(--th-fond); color: var(--th-texte); 
 <section class="hero-accueil" aria-label="Choisir un univers">
   <div class="hero-accueil__in">
     <div class="ouverture">
-      <p class="mention">SJ Conseil, organisme de formation spécialisé dans le développement des compétences humaines et la transformation des métiers à l’ère de l’IA.</p>
-      <p class="ouverture__transition">Deux univers pour faire évoluer les compétences et les métiers.</p>
+      <p class="ouverture__surtitre">Organisme de formation</p>
+      <p class="mention"><span>Deux univers pour faire évoluer les compétences et les métiers.</span></p>
     </div>
     <div class="portes">
       <a class="porte porte--lab" data-passage="lab" href="/the-dark-lab/">
